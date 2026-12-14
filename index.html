@@ -676,7 +676,7 @@ html.xmas #overlayTitle{color:#fff8e7;text-shadow:0 2px 0 #8f1d3a}
 html.xmas #overlayExit{background:rgba(18,63,44,.92)}
 html.xmas #pauseVeil{background:rgba(2,20,12,.58)}
 html.xmas .pause-card{background:linear-gradient(180deg,#174a34,#103d2b);border-color:#b98a2e}
-/* 接禮物：夜空競技場＋雪地＋聖誕靴接禮物（禮物要掉進襪口才算接到，碰靴身不算） */
+/* 接禮物：夜空競技場＋雪地＋聖誕靴接禮物（碰到靴子任何部位就算接到） */
 html.xmas .arena{background:linear-gradient(180deg,#07301f 0%,#14532d 58%,#2ea36b 100%);
   border:2px solid rgba(217,164,65,.75);box-shadow:inset 0 0 44px rgba(0,0,0,.4)}
 html.xmas .arena::before{content:"🎄　🌙";position:absolute;top:8px;left:0;right:0;height:52px;
@@ -697,7 +697,7 @@ html.xmas .arena .cookie-item.golden{font-size:calc(44px*var(--catch-scale));z-i
 html.xmas .arena .basket{z-index:2;filter:drop-shadow(0 6px 9px rgba(0,0,0,.45));font-size:0}
 html.xmas .arena .basket::before{content:"";display:block;width:calc(62px*var(--catch-scale));height:calc(61px*var(--catch-scale));
   background:url(assets/xmas-boot.webp) center/contain no-repeat}
-/* 禮物掉進襪口：被吸進去縮小消失（在靴子後面，開口以下被靴身遮住） */
+/* 接到的禮物被吸進襪口：縮小消失（在靴子後面，開口以下被靴身遮住） */
 html.xmas .arena .cookie-item.sucking{animation:none;z-index:1}
 html.xmas .arena .basket.gulp{animation:bootGulp .34s ease}
 @keyframes bootGulp{35%{transform:translateX(-50%) scale(1.07,.9)}70%{transform:translateX(-50%) scale(.97,1.05)}}
@@ -4714,7 +4714,7 @@ var mini={playing:false,paused:false,score:0,lives:3,cookies:[],basketX:.5,raf:n
    以手機競技場實際寬度約 354px（390px 螢幕扣邊距）為基準，
    手機 scale=1，靴子維持原本 62px、判定完全不變；
    平板／筆電競技場約 636px（有最大寬度上限）時 scale≈1.8，靴子約 111px，
-   佔畫布比例與手機相同，襪口判定、禮物、平常版籃子與餅乾同步放大；
+   佔畫布比例與手機相同，靴子判定、禮物、平常版籃子與餅乾同步放大；
    上限 2.2 只防異常寬的畫布，不會壓到平板／筆電的正常放大。 */
 function catchScale(w){return Math.max(1,Math.min(2.2,(w||354)/354))}
 function syncCatchScale(){
@@ -4723,31 +4723,41 @@ function syncCatchScale(){
   return s;
 }
 function setBasket(xRatio){
-  /* 聖誕靴寬 62px×scale，移動範圍讓整隻靴子都留在競技場裡，襪口接得到左右兩邊的禮物 */
+  /* 聖誕靴寬 62px×scale，移動範圍讓整隻靴子都留在競技場裡，靴子接得到左右兩邊的禮物 */
   var w=$("arena").clientWidth||340,halfBoot=31*syncCatchScale();
   var lo=isXmas()?Math.min(.2,halfBoot/w):.06,hi=isXmas()?Math.max(.8,1-halfBoot/w):.94;
   mini.basketX=Math.max(lo,Math.min(hi,xRatio));
   $("basket").style.left=(mini.basketX*100)+"%";
 }
-/* 接取判定幾何：平常版籃子維持寬鬆判定；聖誕版禮物要掉進襪口那個洞才算接到。
-   靴子圖寬 62px×scale，襪口約在靴身右上：中心在靴寬 67.5% 處、寬約 31px×scale
-   （跟開口實際大小一致），開口平面在靴頂下約 7px×scale。
-   碰到靴身（開口平面以下才移過來）不算接到。 */
+/* 接取判定幾何：平常版籃子維持寬鬆判定；聖誕版禮物碰到聖誕靴任何部位
+   （襪口、靴筒、靴身、靴尖）就算接到，不用掉進襪口才算。
+   靴子圖寬 62px×scale、高 61px×scale，形狀是 L 形：右邊靴筒＋下方靴身，
+   左上角是空的。所以判定用兩塊矩形拼出靴形（靴筒＋靴身），
+   左上空位不會隔空接到，看起來碰到才算。
+   襪口中心（靴寬 67.5% 處、靴頂下約 7px×scale）只留給吸進去動畫用。 */
 function catchGeometry(){
   var arena=$("arena"),w=arena.clientWidth||340,h=arena.clientHeight||360,s=syncCatchScale();
   if(isXmas()){
-    var bootW=62*s,bootH=61*s,bottom=8*s;
+    var bootW=62*s,bootH=61*s,bottom=8*s,bootLeft=mini.basketX*w-bootW/2,bootTop=h-bottom-bootH;
     return {xmas:true,w:w,h:h,scale:s,
       openingCenterX:mini.basketX*w+(0.675-0.5)*bootW,
-      openingY:h-bottom-bootH+7*s,halfWidth:15.5*s};
+      openingY:bootTop+7*s,halfWidth:15.5*s,
+      bootLeft:bootLeft,bootTop:bootTop,bootW:bootW,bootH:bootH};
   }
   return {xmas:false,w:w,h:h,scale:s,openingCenterX:mini.basketX*w,openingY:h-52*s,halfWidth:w*.11};
 }
 function isCaught(r,prevY,geo){
   if(geo.xmas){
-    /* 禮物中心穿過襪口平面、且水平位置落在開口寬度內，才算掉進襪子 */
-    return prevY<geo.openingY+4*geo.scale&&r.y>=geo.openingY-2*geo.scale&&
-      Math.abs(r.x*geo.w-geo.openingCenterX)<=geo.halfWidth;
+    /* 禮物（金色禮物盒更大）邊緣碰到靴筒或靴身任一塊，就算接到 */
+    var gx=r.x*geo.w,half=(r.golden?21:16)*geo.scale;
+    var leg={x1:geo.bootLeft+geo.bootW*.42,x2:geo.bootLeft+geo.bootW,
+             y1:geo.bootTop,y2:geo.bootTop+geo.bootH};
+    var foot={x1:geo.bootLeft,x2:geo.bootLeft+geo.bootW,
+              y1:geo.bootTop+geo.bootH*.48,y2:geo.bootTop+geo.bootH};
+    function touches(b){
+      return gx+half>=b.x1&&gx-half<=b.x2&&r.y+half>=b.y1&&r.y-half<=b.y2;
+    }
+    return touches(leg)||touches(foot);
   }
   return r.y>=geo.openingY-14*geo.scale&&r.y<=geo.openingY+26*geo.scale&&
     Math.abs(r.x-mini.basketX)<.11;
@@ -4804,7 +4814,8 @@ function spawnCookie(){
   /* 聖誕期間偶爾掉下金色禮物盒：接到爆發獎勵，漏接不扣愛心 */
   var golden=isXmas()&&Math.random()<.09;
   el.className="cookie-item"+(golden?" golden":"");
-  el.textContent=golden?"🎁":(isXmas()?["🎁","🍪","🎁","🍬","🧦","🔔","⭐"][Math.floor(Math.random()*7)]:"🍪");
+  /* 掉落物不放🧦襪子圖標，避免跟接禮物的聖誕靴搞混 */
+  el.textContent=golden?"🎁":(isXmas()?["🎁","🍪","🎁","🍬","🍭","🔔","⭐"][Math.floor(Math.random()*7)]:"🍪");
   var x=.07+Math.random()*.86;
   el.style.left=(x*100)+"%";el.style.top="-30px";
   $("arena").appendChild(el);
@@ -4914,7 +4925,7 @@ function startMini(){
   miniPlays++;saveProfile();
   updateCatchHud();
   $("catchResult").classList.add("hidden");
-  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴，讓它們掉進襪口裡。發光的金色禮物盒記得接，會爆糖果喔。漏掉扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接。漏掉扣一顆愛心，3 顆沒了才結算。";
+  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴去碰，碰到靴子就算接到。發光的金色禮物盒記得接，會爆糖果喔。漏掉扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接。漏掉扣一顆愛心，3 顆沒了才結算。";
   $("miniStartBtn").textContent="重新開始";
   $("miniDrawBtn").classList.add("hidden");
   setBasket(.5);
@@ -6098,7 +6109,7 @@ function xmasSwapTargets(){
      xmas:"⛄ 敲雪人<small>20 秒敲到 12 個</small>"},
     {el:document.querySelector("#gameCatch>h2"),xmas:"🎁 接禮物大作戰"},
     {el:document.querySelector("#gameCatch>p"),
-     xmas:"🎁 禮物、餅乾、糖果會掉下來，左右滑移動聖誕靴，要掉進襪口裡才算接到，碰到靴子不算喔。偶爾有<b>金色禮物盒</b>，接到會爆糖果、一次算 5 個，還回一顆愛心，漏掉也不扣。可以一直玩，<b>每接住 10 個換抽卡 ×1</b>；漏掉一個扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。"},
+     xmas:"🎁 禮物、餅乾、糖果會掉下來，左右滑移動聖誕靴，碰到靴子就算接到，不用掉進襪口喔。偶爾有<b>金色禮物盒</b>，接到會爆糖果、一次算 5 個，還回一顆愛心，漏掉也不扣。可以一直玩，<b>每接住 10 個換抽卡 ×1</b>；漏掉一個扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameMemory>h2"),xmas:"🎄 聖誕記憶翻牌"},
     {el:document.querySelector("#gameMemory>p"),
      xmas:"翻兩張聖誕牌，圖案一樣就配對成功，全部配完換抽卡 ×1。每局一定有 🍪🍬🦌🎁⛄，其他隨機，玩幾次都不一樣。"},
@@ -6247,7 +6258,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v35";
+  var OFFLINE_CACHE="zb1-offline-v36";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
