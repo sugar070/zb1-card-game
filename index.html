@@ -964,10 +964,10 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <h2>🍪 接餅乾大作戰</h2>
           <p>手指（或滑鼠）左右滑，移動籃子接餅乾。可以一直玩，<b>每接住 10 塊換抽卡 ×1</b>；漏掉一塊扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。</p>
           <div class="mini-hud">
-            <span>🍪 接到 <b id="miniScore">0</b> 塊</span>
+            <span id="miniScoreChip">🍪 接到 <b id="miniScore">0</b> 塊</span>
             <span id="miniHearts" aria-label="剩餘愛心">❤️❤️❤️</span>
             <span>🎴 累積抽卡 ×<b id="miniEarned">0</b></span>
-            <span>🎯 再 <b id="miniLeft">10</b> 塊換一次</span>
+            <span id="miniLeftChip">🎯 再 <b id="miniLeft">10</b> 塊換一次</span>
           </div>
           <div class="arena" id="arena" aria-label="接餅乾遊戲區，左右移動籃子接餅乾">
             <div class="basket" id="basket">🧺</div>
@@ -1025,7 +1025,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <h2>🔨 敲餅乾</h2>
           <p>餅乾會從洞裡冒出來，<b>20 秒</b>內敲到 <b>12 塊</b>就換抽卡 ×1，手速要快喔。</p>
           <div class="mini-hud">
-            <span>🍪 敲到 <b id="whackScore">0</b> / 12</span>
+            <span id="whackScoreChip">🍪 敲到 <b id="whackScore">0</b> / 12</span>
             <span>⏱️ 剩 <b id="whackTime">20</b> 秒</span>
           </div>
           <div class="whack-grid" id="whackGrid" aria-label="敲餅乾遊戲區"></div>
@@ -6177,6 +6177,9 @@ function xmasSwapTargets(){
     {el:$("memStartBtn"),xmas:"開始翻聖誕牌！"},
     {el:$("jumpStartBtn"),xmas:"🎅 開始跳跳！"},
     {el:$("whackStartBtn"),xmas:"開始敲雪人！"},
+    {el:$("miniScoreChip"),xmas:"🎁 接到 <b id=\"miniScore\">0</b> 個"},
+    {el:$("miniLeftChip"),xmas:"🎯 再 <b id=\"miniLeft\">10</b> 個換一次"},
+    {el:$("whackScoreChip"),xmas:"⛄ 敲到 <b id=\"whackScore\">0</b> / 12"},
     {el:$("miniMsg"),xmas:"按開始就掉禮物了，一直接到愛心沒了再結算。"},
     {el:$("memMsg"),xmas:"按開始，洗好聖誕牌等你翻。"},
     {el:$("jumpMsg"),xmas:"按開始，再點畫面讓餅乾騎麋鹿起飛，一直跳到輸再結算。"},
@@ -6309,7 +6312,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v38";
+  var OFFLINE_CACHE="zb1-offline-v39";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
