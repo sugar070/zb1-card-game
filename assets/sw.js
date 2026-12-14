@@ -15,7 +15,7 @@
      沒看過的離線抓不到，頁面端會顯示佔位圖提示需要網路。
    - 雲端存檔等非圖片的跨站請求一律不快取，直接走網路，避免讀到舊存檔。 */
 "use strict";
-var CACHE_NAME = "zb1-offline-v27";
+var CACHE_NAME = "zb1-offline-v32";
 var BASE = /\/assets\/sw\.js$/.test(self.location.pathname)
   ? new URL("../", self.location.href).href
   : new URL("./", self.location.href).href;
@@ -54,7 +54,7 @@ self.addEventListener("install", function (event) {
 var ASSET_FILES = [
   "assets/hero-jiwoong.jpg", "assets/hero-zhanghao-left.jpg",
   "assets/hero-zhanghao-right.jpg", "assets/xmas-sleigh.webp",
-  "assets/xmas-snowman.webp", "assets/xmas-boot.webp", "assets/xmas-boat.webp"
+  "assets/xmas-snowman.webp", "assets/xmas-boot.webp"
 ];
 function precacheAssetsInBackground() {
   return fetch(BASE + ASSET_FILES[0], { method: "HEAD", cache: "no-store" })
