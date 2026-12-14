@@ -3907,12 +3907,11 @@ $("memStartBtn").addEventListener("click",function(){this.blur();startMemory()})
 /* ---------- 小遊戲：餅乾跳跳 ---------- */
 var jump={playing:false,paused:false,started:false,score:0,y:0,vy:0,pipes:[],raf:null,lastTs:0,w:640,h:360,dead:false,settled:true,pipeSeq:0};
 var JUMP_GRAVITY=880,JUMP_FLAP=-295,JUMP_SPEED=132,JUMP_GAP=150,JUMP_PIPE_W=62,JUMP_R=16;
-/* 聖誕素材（使用者提供的雪橇／雪人圖去背版）：跳跳背景＋餅乾坐的小雪橇船身 */
-var xmasSleighImg=new Image(),xmasSnowmanImg=new Image(),xmasBoatImg=new Image();
+/* 聖誕素材（使用者提供的雪橇／雪人圖去背版）：跳跳背景用；主角麋鹿是 canvas 直接畫的 */
+var xmasSleighImg=new Image(),xmasSnowmanImg=new Image();
 if(isXmas()){
   xmasSleighImg.src="assets/xmas-sleigh.webp";
   xmasSnowmanImg.src="assets/xmas-snowman.webp";
-  xmasBoatImg.src="assets/xmas-boat.webp";
 }
 function xmasImgReady(img){return img.complete&&img.naturalWidth>0}
 function jumpCanvasSize(){
@@ -4029,6 +4028,124 @@ function drawJumpPipe(ctx,x,y,w,h,capAtBottom,kind){
   ctx.fillStyle="rgba(255,255,255,.35)";
   ctx.fillRect(x+8,y,7,h);
 }
+/* 聖誕主角：戴聖誕帽的餅乾騎在麋鹿背上往右飛（鹿頭朝右，跟前進方向一樣）。
+   麋鹿整隻用 canvas 畫：鹿角、紅鼻子、鈴鐺項圈，四條腿奔跑動畫；
+   身體傾斜沿用 drawJump 的 tilt（跟跳躍速度連動）。碰撞判定維持原本的圓，不會變難 */
+function drawXmasHero(ctx){
+  var t=Date.now()/105;
+  var bob=Math.sin(t*2)*1.3;
+  ctx.save();
+  ctx.translate(0,bob);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  function leg(hipX,hipY,phase,color){
+    var swing=Math.sin(t+phase)*11,lift=Math.max(0,Math.cos(t+phase))*6;
+    var kneeX=hipX+swing*.55,kneeY=hipY+10-lift*.4;
+    var hoofX=hipX+swing,hoofY=hipY+19-lift;
+    ctx.strokeStyle=color;ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(hipX,hipY);ctx.lineTo(kneeX,kneeY);ctx.lineTo(hoofX,hoofY);ctx.stroke();
+    ctx.fillStyle="#4a2c14";
+    ctx.beginPath();ctx.ellipse(hoofX+1.5,hoofY+1,4,2.8,0,0,Math.PI*2);ctx.fill();
+  }
+  function antler(bx,by,color,scale){
+    ctx.strokeStyle=color;ctx.lineWidth=3.2;
+    ctx.beginPath();
+    ctx.moveTo(bx,by);
+    ctx.quadraticCurveTo(bx-3*scale,by-10*scale,bx-9*scale,by-16*scale);
+    ctx.moveTo(bx-2*scale,by-7*scale);
+    ctx.quadraticCurveTo(bx+2*scale,by-11*scale,bx+3*scale,by-16*scale);
+    ctx.moveTo(bx-6*scale,by-13*scale);
+    ctx.quadraticCurveTo(bx-11*scale,by-15*scale,bx-14*scale,by-20*scale);
+    ctx.stroke();
+  }
+  /* 遠側的腿＋遠側鹿角（深一點，墊在身體後面） */
+  leg(15,15,Math.PI,"#7d4f26");
+  leg(-15,15,0,"#7d4f26");
+  antler(26,-15,"#b98d54",.85);
+  /* 尾巴 */
+  ctx.fillStyle="#fff6ea";
+  ctx.beginPath();ctx.ellipse(-27,1,6.5,4.2,-.55,0,Math.PI*2);ctx.fill();
+  /* 身體＋肚子 */
+  ctx.fillStyle="#a9713f";
+  ctx.beginPath();ctx.ellipse(0,8,27,13.5,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e8c39a";
+  ctx.beginPath();ctx.ellipse(2,14,19,7.5,0,0,Math.PI*2);ctx.fill();
+  /* 近側的腿（前後交錯奔跑） */
+  leg(17,16,0,"#96602f");
+  leg(-17,16,Math.PI,"#96602f");
+  /* 脖子＋胸前白毛 */
+  ctx.strokeStyle="#a9713f";ctx.lineWidth=14;
+  ctx.beginPath();ctx.moveTo(17,4);ctx.lineTo(29,-7);ctx.stroke();
+  ctx.fillStyle="#fff6ea";
+  ctx.beginPath();ctx.ellipse(24,7,6,8,.5,0,Math.PI*2);ctx.fill();
+  /* 鈴鐺項圈 */
+  ctx.strokeStyle="#c1274d";ctx.lineWidth=5.5;
+  ctx.beginPath();ctx.moveTo(21,-4);ctx.lineTo(28,7);ctx.stroke();
+  ctx.fillStyle="#ffd166";
+  ctx.beginPath();ctx.arc(29,10,4.6,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#b8860b";ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(25.5,11.5);ctx.lineTo(32.5,11.5);ctx.stroke();
+  ctx.fillStyle="#8a5a00";
+  ctx.beginPath();ctx.arc(29,13,1.3,0,Math.PI*2);ctx.fill();
+  /* 耳朵 */
+  ctx.fillStyle="#a9713f";
+  ctx.beginPath();ctx.ellipse(24,-14,6.5,3.6,-.6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#f2b8c6";
+  ctx.beginPath();ctx.ellipse(24,-14,3.8,1.9,-.6,0,Math.PI*2);ctx.fill();
+  /* 頭（朝右）＋口鼻＋紅鼻子 */
+  ctx.fillStyle="#b57a45";
+  ctx.beginPath();ctx.ellipse(34,-10,11,9,.15,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e8c39a";
+  ctx.beginPath();ctx.ellipse(43,-5,7.5,5.5,.1,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#7d4f26";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(42,-3.5,3.4,.15,Math.PI*.75);ctx.stroke();
+  ctx.fillStyle="#e63946";
+  ctx.beginPath();ctx.arc(49.5,-7.5,4.4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  ctx.beginPath();ctx.arc(48,-9.2,1.4,0,Math.PI*2);ctx.fill();
+  /* 眼睛＋腮紅 */
+  ctx.fillStyle="#2b1a0e";
+  ctx.beginPath();ctx.arc(35,-13,2.1,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();ctx.arc(35.8,-13.8,.8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(255,143,163,.55)";
+  ctx.beginPath();ctx.arc(38,-6.5,3.4,0,Math.PI*2);ctx.fill();
+  /* 近側鹿角 */
+  antler(31,-16,"#d9b380",1);
+  /* 鞍墊毯 */
+  ctx.fillStyle="#c1274d";
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(-17,-5,27,12,5);else ctx.rect(-17,-5,27,12);
+  ctx.fill();
+  ctx.strokeStyle="#ffd166";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-15,4.5);ctx.lineTo(8,4.5);ctx.stroke();
+  /* 紅圍巾在身後飄 */
+  var wave=Math.sin(t*2.4)*3;
+  ctx.strokeStyle="#c1274d";ctx.lineWidth=6;
+  ctx.beginPath();
+  ctx.moveTo(-13,-9);
+  ctx.quadraticCurveTo(-24,-11+wave,-33,-6+wave);
+  ctx.stroke();
+  /* 韁繩：餅乾牽到項圈 */
+  ctx.strokeStyle="#7a4a21";ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(7,-13);
+  ctx.quadraticCurveTo(19,-6,27,5);
+  ctx.stroke();
+  /* 餅乾坐在鹿背上＋聖誕帽 */
+  ctx.font="34px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("🍪",-3,-15);
+  ctx.fillStyle="#c1274d";
+  ctx.beginPath();
+  ctx.moveTo(-19,-27);ctx.quadraticCurveTo(-8,-44,7,-45);
+  ctx.quadraticCurveTo(15,-45,14,-37);ctx.quadraticCurveTo(4,-33,10,-26);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(-20,-31,33,9,4.5);else ctx.rect(-20,-31,33,9);
+  ctx.fill();
+  ctx.beginPath();ctx.arc(14,-40,6,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
 function drawJump(){
   var c=$("jumpCanvas"),ctx=c.getContext("2d");
   var dpr=jumpCanvasSize(),w=jump.w,h=jump.h;
@@ -4093,29 +4210,8 @@ function drawJump(){
   ctx.translate(cx,jump.y);
   var tilt=jump.started?Math.max(-.45,Math.min(.8,jump.vy/620)):Math.sin(Date.now()/280)*.08;
   ctx.rotate(tilt);
-  ctx.font="38px serif";
-  ctx.fillText("🍪",0,2);
-  if(xmasSky){ /* 餅乾坐在小雪橇上（船身蓋住餅乾下半部）＋戴聖誕帽＋綠圍巾。
-                 碰撞判定維持原本的圓，不會變難 */
-    if(xmasImgReady(xmasBoatImg)){
-      var btW=82,btH=btW*xmasBoatImg.naturalHeight/xmasBoatImg.naturalWidth;
-      ctx.drawImage(xmasBoatImg,-btW/2+3,-4,btW,btH);
-    }
-    ctx.fillStyle="#1d7a4a";
-    ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(-14,4,28,8,4);else ctx.rect(-14,4,28,8);
-    ctx.fill();
-    ctx.fillStyle="#c1274d";
-    ctx.beginPath();
-    ctx.moveTo(-16,-13);ctx.quadraticCurveTo(-4,-30,12,-31);
-    ctx.quadraticCurveTo(20,-31,19,-23);ctx.quadraticCurveTo(8,-19,14,-12);
-    ctx.closePath();ctx.fill();
-    ctx.fillStyle="#ffffff";
-    ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(-17,-17,34,9,4.5);else ctx.rect(-17,-17,34,9);
-    ctx.fill();
-    ctx.beginPath();ctx.arc(19,-26,6.5,0,Math.PI*2);ctx.fill();
-  }
+  if(xmasSky)drawXmasHero(ctx); /* 餅乾騎麋鹿往右飛 */
+  else{ctx.font="38px serif";ctx.fillText("🍪",0,2)}
   ctx.restore();
   if(jump.dead){
     ctx.font="30px serif";
@@ -4190,7 +4286,7 @@ function startJump(){
   drawJump();
   jump.playing=true;jump.paused=false;jump.lastTs=0;jump.settled=false;
   miniPlays++;saveProfile();
-  $("jumpMsg").textContent=isXmas()?"準備好了就點遊戲畫面，戴聖誕帽的餅乾坐上小雪橇起飛！穿過聖誕樹和拐杖糖，一直跳到輸為止，每 5 個柱子換抽卡 ×1。":"準備好了就點遊戲畫面，餅乾會起飛！一直跳到輸為止，每 5 個柱子換抽卡 ×1。";
+  $("jumpMsg").textContent=isXmas()?"準備好了就點遊戲畫面，戴聖誕帽的餅乾騎上麋鹿起飛！穿過聖誕樹和拐杖糖，一直跳到輸為止，每 5 個柱子換抽卡 ×1。":"準備好了就點遊戲畫面，餅乾會起飛！一直跳到輸為止，每 5 個柱子換抽卡 ×1。";
   $("jumpStartBtn").textContent="重新開始";
   $("jumpDrawBtn").classList.add("hidden");
   syncPauseBtn();
@@ -4765,7 +4861,7 @@ function xmasSwapTargets(){
      xmas:"翻開兩張聖誕牌，圖案相同就配對成功，全部配對完就得抽卡 ×1。每局必有 🍪🍬🦌🎁⛄，其他聖誕圖案隨機換，玩幾次都不一樣！"},
     {el:document.querySelector("#gameJump>h2"),xmas:"🎅 餅乾跳跳"},
     {el:document.querySelector("#gameJump>p"),
-     xmas:"戴聖誕帽的餅乾坐上小雪橇出發！<b>點一下螢幕</b>（或按空白鍵）雪橇就會載著餅乾往上跳，穿過聖誕樹和拐杖糖柱子的縫隙。這是<b>無盡模式</b>：一直連著玩，<b>每通過 5 個柱子換抽卡 ×1</b>，撞到或掉到雪地上（輸了）才結算。聖誕老人雪橇會在背景飛過，玩到一半可以按右上角 ⏸ 暫停。"},
+     xmas:"戴聖誕帽的餅乾騎上麋鹿出發！<b>點一下螢幕</b>（或按空白鍵）麋鹿就會載著餅乾往上跳，穿過聖誕樹和拐杖糖柱子的縫隙。這是<b>無盡模式</b>：一直連著玩，<b>每通過 5 個柱子換抽卡 ×1</b>，撞到或掉到雪地上（輸了）才結算。聖誕老人雪橇會在背景飛過，玩到一半可以按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameWhack>h2"),xmas:"⛄ 敲雪人"},
     {el:document.querySelector("#gameWhack>p"),
      xmas:"雪人、禮物和聖誕老人會從雪堆裡冒出來，<b>20 秒</b>內敲到 <b>12 個</b>就成功得抽卡 ×1，手速要快！"},
@@ -4778,7 +4874,7 @@ function xmasSwapTargets(){
     {el:$("whackStartBtn"),xmas:"開始敲雪人！"},
     {el:$("miniMsg"),xmas:"按開始，禮物就會掉下來！一直接到愛心沒了為止，再結算抽卡次數。"},
     {el:$("memMsg"),xmas:"按開始，聖誕牌會洗好等你翻！"},
-    {el:$("jumpMsg"),xmas:"按開始，再點遊戲畫面讓坐雪橇的餅乾起飛！一直跳到輸為止，再結算抽卡次數。"},
+    {el:$("jumpMsg"),xmas:"按開始，再點遊戲畫面讓騎麋鹿的餅乾起飛！一直跳到輸為止，再結算抽卡次數。"},
     {el:$("whackMsg"),xmas:"按開始，雪人就要從雪堆冒出來啦！"},
     {el:document.querySelector("#miniView .center p"),
      xmas:"選一種聖誕小遊戲來玩，<b>成功就得抽卡 ×1</b>，失敗可以馬上重試。接禮物和餅乾跳跳都是<b>無盡模式</b>，可以一直連著玩到輸為止，再一起結算抽卡次數；玩到一半還可以按右上角<b>⏸ 暫停</b>休息一下！"},
@@ -4904,12 +5000,12 @@ document.addEventListener("visibilitychange",function(){
    沒看過的離線顯示佔位圖並提示需要網路（下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v28";
+  var OFFLINE_CACHE="zb1-offline-v29";
   var TOTAL=100; /* 跟上面 TOTAL_PHOTOS 同步 */
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
-    "assets/xmas-sleigh.webp","assets/xmas-snowman.webp","assets/xmas-boot.webp","assets/xmas-boat.webp"
+    "assets/xmas-sleigh.webp","assets/xmas-snowman.webp","assets/xmas-boot.webp"
   ];
   function abs(rel){try{return new URL(rel,document.baseURI).href}catch(e){return rel}}
   function galleryUrls(){
@@ -5013,11 +5109,10 @@ document.addEventListener("visibilitychange",function(){
       document.head.appendChild(st);
     }).catch(function(){});
   }
-  /* ----- 小遊戲畫布裡的雪橇／雪人／船圖片，離線時從快取換上 ----- */
+  /* ----- 小遊戲畫布裡的雪橇／雪人圖片，離線時從快取換上 ----- */
   function fixCanvasImages(){
     [["xmasSleighImg","assets/xmas-sleigh.webp"],
-     ["xmasSnowmanImg","assets/xmas-snowman.webp"],
-     ["xmasBoatImg","assets/xmas-boat.webp"]].forEach(function(pair){
+     ["xmasSnowmanImg","assets/xmas-snowman.webp"]].forEach(function(pair){
       var img=window[pair[0]];
       if(!img||!(img.complete&&img.naturalWidth===0))return;
       cacheMatch(abs(pair[1])).then(function(hit){
