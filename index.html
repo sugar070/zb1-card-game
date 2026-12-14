@@ -34,7 +34,7 @@ input{font:inherit}
 .identity{max-width:860px;margin:0 auto;padding-top:18px;text-align:center}
 .identity .en{font-family:"Baloo 2",sans-serif;color:var(--rose);letter-spacing:.18em;font-weight:800;font-size:15px}
 .identity h1{font-size:clamp(40px,8vw,66px);margin:6px 0 8px;font-weight:900;line-height:1.1}
-.identity .sub{color:var(--sub);font-size:16.5px;line-height:1.75;margin:0 auto 8px;max-width:36em}
+.identity .sub{color:var(--sub);font-size:16.5px;line-height:1.75;margin:0 auto 8px;max-width:36em;text-align:left}
 .fanmini{display:flex;justify-content:center;margin:18px 0 6px}
 .fanmini img{width:min(128px,30vw);aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:4px solid #fff;box-shadow:var(--shadow)}
 .fanmini img:nth-child(1){transform:rotate(-7deg) translateX(14px)}
@@ -58,7 +58,7 @@ button.who:hover{transform:translateY(-3px);border-color:var(--rose)}
 .custom-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .custom-list button{background:var(--chip);border:1.5px solid var(--line);color:var(--ink);
   border-radius:999px;padding:8px 16px;font-weight:800;font-size:14.5px}
-.identity .note{color:var(--sub);font-size:13.5px;margin-top:22px;line-height:1.8}
+.identity .note{color:var(--sub);font-size:13.5px;margin:22px auto 0;line-height:1.8;text-align:left;max-width:44em}
 /* game */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .forwho{background:var(--chip);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14.5px}
@@ -127,8 +127,9 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .quiz-actions .cta{padding:13px 26px;font-size:16px}
 .center{text-align:center}
 .center h2{font-size:clamp(26px,5.4vw,38px);margin:4px 0 8px;font-weight:900;text-wrap:balance}
-#unboxHint{text-wrap:balance}
-.center p{color:var(--sub);line-height:1.75;margin:0 auto 20px;max-width:34em}
+#unboxHint{text-align:left}
+.center p{color:var(--sub);line-height:1.75;margin:0 auto 20px;max-width:34em;text-align:left}
+.center p.big-tickets{text-align:center}
 /* mini game */
 .arena{position:relative;height:360px;border-radius:20px;overflow:hidden;margin:14px auto 16px;max-width:640px;
   background:linear-gradient(180deg,#ffe3ee,#fff2f6 70%);border:2px solid var(--line);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -163,7 +164,7 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .jump-canvas{display:block;width:100%;height:360px;border-radius:20px;border:2px solid var(--line);
   touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#ffe3ee}
 .jump-result,.catch-result{max-width:560px;margin:0 auto 16px;background:color-mix(in srgb,var(--gold) 16%,var(--panel));
-  border:2px dashed var(--gold);border-radius:16px;padding:16px 18px;line-height:1.8;text-align:center}
+  border:2px dashed var(--gold);border-radius:16px;padding:16px 18px;line-height:1.8;text-align:left}
 .jump-result b,.catch-result b{color:var(--rose-d)}
 .jump-result .big,.catch-result .big{font-size:22px;font-weight:900}
 .jump-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(61,21,48,.78);
@@ -331,7 +332,7 @@ html.xmas .multi-cell{border-color:#fff8e7;outline:1.5px solid rgba(217,164,65,.
   font-weight:800;font-size:14px;letter-spacing:.05em}
 .cell .count{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.62);color:#fff;
   font-weight:900;font-size:12px;border-radius:999px;padding:2px 8px;z-index:2}
-.foot{margin-top:26px;text-align:center;color:var(--sub);font-size:13.5px;line-height:1.8}
+.foot{margin-top:26px;text-align:left;color:var(--sub);font-size:13.5px;line-height:1.8}
 .foot a{color:var(--rose-d);font-weight:700}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:110;overflow:hidden}
 .conf{position:absolute;top:-14px;border-radius:3px;animation:fall linear forwards}
@@ -345,7 +346,7 @@ html.xmas .multi-cell{border-color:#fff8e7;outline:1.5px solid rgba(217,164,65,.
 .confirmbox{background:var(--panel);color:var(--ink);border-radius:22px;padding:28px 24px;width:min(400px,90vw);
   text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .confirmbox h3{margin:0 0 10px;font-size:22px;font-weight:900}
-.confirmbox p{color:var(--sub);line-height:1.75;margin:0 0 22px}
+.confirmbox p{color:var(--sub);line-height:1.75;margin:0 0 22px;text-align:left}
 .confirmbox .dangerbtn{background:var(--bad);color:#fff;border:none;border-radius:14px;padding:13px 24px;font-weight:900;font-size:16px}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;
@@ -372,22 +373,22 @@ img.offline-placeholder{object-fit:contain!important;background:var(--chip)}
 .pwbox .lock{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--chip);
   display:flex;align-items:center;justify-content:center;font-size:30px}
 .pwbox h3{margin:0 0 8px;font-size:22px;font-weight:900}
-.pwbox p{color:var(--sub);line-height:1.75;margin:0 0 18px}
+.pwbox p{color:var(--sub);line-height:1.75;margin:0 0 18px;text-align:left}
 .pwbox input{width:100%;text-align:center;border:2px solid var(--line);border-radius:14px;
   padding:13px 10px;font-size:24px;font-weight:900;letter-spacing:.35em;background:var(--bg);
   color:var(--ink);min-height:56px}
 .pwbox input:focus{outline:none;border-color:var(--rose)}
 .pwbox input::placeholder{font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
 .pwbox input.shaking{animation:shake .4s;border-color:var(--bad)}
-.pw-error{color:var(--bad);font-weight:800;font-size:14.5px;min-height:22px;margin:10px 0 4px}
+.pw-error{color:var(--bad);font-weight:800;font-size:14.5px;min-height:22px;margin:10px 0 4px;text-align:left}
 .pwbox .enterbtn{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border:none;
   border-radius:14px;padding:13px 26px;font-weight:900;font-size:16px}
 
 /* ===== 備份存檔（低調放著，換手機時才用） ===== */
 .backupbox{background:var(--panel);color:var(--ink);border-radius:22px;padding:26px 24px;width:min(470px,92vw);
   max-height:92vh;max-height:92dvh;overflow-y:auto;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.backupbox h3{margin:0 0 6px;font-size:22px;font-weight:900;text-align:center}
-.backupbox .lead{color:var(--sub);line-height:1.75;margin:0 0 18px;text-align:center;font-size:15px}
+.backupbox h3{margin:0 0 6px;font-size:22px;font-weight:900}
+.backupbox .lead{color:var(--sub);line-height:1.75;margin:0 0 18px;font-size:15px}
 .backupbox h4{margin:18px 0 8px;font-size:16.5px;font-weight:900}
 .backupbox h4:first-of-type{margin-top:0}
 .backupbox p.hint{color:var(--sub);font-size:13.5px;line-height:1.7;margin:6px 0 0}
@@ -431,7 +432,7 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   padding:28px 30px;text-align:center;box-shadow:var(--shadow);max-width:min(340px,88vw)}
 .pause-card .big{font-size:46px;line-height:1}
 .pause-card h3{margin:8px 0 6px;font-size:24px;font-weight:900}
-.pause-card p{color:var(--sub);line-height:1.7;margin:0 0 18px;font-size:14.5px}
+.pause-card p{color:var(--sub);line-height:1.7;margin:0 0 18px;font-size:14.5px;text-align:left}
 .arena.hurt{animation:shake .4s}
 #overlaySlot{flex:1;min-height:0;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
 #overlaySlot .game-panel{border-top:none;padding:4px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -763,7 +764,7 @@ html.xmas #bootLoader .boot-normal{display:none}
   <div class="boot-emoji" aria-hidden="true"><span class="boot-xmas">🎄</span><span class="boot-normal">🎁</span></div>
   <div class="boot-text">載入中…</div>
   <div class="boot-bar" aria-hidden="true"><i></i></div>
-  <div class="boot-sub">ZB1 問答抽卡準備中</div>
+  <div class="boot-sub">馬上就好</div>
 </div>
 <noscript><style>#bootLoader{display:none}</style></noscript>
 <script>
@@ -785,7 +786,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
   <!-- ===== 🎄 聖誕限定橫幅（只在 2026-12-14 ～ 12-25 顯示） ===== -->
   <div id="xmasBanner" role="note">
     <div class="xb-title">🎄 聖誕限定 · Merry Christmas</div>
-    <div class="xb-sub" id="xmasCountdown">限定到 12 月 25 日，聖誕節當天結束</div>
+    <div class="xb-sub" id="xmasCountdown">到 12/25 而已，聖誕節過完就變回平常的</div>
   </div>
 
   <div class="save-warn" id="saveWarn" role="alert"></div>
@@ -794,7 +795,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
   <section class="identity" id="identityScreen">
     <div class="en">ZEROBASEONE · ZB1</div>
     <h1>我是誰？</h1>
-    <p class="sub">先選你的身分再開始玩。每個身分都有自己的存檔——圖庫收藏和抽卡次數都會自動保存，下次回來選同一個身分就能接著集。</p>
+    <p class="sub">先選你是誰，每個人都有自己的存檔。下次回來選同一個，圖庫跟抽卡次數都還在，接著玩就好。</p>
     <div class="fanmini" aria-hidden="true">
       <img src="assets/hero-zhanghao-left.jpg" alt="">
       <img src="assets/hero-jiwoong.jpg" alt="">
@@ -805,36 +806,36 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       <button class="who" id="whoCookie">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#d99a55"/><circle cx="32" cy="32" r="26" fill="none" stroke="#b5762f" stroke-width="3"/><circle cx="22" cy="24" r="4.5" fill="#5b3a1a"/><circle cx="40" cy="20" r="4" fill="#5b3a1a"/><circle cx="30" cy="38" r="5" fill="#5b3a1a"/><circle cx="44" cy="40" r="4" fill="#5b3a1a"/><circle cx="20" cy="42" r="3.5" fill="#5b3a1a"/></svg></div>
         <div class="nm">餅乾</div>
-        <div class="save" id="saveCookie">尚未開始</div>
-        <span class="go" id="goCookie">🔒 我是餅乾，輸入密碼 →</span>
+        <div class="save" id="saveCookie">還沒開始玩</div>
+        <span class="go" id="goCookie">🔒 我是餅乾 →</span>
       </button>
       <button class="who" id="whoCaramel">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 26h36l-4 24a6 6 0 0 1-6 5H24a6 6 0 0 1-6-5z" fill="#f6c453"/><path d="M12 26c2-8 10-13 20-13s18 5 20 13c-6 3-10-2-14 1s-8 2-12 0-9 2-14-1z" fill="#b5762f"/><circle cx="32" cy="10" r="5" fill="#e8437f"/></svg></div>
         <div class="nm">焦糖</div>
-        <div class="save" id="saveCaramel">尚未開始</div>
-        <span class="go" id="goCaramel">🔒 我是焦糖，輸入密碼 →</span>
+        <div class="save" id="saveCaramel">還沒開始玩</div>
+        <span class="go" id="goCaramel">🔒 我是焦糖 →</span>
       </button>
       <div class="who other">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l5.5 16.5L54 28l-16.5 5.5L32 50l-5.5-16.5L10 28l16.5-5.5z" fill="#f2b544"/><path d="M50 42l2.2 6.8L59 51l-6.8 2.2L50 60l-2.2-6.8L41 51l6.8-2.2z" fill="#e8437f"/></svg></div>
         <div class="nm">其他</div>
-        <div class="save">輸入你的名字，會用這個名字建立專屬存檔</div>
+        <div class="save">打你的名字，就用這個名字玩</div>
         <input id="otherName" type="text" maxlength="12" placeholder="你的名字" autocomplete="off" autocorrect="off" autocapitalize="off" enterkeyhint="done" aria-label="輸入你的名字">
-        <button class="go" id="whoOther">用這個名字開始 →</button>
+        <button class="go" id="whoOther">就用這個名字 →</button>
       </div>
     </div>
     <div class="custom-list" id="customList"></div>
-    <p class="note">☁️ 餅乾和焦糖的存檔會自動同步到雲端：換手機、換瀏覽器、清掉網站資料都沒關係，選同一個身分、輸入密碼就會把存檔抓回來繼續玩，只有按「清除存檔」才會真的消失。「其他」身分的存檔只保存在這台裝置的這個瀏覽器裡，換手機前先按「備份存檔」把存檔碼存起來。<br>📴 第一次用網路打開後，遊戲會先存一份在手機裡，之後沒網路也能打開、輸入密碼繼續玩（答題、小遊戲、抽卡、圖庫都可以，存檔照常保存）；還沒看過的新照片離線時會先顯示佔位圖，連上網路就會出現。</p>
+    <p class="note">☁️ 餅乾跟焦糖的存檔會自己同步到雲端，換手機、換瀏覽器都不怕，選同一個身分輸密碼就回來了。除非你自己按「清除存檔」，不然不會不見。「其他」就只存在這台手機裡，換手機前記得先按「備份存檔」存一下存檔碼。<br>📴 有網路的時候打開一次，之後沒網路也能玩，密碼照樣能輸、存檔照樣存。還沒看過的照片離線時會先空著，連上網路就出現了。</p>
   </section>
 
   <!-- ===== 遊戲 ===== -->
   <div id="gameScreen" class="hidden">
     <div class="topbar">
       <span class="forwho" id="playerChip">餅乾</span>
-      <span class="forwho" id="cloudChip" role="status">💾 已自動存檔</span>
+      <span class="forwho" id="cloudChip" role="status">💾 存好了</span>
       <div class="topbtns">
-        <span class="ticket-chip" id="ticketChip">🎴 可用抽卡 ×0</span>
+        <span class="ticket-chip" id="ticketChip">🎴 抽卡 ×0</span>
         <button class="soundbtn" id="backupBtn">💾 備份存檔</button>
-        <button class="soundbtn" id="switchBtn">👤 切換身分</button>
+        <button class="soundbtn" id="switchBtn">👤 換身分</button>
         <button class="soundbtn danger" id="clearBtn">🗑️ 清除存檔</button>
         <button class="soundbtn" id="soundBtn" aria-pressed="true">🔊 音效開</button>
       </div>
@@ -848,7 +849,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <span>📝 答對 3 題 = 抽卡 ×1</span>
           <span>🎮 小遊戲也能賺抽卡</span>
           <span>🖼️ 圖庫共 100 張</span>
-          <span>🎴 抽卡不重複，集滿為止</span>
+          <span>🎴 不會抽到重複的</span>
         </div>
         <div class="xmas-scene small"><span aria-hidden="true">🎄</span><span aria-hidden="true">🎁</span><span class="burst-host"><img src="assets/xmas-snowman.webp" alt="雪人，點我爆禮物" title="點我爆禮物 🎁" draggable="false"></span><span>🔔</span><span>🧦</span></div>
         <button class="cta" id="startBtn">開始答題 →</button>
@@ -863,16 +864,16 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
     <section class="panel" id="stage">
       <div class="stats">
-        <span class="tickets">🎴 可用抽卡次數：<b id="statTickets">0</b> 次</span>
+        <span class="tickets">🎴 抽卡還有 <b id="statTickets">0</b> 次</span>
         <span>🖼️ 圖庫 <b id="statColl">0</b> / 100 張</span>
         <span>✅ 答對 <b id="statCorrect">0</b> / <b id="statAnswered">0</b> 題</span>
         <span>🎮 小遊戲成功 <b id="statMini">0</b> 次</span>
-        <span class="saved" id="savedChip">💾 已自動存檔</span>
+        <span class="saved" id="savedChip">💾 存好了</span>
       </div>
       <div class="modes" role="tablist" aria-label="玩法選擇">
-        <button class="mode" id="modeQuiz"><span class="mode-title">📝 答 ZB1 題</span><small>答對 3 題得抽卡 ×1</small></button>
-        <button class="mode" id="modeMini"><span class="mode-title">🎮 小遊戲<br>大廳</span><small>4 種遊戲，成功得抽卡 ×1</small></button>
-        <button class="mode" id="modeDraw"><span class="mode-title">🎴 抽卡</span><small id="modeDrawSub">可用 0 次</small></button>
+        <button class="mode" id="modeQuiz"><span class="mode-title">📝 答 ZB1 題</span><small>答對 3 題換抽卡 ×1</small></button>
+        <button class="mode" id="modeMini"><span class="mode-title">🎮 小遊戲<br>大廳</span><small>4 種遊戲，過關換抽卡 ×1</small></button>
+        <button class="mode" id="modeDraw"><span class="mode-title">🎴 抽卡</span><small id="modeDrawSub">還有 0 次</small></button>
       </div>
 
       <div id="idleView" class="center">
@@ -903,29 +904,29 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       <div id="miniView" class="hidden">
         <div class="center">
           <h2>🎮 小遊戲大廳</h2>
-          <p>選一種小遊戲來玩，<b>成功就得抽卡 ×1</b>，失敗可以馬上重試。接餅乾和餅乾跳跳都是<b>無盡模式</b>，可以一直連著玩到輸為止，再一起結算抽卡次數；玩到一半還可以按右上角<b>⏸ 暫停</b>休息一下！</p>
+          <p>隨便挑一個玩，<b>過關就換抽卡 ×1</b>，沒過也沒關係，馬上再來一次。接餅乾跟餅乾跳跳可以一直玩到輸才結算，累積的抽卡一次算；想休息就按右上角 <b>⏸ 暫停</b>。</p>
         </div>
         <div class="game-menu" role="tablist" aria-label="小遊戲選擇">
-          <button class="game-card active" data-game="catch">🍪 接餅乾<small>無盡模式 · 每接 10 塊換抽卡 ×1</small></button>
-          <button class="game-card" data-game="memory">🃏 記憶翻牌<small>圖案每局隨機 · 3 種難度</small></button>
-          <button class="game-card" data-game="jump">🍪 餅乾跳跳<small>無盡模式 · 每 5 個柱子換抽卡 ×1</small></button>
+          <button class="game-card active" data-game="catch">🍪 接餅乾<small>一直玩到輸 · 每 10 塊換抽卡 ×1</small></button>
+          <button class="game-card" data-game="memory">🃏 記憶翻牌<small>每局圖案都不一樣 · 3 種難度</small></button>
+          <button class="game-card" data-game="jump">🍪 餅乾跳跳<small>一直玩到輸 · 每 5 個柱子換抽卡 ×1</small></button>
           <button class="game-card" data-game="whack">🔨 敲餅乾<small>20 秒敲到 12 塊</small></button>
         </div>
 
         <div id="gameCatch" class="game-panel center">
           <h2>🍪 接餅乾大作戰</h2>
-          <p>用手指（或滑鼠）左右移動籃子接餅乾。這是<b>無盡模式</b>：一直連著玩，<b>每接住 10 塊換抽卡 ×1</b>；漏接一塊扣一顆愛心，<b>3 顆愛心沒了才結束結算</b>。速度會慢慢變快一點點，玩到一半可以按右上角 ⏸ 暫停。</p>
+          <p>手指（或滑鼠）左右滑，移動籃子接餅乾。可以一直玩，<b>每接住 10 塊換抽卡 ×1</b>；漏掉一塊扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。</p>
           <div class="mini-hud">
-            <span>🍪 已接到 <b id="miniScore">0</b> 塊</span>
+            <span>🍪 接到 <b id="miniScore">0</b> 塊</span>
             <span id="miniHearts" aria-label="剩餘愛心">❤️❤️❤️</span>
-            <span>🎴 已累積可換抽卡 ×<b id="miniEarned">0</b></span>
-            <span>🎯 再 <b id="miniLeft">10</b> 塊換下一次</span>
+            <span>🎴 累積抽卡 ×<b id="miniEarned">0</b></span>
+            <span>🎯 再 <b id="miniLeft">10</b> 塊換一次</span>
           </div>
           <div class="arena" id="arena" aria-label="接餅乾遊戲區，左右移動籃子接餅乾">
             <div class="basket" id="basket">🧺</div>
           </div>
           <div class="catch-result hidden" id="catchResult" role="status"></div>
-          <p id="miniMsg" style="margin-bottom:14px">按開始，餅乾就會掉下來！一直接到愛心沒了為止，再結算抽卡次數。</p>
+          <p id="miniMsg" style="margin-bottom:14px">按開始就掉餅乾了，一直接到愛心沒了再結算。</p>
           <div class="btnrow">
             <button class="cta" id="miniStartBtn">開始接餅乾！</button>
             <button class="ghost hidden" id="miniDrawBtn">🎴 去抽卡</button>
@@ -934,19 +935,19 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameMemory" class="game-panel center hidden">
           <h2>🃏 記憶翻牌</h2>
-          <p>翻開兩張牌，圖案相同就配對成功，全部配對完就得抽卡 ×1。每局必有 🍪🍬🪑🥔🍠，其他圖案隨機換，玩幾次都不一樣！</p>
+          <p>翻兩張，圖案一樣就配對成功，全部配完換抽卡 ×1。每局一定有 🍪🍬🪑🥔🍠，其他隨機，玩幾次都不一樣。</p>
           <div class="diff-row" role="tablist" aria-label="記憶翻牌難度">
             <button class="diff-btn" data-diff="easy">😊 簡單<small>5 組 · 50 秒</small></button>
             <button class="diff-btn active" data-diff="normal">🙂 普通<small>6 組 · 50 秒</small></button>
             <button class="diff-btn" data-diff="hard">🔥 困難<small>8 組 · 45 秒</small></button>
           </div>
           <div class="mini-hud">
-            <span>🃏 已配對 <b id="memMatched">0</b> / <b id="memTotal">6</b> 組</span>
+            <span>🃏 配對 <b id="memMatched">0</b> / <b id="memTotal">6</b> 組</span>
             <span>👆 翻牌 <b id="memMoves">0</b> 次</span>
             <span>⏱️ 剩 <b id="memTime">50</b> 秒</span>
           </div>
           <div class="mem-grid" id="memGrid" aria-label="記憶翻牌牌桌"></div>
-          <p id="memMsg" style="margin-bottom:14px">按開始，牌會洗好等你翻！</p>
+          <p id="memMsg" style="margin-bottom:14px">按開始，洗好牌等你翻。</p>
           <div class="btnrow">
             <button class="cta" id="memStartBtn">開始翻牌！</button>
             <button class="ghost hidden" id="memDrawBtn">🎴 去抽卡</button>
@@ -955,18 +956,18 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameJump" class="game-panel center hidden">
           <h2>🍪 餅乾跳跳</h2>
-          <p><b>點一下螢幕</b>（或按空白鍵）餅乾就會往上跳，放著不管會慢慢往下掉。這是<b>無盡模式</b>：一直連著玩，穿過越多柱子越好，<b>每通過 5 個柱子換抽卡 ×1</b>，撞到柱子或掉到地上（輸了）才結算。速度會慢慢變快一點點，慢慢來！玩到一半可以按右上角 ⏸ 暫停。</p>
+          <p><b>點一下畫面</b>（或按空白鍵）餅乾就往上跳，不點會慢慢掉。可以一直玩，<b>每過 5 個柱子換抽卡 ×1</b>，撞到或掉地上才結算。會慢慢變快一點，慢慢來就好，想休息按右上角 ⏸ 暫停。</p>
           <div class="mini-hud">
-            <span>🍪 已通過 <b id="jumpScore">0</b> 個柱子</span>
-            <span>🎴 已累積可換抽卡 ×<b id="jumpEarned">0</b></span>
-            <span>🎯 再 <b id="jumpLeft">5</b> 個換下一次</span>
+            <span>🍪 過了 <b id="jumpScore">0</b> 個柱子</span>
+            <span>🎴 累積抽卡 ×<b id="jumpEarned">0</b></span>
+            <span>🎯 再 <b id="jumpLeft">5</b> 個換一次</span>
           </div>
           <div class="jump-wrap">
             <canvas class="jump-canvas" id="jumpCanvas" role="img" aria-label="餅乾跳跳遊戲區，點一下讓餅乾往上跳，穿過柱子縫隙"></canvas>
             <div class="jump-hint" id="jumpHint">👆 點我跳一下！</div>
           </div>
           <div class="jump-result hidden" id="jumpResult" role="status"></div>
-          <p id="jumpMsg" style="margin-bottom:14px">按開始，再點遊戲畫面讓餅乾起飛！一直跳到輸為止，再結算抽卡次數。</p>
+          <p id="jumpMsg" style="margin-bottom:14px">按開始，再點畫面讓餅乾起飛，一直跳到輸再結算。</p>
           <div class="btnrow">
             <button class="cta" id="jumpStartBtn">開始跳跳！</button>
             <button class="ghost hidden" id="jumpDrawBtn">🎴 去抽卡</button>
@@ -975,13 +976,13 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameWhack" class="game-panel center hidden">
           <h2>🔨 敲餅乾</h2>
-          <p>餅乾會從洞裡冒出來，<b>20 秒</b>內敲到 <b>12 塊</b>就成功得抽卡 ×1，手速要快！</p>
+          <p>餅乾會從洞裡冒出來，<b>20 秒</b>內敲到 <b>12 塊</b>就換抽卡 ×1，手速要快喔。</p>
           <div class="mini-hud">
-            <span>🍪 已敲到 <b id="whackScore">0</b> / 12</span>
+            <span>🍪 敲到 <b id="whackScore">0</b> / 12</span>
             <span>⏱️ 剩 <b id="whackTime">20</b> 秒</span>
           </div>
           <div class="whack-grid" id="whackGrid" aria-label="敲餅乾遊戲區"></div>
-          <p id="whackMsg" style="margin-bottom:14px">按開始，餅乾就要冒出來啦！</p>
+          <p id="whackMsg" style="margin-bottom:14px">按開始，餅乾就要冒出來了。</p>
           <div class="btnrow">
             <button class="cta" id="whackStartBtn">開始敲餅乾！</button>
             <button class="ghost hidden" id="whackDrawBtn">🎴 去抽卡</button>
@@ -991,7 +992,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
       <div id="gachaView" class="hidden center">
         <h2 id="unboxTitle">🎁 拆禮物 · 單抽</h2>
-        <p class="big-tickets">可用抽卡次數：<b id="gachaTickets">0</b> 次</p>
+        <p class="big-tickets">抽卡還有 <b id="gachaTickets">0</b> 次</p>
         <div class="eval-banner hidden" id="evalBanner"></div>
         <div class="gift-stage" id="giftStage" role="button" tabindex="0"
              aria-label="禮物盒：拉著蝴蝶結下面其中一條繩角往下拉，像拆鞋帶一樣解開，或點一下盒子打開">
@@ -1030,12 +1031,12 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
         </div>
         <p id="unboxHint"></p>
         <div class="draw-btns" role="group" aria-label="選擇抽卡張數">
-          <button class="draw-btn selected" id="drawBtn" aria-pressed="true"><span class="draw-title">🎴 單抽</span><small id="draw1Sub">消耗 1 次</small></button>
-          <button class="draw-btn" id="draw5Btn" aria-pressed="false"><span class="draw-title">🎴 五抽</span><small id="draw5Sub">消耗 5 次</small></button>
-          <button class="draw-btn" id="draw10Btn" aria-pressed="false"><span class="draw-title">🎴 十抽</span><small id="draw10Sub">消耗 10 次</small></button>
+          <button class="draw-btn selected" id="drawBtn" aria-pressed="true"><span class="draw-title">🎴 單抽</span><small id="draw1Sub">用 1 次</small></button>
+          <button class="draw-btn" id="draw5Btn" aria-pressed="false"><span class="draw-title">🎴 五抽</span><small id="draw5Sub">用 5 次</small></button>
+          <button class="draw-btn" id="draw10Btn" aria-pressed="false"><span class="draw-title">🎴 十抽</span><small id="draw10Sub">用 10 次</small></button>
         </div>
         <div class="btnrow">
-          <button class="ghost hidden" id="earnBtn">先去賺抽卡次數</button>
+          <button class="ghost hidden" id="earnBtn">先去賺抽卡</button>
         </div>
       </div>
 
@@ -1062,13 +1063,13 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       <div class="bar" aria-hidden="true"><i id="collBar" style="width:0%"></i></div>
       <div class="filters">
         <button data-filter="all" class="active">全部 100</button>
-        <button data-filter="owned">已收集</button>
-        <button data-filter="locked">未收集</button>
+        <button data-filter="owned">抽到的</button>
+        <button data-filter="locked">還沒抽到</button>
       </div>
       <div class="grid" id="collGrid"></div>
     </section>
 
-    <p class="foot">粉絲自製小遊戲，圖庫 100 張照片來自共用的「帥哥們」資料夾抽樣；題目資料來源：
+    <p class="foot">這是粉絲自己做的小遊戲，照片從共用的「帥哥們」資料夾抽的，題目是看這幾頁出的：
       <a href="https://zh.wikipedia.org/zh-tw/ZEROBASEONE" target="_blank" rel="noopener">維基百科・ZEROBASEONE</a>、
       <a href="https://zh.wikipedia.org/wiki/%E7%AB%A0%E6%98%8A" target="_blank" rel="noopener">維基百科・章昊</a>、
       <a href="https://en.wikipedia.org/wiki/Kim_Ji-woong" target="_blank" rel="noopener">Wikipedia・Kim Ji-woong</a>、
@@ -1088,7 +1089,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
     <div class="pause-card">
       <div class="big" aria-hidden="true">⏸️</div>
       <h3>暫停中</h3>
-      <p>先休息一下，畫面已經停住了。<br>準備好再按繼續，接著玩！</p>
+      <p>先休息一下，畫面停住了。<br>準備好再按繼續。</p>
       <button class="cta" id="pauseContinueBtn" type="button">▶ 繼續玩</button>
     </div>
   </div>
@@ -1118,25 +1119,25 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
     <div class="pw-error" id="pwError" role="alert"></div>
     <div class="btnrow">
       <button class="ghost" id="pwCancel">先不要</button>
-      <button class="enterbtn" id="pwEnter">進入存檔 →</button>
+      <button class="enterbtn" id="pwEnter">進去 →</button>
     </div>
   </div>
 </div>
 <div class="modal" id="backupModal" role="dialog" aria-label="備份與還原存檔">
   <div class="backupbox">
     <h3>💾 備份存檔</h3>
-    <p class="lead">換手機前備份一下，新手機貼上存檔碼就恢復。<br>平常不用管它，關掉或劃掉遊戲紀錄都還在。</p>
+    <p class="lead">換手機前先備份，新手機貼上存檔碼就回來了。<br>平常不用管它，關掉遊戲紀錄也還在。</p>
 
-    <h4>📋 備份目前的存檔</h4>
+    <h4>📋 現在的存檔</h4>
     <textarea id="backupCodeOut" rows="3" readonly disabled aria-label="目前身分的存檔碼"></textarea>
-    <button class="cta fullbtn" id="backupCopyBtn">一鍵複製存檔碼</button>
+    <button class="cta fullbtn" id="backupCopyBtn">複製存檔碼</button>
     <p class="hint" id="backupOutHint"></p>
 
     <hr class="backup-divider">
 
-    <h4>📥 還原存檔</h4>
-    <textarea id="backupCodeIn" rows="3" disabled placeholder="把存檔碼貼在這裡" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="貼上存檔碼還原"></textarea>
-    <button class="ghost fullbtn" id="backupRestoreBtn">貼上後按這裡還原</button>
+    <h4>📥 貼回來還原</h4>
+    <textarea id="backupCodeIn" rows="3" disabled placeholder="存檔碼貼這裡" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="貼上存檔碼還原"></textarea>
+    <button class="ghost fullbtn" id="backupRestoreBtn">貼好了，按這裡還原</button>
     <p class="backup-error" id="backupError" role="alert"></p>
     <div class="backup-confirm hidden" id="backupConfirm">
       <div id="backupConfirmText"></div>
@@ -1791,9 +1792,9 @@ function loadSaves(){
 var saves=loadSaves();
 storageOK=probeStorage();
 if(!storageOK){
-  showSaveWarn("⚠️ 這台瀏覽器現在不給存檔（可能是無痕模式，或 App 內建瀏覽器的限制），關掉畫面後存檔可能留不住。建議改用 Safari 開啟這個連結再玩；如果已經開始玩，記得按遊戲裡的「💾 備份存檔」把存檔碼存起來。");
+  showSaveWarn("⚠️ 這個瀏覽器不讓我存檔（可能是無痕模式，或 App 裡面開的），關掉之後進度可能就不見了。用 Safari 打開這個連結玩比較保險；已經在玩的話，先按「💾 備份存檔」把存檔碼存起來。");
 }else if(/Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent||"")){
-  showSaveWarn("💾 小提醒：你現在是在 App 內建瀏覽器裡玩，存檔只會留在這個 App 裡；之後如果改用 Safari 或其他 App 開，會看不到這份存檔。固定用同一個方式打開，或按遊戲裡的「💾 備份存檔」把存檔碼存起來最保險。");
+  showSaveWarn("💾 你現在是在 App 裡面玩，存檔只留在這個 App 裡。之後如果用 Safari 或別的 App 開，就看不到這份了。固定用同一個方式開就好，不然就按「💾 備份存檔」把存檔碼存起來。");
 }
 if(navigator.storage&&navigator.storage.persist){
   try{navigator.storage.persist()}catch(e){}
@@ -1826,7 +1827,7 @@ function persistSaves(allowShrink){
     return true;
   }catch(e){
     storageOK=false;
-    if(!storageWarnShown)showSaveWarn("⚠️ 存檔剛剛沒有寫進去，這台瀏覽器可能不給存（無痕模式或 App 內建瀏覽器限制）。建議改用 Safari 開啟這個連結再玩，並先按「💾 備份存檔」把存檔碼存起來，關掉畫面才不會不見。");
+    if(!storageWarnShown)showSaveWarn("⚠️ 剛剛存檔沒存進去，這個瀏覽器可能不讓存（無痕模式或 App 裡面開的）。用 Safari 打開連結玩比較保險，先按「💾 備份存檔」把存檔碼存起來，關掉才不會不見。");
     return false;
   }
 }
@@ -1908,14 +1909,14 @@ function setCloudStatus(key,text){
 }
 function refreshCloudStatusForCurrent(){
   if(!currentKey)return;
-  if(!isCloudId(currentKey)){setCloudStatus(currentKey,"💾 已自動存檔（本機）");return}
+  if(!isCloudId(currentKey)){setCloudStatus(currentKey,"💾 存好了（這台手機）");return}
   var meta=cloudMeta(currentKey),state=cloudState(currentKey);
   if(state.status){setCloudStatus(currentKey,state.status);return}
   if(!navigator.onLine&&(meta.dirty||meta.pendingDeleteRev||meta.needsLoad))
-    setCloudStatus(currentKey,"📴 離線存檔中，連線後自動同步");
+    setCloudStatus(currentKey,"📴 沒網路，先存在手機裡，連上再同步");
   else if(meta.dirty||meta.pendingDeleteRev||meta.needsLoad)
     setCloudStatus(currentKey,"☁️ 同步中…");
-  else setCloudStatus(currentKey,"☁️ 已同步到雲端");
+  else setCloudStatus(currentKey,"☁️ 雲端存好了");
 }
 /* SHA-256（純 JS，任何瀏覽器都能算 token，不用等 crypto.subtle） */
 function sha256Hex(str){
@@ -2120,18 +2121,18 @@ function cloudFailed(key,err,result){
   var code=(result&&result.error)?result.error:(err||"network");
   if(meta.needsLoad)state.loadFailedAt=Date.now();
   if(code==="offline"||!navigator.onLine){
-    setCloudStatus(key,"📴 離線存檔中，連線後自動同步");
+    setCloudStatus(key,"📴 沒網路，先存在手機裡，連上再同步");
   }else if(code==="too_many_attempts"){
     state.blockedUntil=Date.now()+10*60*1000;
-    setCloudStatus(key,"☁️ 雲端同步暫停，存檔在本機");
+    setCloudStatus(key,"☁️ 雲端先停了，存在手機裡");
     scheduleCloudRetry(key,10*60*1000);
   }else if(code==="bad_password"||code==="no_token"){
     state.authFailed=true;
     meta.verified=false;
-    setCloudStatus(key,"☁️ 同步失敗，存檔在本機");
-    if(key===currentKey)toast("☁️ 雲端密碼驗證沒過，先存本機，進度不會不見");
+    setCloudStatus(key,"☁️ 沒同步成功，先存在手機裡");
+    if(key===currentKey)toast("☁️ 雲端那邊密碼沒過，先存在手機裡，進度不會不見");
   }else{
-    setCloudStatus(key,"☁️ 同步失敗，存檔在本機，稍後自動重試");
+    setCloudStatus(key,"☁️ 沒同步成功，先存在手機裡，等等再試");
     scheduleCloudRetry(key,90000);
   }
   persistCloudMeta();
@@ -2140,7 +2141,7 @@ function cloudBlocked(key){
   var state=cloudState(key);
   if(state.authFailed)return true;
   if(state.blockedUntil>Date.now()){
-    setCloudStatus(key,"☁️ 雲端同步暫停，存檔在本機");
+    setCloudStatus(key,"☁️ 雲端先停了，存在手機裡");
     scheduleCloudRetry(key,state.blockedUntil-Date.now()+500);
     return true;
   }
@@ -2152,8 +2153,8 @@ function refreshIdleSummary(){
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+
     (owned>0||tickets>0?"歡迎回來，"+playerName+"！":"準備好了嗎，"+playerName+"？");
   $("idleText").textContent=(owned>0||tickets>0)?
-    "存檔讀回來了：圖庫 "+owned+" / 100 張，可用抽卡 "+tickets+" 次。答題或玩小遊戲賺更多抽卡，把圖庫一張張點亮吧！":
-    (isXmas()?"先答題或玩聖誕小遊戲賺到抽卡次數，再來拆禮物盒。抽到的照片會在下方圖庫亮起來，沒抽到的是禮物暗格，全部自動存進「"+playerName+"」的存檔。":"先答題或玩小遊戲賺到抽卡次數，再來拆禮物盒。抽到的照片會在下方圖庫亮起來，沒抽到的是暗的剪影，全部自動存進「"+playerName+"」的存檔。");
+    "存檔都在：圖庫 "+owned+" / 100 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
+    (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+playerName+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗的，都會存在「"+playerName+"」的存檔裡。");
 }
 function applyProfile(key,p){
   p=cloneProfile(p,identityName(key));
@@ -2177,8 +2178,8 @@ function clearLocalProfile(key){
   if(key===currentKey){
     collection={};tickets=0;totalDraws=0;totalCorrect=0;totalAnswered=0;
     miniWins=0;miniPlays=0;currentCleared=false;correctThisRound=0;
-    $("idleTitle").textContent="全新開始，"+playerName+"！";
-    $("idleText").textContent="圖庫和抽卡次數都歸零了。答題或玩小遊戲，重新開始收集吧！";
+    $("idleTitle").textContent="從頭開始，"+playerName+"！";
+    $("idleText").textContent="圖庫跟抽卡都歸零了，答題或玩小遊戲，重新收集吧。";
     show("idleView");renderStats();renderCollection();
   }
   return hadProgress;
@@ -2202,9 +2203,9 @@ function handleCloudDeleted(key,tomb){
   meta.pendingDeleteRev=0;meta.dirty=false;meta.syncedRev=tomb.rev;
   meta.postDeleteProgress=false;
   var hadProgress=clearLocalProfile(key);
-  setCloudStatus(key,"☁️ 雲端存檔已刪除");
+  setCloudStatus(key,"☁️ 雲端那份刪掉了");
   persistCloudMeta();
-  if(hadProgress&&key===currentKey)toast("☁️ 雲端存檔已刪除，已全新開始");
+  if(hadProgress&&key===currentKey)toast("☁️ 雲端那份刪掉了，從頭開始");
 }
 function mergeCloudProfile(key,cloud){
   var meta=cloudMeta(key);
@@ -2216,9 +2217,9 @@ function mergeCloudProfile(key,cloud){
     meta.deletedRev=Math.max(meta.deletedRev,cloud.rev);
     meta.syncedRev=cloud.rev;meta.dirty=false;meta.postDeleteProgress=false;
     var hadProgress=clearLocalProfile(key);
-    setCloudStatus(key,"☁️ 已同步到雲端");
+    setCloudStatus(key,"☁️ 雲端存好了");
     persistCloudMeta();
-    if(hadProgress&&key===currentKey)toast("☁️ 存檔已同步，已全新開始");
+    if(hadProgress&&key===currentKey)toast("☁️ 存檔同步好了，從頭開始");
     return;
   }
   /* 本機剛還原成空存檔、版本比雲端新：以本機為準上傳，不把舊照片合回來 */
@@ -2228,7 +2229,7 @@ function mergeCloudProfile(key,cloud){
     scheduleCloudSync(key,250);
     return;
   }
-  /* 合併：已收集照片取聯集（張數取多者）不遺失，
+  /* 合併：抽到的照片取聯集（張數取多者）不遺失，
      抽卡次數與統計取 rev 較新那份，避免重複計算 */
   var union={};
   [local.collection,cloud.collection].forEach(function(coll){
@@ -2249,7 +2250,7 @@ function mergeCloudProfile(key,cloud){
     merged.rev=cloud.rev;
     meta.syncedRev=cloud.rev;meta.dirty=false;meta.postDeleteProgress=false;
     applyProfile(key,merged);
-    setCloudStatus(key,"☁️ 已同步到雲端");
+    setCloudStatus(key,"☁️ 雲端存好了");
   }else{
     merged.rev=Math.max(local.rev,cloud.rev+1);
     meta.dirty=true;
@@ -2270,7 +2271,7 @@ function processCloudLoadResult(key,result){
       scheduleCloudSync(key,250);
     }else{
       meta.dirty=false;meta.syncedRev=meta.baseRev;
-      setCloudStatus(key,"☁️ 已同步到雲端");
+      setCloudStatus(key,"☁️ 雲端存好了");
       persistCloudMeta();
     }
     return;
@@ -2304,7 +2305,7 @@ function startCloudOnEnter(key){
     delete cloudEnterLocal[key];
     meta.needsLoad=true;persistCloudMeta();
     setCloudStatus(key,navigator.onLine?
-      "☁️ 同步失敗，存檔在本機，稍後自動重試":"📴 離線存檔中，連線後自動同步");
+      "☁️ 沒同步成功，先存在手機裡，等等再試":"📴 沒網路，先存在手機裡，連上再同步");
     scheduleCloudRetry(key,90000);
     return;
   }
@@ -2331,7 +2332,7 @@ function scheduleCloudSync(key,delay){
   var meta=cloudMeta(key),state=cloudState(key);
   if(!meta.dirty&&!meta.pendingDeleteRev)return;
   if(!navigator.onLine){
-    setCloudStatus(key,"📴 離線存檔中，連線後自動同步");
+    setCloudStatus(key,"📴 沒網路，先存在手機裡，連上再同步");
     return;
   }
   clearTimeout(state.timer);
@@ -2361,11 +2362,11 @@ function flushCloudSync(key,force){
   var local=localProfileFor(key);
   if(!local||(!profileHasProgress(local)&&!local.cleared)){
     meta.dirty=false;persistCloudMeta();
-    setCloudStatus(key,meta.deletedRev?"☁️ 雲端存檔已刪除":"☁️ 已同步到雲端");
+    setCloudStatus(key,meta.deletedRev?"☁️ 雲端那份刪掉了":"☁️ 雲端存好了");
     return;
   }
   if(!navigator.onLine){
-    setCloudStatus(key,"📴 離線存檔中，連線後自動同步");
+    setCloudStatus(key,"📴 沒網路，先存在手機裡，連上再同步");
     return;
   }
   if(local.rev<1)local.rev=1;
@@ -2399,7 +2400,7 @@ function flushCloudSync(key,force){
       if(latest.rev!==returned.rev){
         latest.rev=returned.rev;saves[key]=latest;persistSavesShrink(key);
       }
-      setCloudStatus(key,"☁️ 已同步到雲端");
+      setCloudStatus(key,"☁️ 雲端存好了");
     }else{
       meta.dirty=true;
       if(latest&&latest.rev<=returned.rev){
@@ -2420,7 +2421,7 @@ function flushCloudDelete(key){
   if(!meta.pendingDeleteRev||state.del)return;
   if(cloudBlocked(key))return;
   if(!navigator.onLine){
-    setCloudStatus(key,"📴 離線存檔中，連線後自動同步");
+    setCloudStatus(key,"📴 沒網路，先存在手機裡，連上再同步");
     return;
   }
   state.del=true;
@@ -2457,7 +2458,7 @@ window.addEventListener("online",function(){
 });
 window.addEventListener("offline",function(){
   if(isCloudId(currentKey))
-    setCloudStatus(currentKey,"📴 離線存檔中，連線後自動同步");
+    setCloudStatus(currentKey,"📴 沒網路，先存在手機裡，連上再同步");
 });
 /* 開頁時先把離線期間排隊的刪除送出去，舊存檔不會在別台復活 */
 setTimeout(function(){
@@ -2521,9 +2522,9 @@ function saveProfile(){
   }
 }
 function profileSummary(p){
-  if(!p||(!p.totalDraws&&!p.totalAnswered&&!p.miniPlays&&!p.tickets))return "尚未開始，點我建立存檔";
+  if(!p||(!p.totalDraws&&!p.totalAnswered&&!p.miniPlays&&!p.tickets))return "還沒玩過，點我開始";
   var owned=Object.keys(p.collection||{}).length;
-  return "💾 圖庫 "+owned+" / 100 張<br>🎴 可用抽卡 ×"+(p.tickets||0)+" · 已抽 "+(p.totalDraws||0)+" 次";
+  return "💾 圖庫 "+owned+" / 100 張<br>🎴 抽卡 ×"+(p.tickets||0)+" · 抽過 "+(p.totalDraws||0)+" 次";
 }
 function renderIdentity(){
   [parseSavesRaw(readRaw(STORAGE_KEY)),
@@ -2564,16 +2565,16 @@ function chooseIdentity(key,name){
   $("identityScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   $("playerChip").textContent=(isXmas()?"🎅 ":"👤 ")+name+" 的存檔";
-  $("heroLede").innerHTML=esc(name)+"，來收集 ZB1 照片圖庫吧！答 ZB1 問題<b>答對 3 題</b>，或玩小遊戲成功，都能得到 <b>1 次抽卡</b>；每次抽卡會從還沒收集的照片裡隨機抽一張亮起來，目標集滿 <b>100 張</b>！"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>：小遊戲全變聖誕版，抽卡是拆禮物盒，點一下畫面還有《鈴兒響叮噹》陪你玩！":"");
+  $("heroLede").innerHTML=esc(name)+"，來集 ZB1 的照片吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>100 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"");
   $("collTitle").textContent=(isXmas()?"🎄 ":"🖼️ ")+name+" 的圖庫";
   var owned=ownedCount();
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+(owned>0||tickets>0?"歡迎回來，"+name+"！":"準備好了嗎，"+name+"？");
   $("idleText").textContent=(owned>0||tickets>0)?
-    "存檔讀回來了：圖庫 "+owned+" / 100 張，可用抽卡 "+tickets+" 次。答題或玩小遊戲賺更多抽卡，把圖庫一張張點亮吧！":
-    (isXmas()?"先答題或玩聖誕小遊戲賺到抽卡次數，再來拆禮物盒。抽到的照片會在下方圖庫亮起來，沒抽到的是禮物暗格，全部自動存進「"+name+"」的存檔。":"先答題或玩小遊戲賺到抽卡次數，再來拆禮物盒。抽到的照片會在下方圖庫亮起來，沒抽到的是暗的剪影，全部自動存進「"+name+"」的存檔。");
+    "存檔都在：圖庫 "+owned+" / 100 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
+    (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+name+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗的，都會存在「"+name+"」的存檔裡。");
   show("idleView");renderStats();renderCollection();
   window.scrollTo(0,0);
-  toast(owned>0||tickets>0?"💾 已讀取「"+name+"」的存檔":"✨ 已建立「"+name+"」的存檔");
+  toast(owned>0||tickets>0?"💾 "+name+"的存檔讀回來了":"✨ "+name+"的存檔建好了");
   /* 餅乾／焦糖：進身分先抓雲端存檔合併，換設備也接得回來 */
   if(isCloudId(key))startCloudOnEnter(key);
   else refreshCloudStatusForCurrent();
@@ -2589,7 +2590,7 @@ function requestIdentity(key,name){
   if(!isCloudId(key)){chooseIdentity(key,name);return}
   pendingIdentity={key:key,name:name};
   $("pwTitle").textContent="🔒 "+name+"的存檔";
-  $("pwText").textContent="這是「"+name+"」的專屬存檔，輸入密碼才能進入喔。";
+  $("pwText").textContent=""+name+"的存檔，要密碼才進得去。";
   $("pwInput").value="";$("pwError").textContent="";
   $("pwModal").classList.add("show");
   $("pwInput").disabled=false;$("pwInput").focus(); /* 同步 focus：延遲 focus 在 iOS 會讓鍵盤/畫面晚跳 */
@@ -2612,7 +2613,7 @@ function submitPassword(){
     sndWrong();
     input.focus();
   }
-  if(!entered){fail("先輸入密碼喔 🔒");return}
+  if(!entered){fail("還沒輸密碼喔 🔒");return}
   var token=sha256Hex("zb1-save-token:"+target.key+":"+entered);
   if(!localPasswordOk(target.key,token)){fail("💔 密碼不對喔，再試一次");return}
   /* 本機驗證通過就放行，不等雲端：離線先玩本機存檔，
@@ -2624,7 +2625,7 @@ function submitPassword(){
   persistCloudMeta();
   if(!navigator.onLine)cloudEnterLocal[target.key]=true;
   chooseIdentity(target.key,target.name);
-  if(!navigator.onLine)toast("📴 離線模式，先玩本機存檔，連線後自動同步");
+  if(!navigator.onLine)toast("📴 現在沒網路，先玩手機裡這份，連上會自己同步");
 }
 $("pwEnter").addEventListener("click",submitPassword);
 $("pwCancel").addEventListener("click",closePwModal);
@@ -2634,7 +2635,7 @@ $("whoCookie").addEventListener("click",function(){requestIdentity("cookie","餅
 $("whoCaramel").addEventListener("click",function(){requestIdentity("caramel","焦糖")});
 function chooseOther(){
   var name=$("otherName").value.trim();
-  if(!name){$("otherName").focus();toast("先輸入你的名字喔 ✏️");return}
+  if(!name){$("otherName").focus();toast("先打你的名字喔 ✏️");return}
   if(name==="餅乾"){requestIdentity("cookie","餅乾");return}
   if(name==="焦糖"){requestIdentity("caramel","焦糖");return}
   chooseIdentity("other:"+name,name);
@@ -2655,8 +2656,8 @@ $("switchBtn").addEventListener("click",function(){
   window.scrollTo(0,0);
 });
 $("clearBtn").addEventListener("click",function(){
-  $("confirmText").innerHTML="確定要清除「<b>"+esc(playerName)+"</b>」的存檔嗎？<br>圖庫 "+ownedCount()+" / 100 張、可用抽卡 "+tickets+" 次和所有統計都會歸零，而且無法復原。其他身分的存檔不受影響。"+
-    (isCloudId(currentKey)?"<br>☁️ 雲端存檔也會一起刪除，之後換其他設備進入也會是全新開始。":"");
+  $("confirmText").innerHTML="真的要清掉「<b>"+esc(playerName)+"</b>」的存檔嗎？<br>圖庫 "+ownedCount()+" / 100 張、抽卡 "+tickets+" 次，還有其他紀錄都會歸零，清掉就回不來了。其他人的存檔不會動到。"+
+    (isCloudId(currentKey)?"<br>☁️ 雲端那份也會一起刪，換別台手機進來也是從頭開始。":"");
   $("confirmModal").classList.add("show");
 });
 $("confirmCancel").addEventListener("click",function(){$("confirmModal").classList.remove("show")});
@@ -2669,10 +2670,10 @@ $("confirmYes").addEventListener("click",function(){
   delete saves[key];persistSavesShrink(key);
   collection={};tickets=0;totalDraws=0;totalCorrect=0;totalAnswered=0;miniWins=0;miniPlays=0;correctThisRound=0;currentCleared=false;
   $("confirmModal").classList.remove("show");
-  $("idleTitle").textContent="存檔已清除，"+playerName;
-  $("idleText").textContent="圖庫和抽卡次數都歸零了。答題或玩小遊戲，重新開始收集吧！";
+  $("idleTitle").textContent="清掉了，"+playerName;
+  $("idleText").textContent="圖庫跟抽卡都歸零了，答題或玩小遊戲，重新收集吧。";
   show("idleView");renderStats();renderCollection();
-  toast("🗑️ 已清除「"+playerName+"」的存檔");
+  toast("🗑️ "+playerName+"的存檔清掉了");
   if(isCloudId(key))flushCloudDelete(key);
   else refreshCloudStatusForCurrent();
 });
@@ -2737,26 +2738,26 @@ function backupEncode(){
 }
 function backupDecode(raw){
   var cleaned=String(raw||"").replace(/[\s-]+/g,"");
-  if(!cleaned)throw new Error("還沒有貼上存檔碼喔，先把備份的存檔碼貼進上面的框框。");
+  if(!cleaned)throw new Error("還沒貼存檔碼喔，貼到上面的框框裡。");
   if(cleaned.slice(0,BACKUP_PREFIX.length).toUpperCase()!==BACKUP_PREFIX)
-    throw new Error("這串不像是存檔碼喔。存檔碼是「ZB1SAVE-」開頭的那一串，檢查一下是不是貼錯了。");
+    throw new Error("這串不像存檔碼耶，存檔碼是「ZB1SAVE-」開頭那串，是不是貼錯了？");
   var b64=cleaned.slice(BACKUP_PREFIX.length);
   if(!b64||!/^[A-Za-z0-9+/]+$/.test(b64)||b64.length%4===1)
-    throw new Error("存檔碼好像不完整，可能少複製了幾碼。請把整串存檔碼重新複製、再貼一次。");
+    throw new Error("存檔碼好像少了一段，整串重新複製再貼一次看看。");
   var bin;
   try{bin=atob(b64+"====".slice(0,(4-b64.length%4)%4))}
-  catch(e){throw new Error("存檔碼好像不完整，可能少複製了幾碼。請把整串存檔碼重新複製、再貼一次。")}
+  catch(e){throw new Error("存檔碼好像少了一段，整串重新複製再貼一次看看。")}
   var bytes=[];
   for(var i=0;i<bin.length;i++)bytes.push(bin.charCodeAt(i));
   if(bytes.length<24)
-    throw new Error("存檔碼太短了，應該是少複製了一段。請把整串存檔碼重新複製、再貼一次。");
+    throw new Error("這串太短了，應該少複製了一段，整串重新複製再貼一次。");
   var body=bytes.slice(0,bytes.length-2);
   var crc=backupCrc(body);
   if(Math.floor(crc/256)!==bytes[bytes.length-2]||crc%256!==bytes[bytes.length-1])
-    throw new Error("存檔碼對不起來，可能少複製了幾碼、或中間有字被改掉。請把整串存檔碼重新複製、再貼一次。");
+    throw new Error("存檔碼對不起來，可能少複製或中間被改到了，整串重新複製再貼一次。");
   var pos=0;
   function need(count){
-    if(pos+count>body.length)throw new Error("存檔碼的內容不完整，沒辦法還原。請確認貼上的是完整的存檔碼。");
+    if(pos+count>body.length)throw new Error("存檔碼不完整，沒辦法還原，確認一下貼的是完整那串。");
   }
   function readVarint(){
     var result=0,shift=1,guard=0;
@@ -2767,19 +2768,19 @@ function backupDecode(raw){
       if(!(b&128))break;
       shift*=128;
       if(++guard>6||result>100000000)
-        throw new Error("存檔碼的內容怪怪的，沒辦法還原。請確認貼上的是完整的存檔碼。");
+        throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
     }
     return result;
   }
   if(body[pos++]!==1)
-    throw new Error("這個存檔碼是其他版本的，沒辦法在這裡還原。");
+    throw new Error("這是別的版本的存檔碼，這裡沒辦法還原。");
   need(1);
   var nameLen=body[pos++];
-  if(nameLen>60)throw new Error("存檔碼的內容怪怪的，沒辦法還原。請確認貼上的是完整的存檔碼。");
+  if(nameLen>60)throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
   need(nameLen);
   var name;
   try{name=backupUtf8Decode(body.slice(pos,pos+nameLen))}
-  catch(e){throw new Error("存檔碼的內容怪怪的，沒辦法還原。請確認貼上的是完整的存檔碼。")}
+  catch(e){throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。")}
   pos+=nameLen;
   need(13);
   var restored={},owned=0,n;
@@ -2789,21 +2790,21 @@ function backupDecode(raw){
   pos+=13;
   var extraCount=readVarint();
   if(extraCount>TOTAL_PHOTOS)
-    throw new Error("存檔碼的內容怪怪的，沒辦法還原。請確認貼上的是完整的存檔碼。");
+    throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
   var seenExtra={};
   for(var k=0;k<extraCount;k++){
     need(1);
     var id=body[pos++];
     var extra=readVarint();
     if(id<1||id>TOTAL_PHOTOS||!restored[id]||seenExtra[id]||extra<1||extra>100000)
-      throw new Error("存檔碼的內容怪怪的，沒辦法還原。請確認貼上的是完整的存檔碼。");
+      throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
     seenExtra[id]=true;
     restored[id]=1+extra;
   }
   var stats=[];
   for(var s=0;s<6;s++)stats.push(readVarint());
   if(pos!==body.length)
-    throw new Error("存檔碼後面好像多了東西，沒辦法還原。請確認貼上的只有存檔碼本身。");
+    throw new Error("存檔碼後面好像多了東西，只貼存檔碼本身就好。");
   return{name:name,collection:restored,owned:owned,tickets:stats[0],totalDraws:stats[1],
     totalCorrect:stats[2],totalAnswered:stats[3],miniWins:stats[4],miniPlays:stats[5]};
 }
@@ -2822,9 +2823,9 @@ function openBackup(){
   $("backupConfirm").classList.add("hidden");
   $("backupCodeIn").value="";
   $("backupCodeOut").value=backupEncode();
-  $("backupOutHint").textContent="這是「"+playerName+"」目前的存檔（圖庫 "+ownedCount()+
-    " / 100 張、可用抽卡 ×"+tickets+"）。複製起來存到備忘錄或傳給自己，換手機時在新手機選同一個身分、貼到下面還原就好。"+
-    (isCloudId(currentKey)?"餅乾／焦糖平常會自動雲端同步，存檔碼是額外保險。":"");
+  $("backupOutHint").textContent="這是 "+playerName+" 現在的存檔（圖庫 "+ownedCount()+
+    " / 100 張、抽卡 ×"+tickets+"）。複製起來存備忘錄或傳給自己，換手機時選同一個身分，貼到下面還原就好。"+
+    (isCloudId(currentKey)?"餅乾、焦糖平常會自己同步，這串是多一層保險。":"");
   /* 開著才啟用輸入框，關閉就停用：隱藏的輸入框在 iOS 上不能拿到焦點跳鍵盤 */
   $("backupCodeOut").disabled=false;
   $("backupCodeIn").disabled=false;
@@ -2848,7 +2849,7 @@ document.addEventListener("keydown",function(e){
 });
 $("backupCopyBtn").addEventListener("click",function(){
   var code=$("backupCodeOut").value;
-  function done(){toast("📋 存檔碼複製好了，存起來就好！");sndCorrect()}
+  function done(){toast("📋 複製好了，存起來就好");sndCorrect()}
   function fallback(){
     var ta=$("backupCodeOut");
     ta.focus();ta.select();
@@ -2882,10 +2883,10 @@ $("backupRestoreBtn").addEventListener("click",function(){
   var sameName=parsed.name===playerName;
   $("backupConfirmText").innerHTML=
     "這是「<b>"+esc(parsed.name||"未命名")+"</b>」的備份：圖庫 <b>"+parsed.owned+" / 100</b> 張、"+
-    "可用抽卡 <b>×"+parsed.tickets+"</b>、答對 "+parsed.totalCorrect+" / "+parsed.totalAnswered+
-    " 題、小遊戲成功 "+parsed.miniWins+" 次。<br>還原後會<b>覆蓋目前「"+esc(playerName)+"」的紀錄</b>"+
-    "（圖庫 "+ownedCount()+" / 100 張、可用抽卡 ×"+tickets+"），覆蓋後就回不去了。"+
-    (sameName?"":"<br>⚠️ 注意：這份備份的身分和目前選的身分不一樣，確定要還原到「"+esc(playerName)+"」嗎？");
+    "抽卡 <b>×"+parsed.tickets+"</b>、答對 "+parsed.totalCorrect+" / "+parsed.totalAnswered+
+    " 題、小遊戲過關 "+parsed.miniWins+" 次。<br>還原會<b>蓋掉現在「"+esc(playerName)+"」的紀錄</b>"+
+    "（圖庫 "+ownedCount()+" / 100 張、抽卡 ×"+tickets+"），蓋掉就回不來了。"+
+    (sameName?"":"<br>⚠️ 這份備份跟你現在選的身分不一樣，確定要還原到「"+esc(playerName)+"」嗎？");
   $("backupConfirm").classList.remove("hidden");
   $("backupConfirm").scrollIntoView({block:"nearest"});
 });
@@ -2903,12 +2904,12 @@ $("backupConfirmYes").addEventListener("click",function(){
   currentCleared=!memoryHasProgress();
   saveProfile();
   closeBackup();
-  $("idleTitle").textContent="存檔還原好了，"+playerName+"！";
-  $("idleText").textContent="圖庫 "+ownedCount()+" / 100 張、可用抽卡 "+tickets+
-    " 次都回來了。答題或玩小遊戲，繼續把圖庫點亮吧！";
+  $("idleTitle").textContent="還原好了，"+playerName+"！";
+  $("idleText").textContent="圖庫 "+ownedCount()+" / 100 張、抽卡 "+tickets+
+    " 次都回來了，繼續答題或玩小遊戲，把圖庫點亮吧。";
   show("idleView");renderStats();renderCollection();
   window.scrollTo(0,0);
-  toast("💾 已還原「"+playerName+"」的存檔");
+  toast("💾 "+playerName+"的存檔還原好了");
   sndUnlock();confetti(60);
 });
 
@@ -3406,8 +3407,8 @@ function show(view){
 }
 function renderStats(){
   $("statTickets").textContent=tickets;
-  $("ticketChip").textContent=(isXmas()?"🎁":"🎴")+" 可用抽卡 ×"+tickets;
-  $("modeDrawSub").textContent="可用 "+tickets+" 次";
+  $("ticketChip").textContent=(isXmas()?"🎁":"🎴")+" 抽卡 ×"+tickets;
+  $("modeDrawSub").textContent="還有 "+tickets+" 次";
   $("gachaTickets").textContent=tickets;
   $("statColl").textContent=ownedCount();
   $("statCorrect").textContent=totalCorrect;
@@ -3419,7 +3420,7 @@ function renderStats(){
 }
 function earnTicket(source){
   tickets++;saveProfile();renderStats();
-  toast((isXmas()?"🎁":"🎴")+" 得到抽卡 ×1！目前可用 "+tickets+" 次");
+  toast((isXmas()?"🎁":"🎴")+" 抽卡 ×1 到手，現在有 "+tickets+" 次");
   sndUnlock();confetti(60);
 }
 
@@ -3436,17 +3437,17 @@ function roundEvaluation(){
   var acc=roundAnswered?Math.round(correctThisRound/roundAnswered*100):100;
   var head,body;
   if(roundWrong===0){
-    head="🏆 評價：很了解喔！";
-    body="三題全對、零失誤，答對率 100%！這根本是 ZEROSE 認證的真愛程度，ZB1 都要對你比大愛心。";
+    head="🏆 很了解喔！";
+    body="三題全對、一次都沒錯，答對率 100%！這是真愛等級了，ZB1 都要對你比大愛心。";
   }else if(roundWrong===1){
-    head="🌹 評價：蠻熟的嘛！";
-    body="只錯 1 題就集滿三題，答對率 "+acc+"%，看得出來平常有在關注，再補一點小知識就完美了。";
+    head="🌹 蠻熟的嘛！";
+    body="只錯 1 題就集滿，答對率 "+acc+"%，平常有在關注喔，再補一點就完美了。";
   }else if(roundWrong<=3){
-    head="🙂 評價：有點熟，還在暖機";
-    body="錯了 "+roundWrong+" 題才集滿，答對率 "+acc+"%。沒關係，邊玩邊學，下一輪一定更順！";
+    head="🙂 有點熟，還在暖機";
+    body="錯了 "+roundWrong+" 題才集滿，答對率 "+acc+"%。沒關係，邊玩邊學，下一輪會更順。";
   }else{
-    head="😂 評價：哈哈看來你很不熟";
-    body="錯了 "+roundWrong+" 題才集滿三題，答對率只有 "+acc+"%……不過沒關係，抽卡先拿走，知識我們慢慢補，餅乾會原諒你的。";
+    head="😂 哈哈，看來你很不熟";
+    body="錯了 "+roundWrong+" 題才集滿，答對率只有 "+acc+"%……沒關係，抽卡先拿走，知識慢慢補，餅乾會原諒你的。";
   }
   if(roundBestStreak>=3)body+="（最高連續答對 "+roundBestStreak+" 題，氣勢有出來！）";
   return {head:head,body:body};
@@ -3456,8 +3457,8 @@ function renderHearts(){
   for(var i=0;i<3;i++)h+='<span class="'+(i<correctThisRound?"":"off")+'">'+
     (isXmas()?(i<correctThisRound?"🎁":"❄️"):"❤️")+'</span>';
   $("hearts").innerHTML=h;
-  $("progressText").textContent=correctThisRound>=3?"三題全對，抽卡 ×1 入手！":
-    "已答對 "+correctThisRound+" / 3 題，再答對 "+(3-correctThisRound)+" 題得抽卡 ×1";
+  $("progressText").textContent=correctThisRound>=3?"三題全對，抽卡 ×1 到手！":
+    "答對 "+correctThisRound+" / 3 題，再對 "+(3-correctThisRound)+" 題換抽卡 ×1";
 }
 function startRound(){
   correctThisRound=0;roundAnswered=0;roundWrong=0;roundStreak=0;roundBestStreak=0;
@@ -3511,18 +3512,18 @@ function answer(btn,oi){
       lastEvaluation=ev.head+" "+ev.body;
       earnTicket("quiz");
       fb.innerHTML+='<div class="evalbox"><b>'+esc(ev.head)+'</b><br>'+esc(ev.body)+
-        '<br>🎴 抽卡 ×1 已入手！目前累積可用抽卡 <b>×'+tickets+' 次</b>。'+
-        '<br>可以按「繼續答題」再賺更多次數累積起來，或現在就去抽卡。</div>';
+        '<br>🎴 抽卡 ×1 到手，現在累積 <b>×'+tickets+' 次</b>。'+
+        '<br>想繼續答就按「繼續答題」多賺一點，或現在就去抽。</div>';
     }
   }else{
     btn.classList.add("wrong");sndWrong();
     fb.className="feedback show bad";
-    fb.innerHTML="<b>💔 差一點！正確答案是「"+esc(q.opts[q.a])+"」。</b><br>"+esc(q.why)+"<br>沒關係，繼續答，集滿 3 題一樣得抽卡！";
+    fb.innerHTML="<b>💔 差一點，答案是「"+esc(q.opts[q.a])+"」。</b><br>"+esc(q.why)+"<br>沒關係，繼續答，集滿 3 題一樣有抽卡。";
   }
   saveProfile();renderHearts();renderStats();
   if(correctThisRound>=3)guardNav();
   var nb=$("nextBtn");
-  nb.textContent=correctThisRound>=3?"🎴 去抽卡（可用 "+tickets+" 次）":"下一題 →";
+  nb.textContent=correctThisRound>=3?"🎴 去抽卡（還有 "+tickets+" 次）":"下一題 →";
   nb.classList.remove("hidden");
   $("continueQuizBtn").classList.toggle("hidden",correctThisRound<3);
 }
@@ -3676,12 +3677,12 @@ function miniLoop(ts){
         [784,988,1175,1568,2093].forEach(function(f,fi){melodicBell(f,fi*.07,.13,.4)});
         sndBells([1568,2093,2637,3136],.07,.13);
         sleighShake(0,.6,.09);
-        $("miniMsg").innerHTML="🌟 <b>金色禮物盒爆開了！</b>糖果甜點炸滿天，一次算 <b>5 個</b>"+
-          (healed?"，還回一顆愛心 ❤️":"")+"！已接住 <b>"+mini.score+"</b> 個"+
-          (milestone?"，累積可換抽卡 <b>×"+catchEarnedCount()+"</b>":"")+"，繼續接！";
+        $("miniMsg").innerHTML="🌟 <b>金色禮物盒爆開了！</b>糖果炸滿天，一次算 <b>5 個</b>"+
+          (healed?"，還回一顆愛心 ❤️":"")+"！接到 <b>"+mini.score+"</b> 個"+
+          (milestone?"，累積抽卡 <b>×"+catchEarnedCount()+"</b>":"")+"，繼續接。";
       }else if(milestone){
         sndUnlock();
-        $("miniMsg").innerHTML="🎉 已接住 <b>"+mini.score+"</b> "+(isXmas()?"個聖誕寶貝":"塊")+"，已累積可換抽卡 <b>×"+catchEarnedCount()+"</b>！還沒結束，繼續接，愛心沒了才結算！";
+        $("miniMsg").innerHTML="🎉 接到 <b>"+mini.score+"</b> "+(isXmas()?"個聖誕寶貝":"塊")+"，累積抽卡 <b>×"+catchEarnedCount()+"</b>！還沒結束，繼續接，愛心沒了才結算。";
       }else{
         sndCatch();
       }
@@ -3693,7 +3694,7 @@ function miniLoop(ts){
       arena.classList.remove("hurt");void arena.offsetWidth;arena.classList.add("hurt");
       if(mini.lives<=0){endCatch();return}
       tone(262,0,.16,"triangle",.11);tone(196,.11,.2,"triangle",.1);
-      $("miniMsg").innerHTML="💔 漏接"+(isXmas()?"一個":"一塊")+"！剩 <b>"+mini.lives+"</b> 顆愛心，已接住 "+mini.score+" "+(isXmas()?"個":"塊")+"（已累積抽卡 ×"+catchEarnedCount()+"）"+(isXmas()?"，穩住聖誕靴繼續接！":"，穩住籃子繼續接！");
+      $("miniMsg").innerHTML="💔 漏掉"+(isXmas()?"一個":"一塊")+"！剩 <b>"+mini.lives+"</b> 顆愛心，接住 "+mini.score+" "+(isXmas()?"個":"塊")+"（累積抽卡 ×"+catchEarnedCount()+"），"+(isXmas()?"穩住聖誕靴繼續接。":"穩住籃子繼續接。");
     }
   }
   mini.raf=requestAnimationFrame(miniLoop);
@@ -3730,7 +3731,7 @@ function startMini(){
   miniPlays++;saveProfile();
   updateCatchHud();
   $("catchResult").classList.add("hidden");
-  $("miniMsg").textContent=isXmas()?"禮物和餅乾掉下來了，快移動聖誕靴，讓它們掉進襪口裡！看到發光的金色禮物盒記得接，會爆出糖果甜點喔！漏接扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接住它們！漏接扣一顆愛心，3 顆沒了才結算。";
+  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴，讓它們掉進襪口裡。發光的金色禮物盒記得接，會爆糖果喔。漏掉扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接。漏掉扣一顆愛心，3 顆沒了才結算。";
   $("miniStartBtn").textContent="重新開始";
   $("miniDrawBtn").classList.add("hidden");
   setBasket(.5);
@@ -3749,16 +3750,16 @@ function endCatch(){
   var result=$("catchResult");
   result.classList.remove("hidden");
   if(earned>0){
-    result.innerHTML="<div class='big'>🏁 結算：接住 "+score+" "+(isXmas()?"個聖誕寶貝":"塊餅乾")+"</div>"+
-      "每接住 10 "+(isXmas()?"個":"塊")+"換抽卡 ×1，這次換到 <b>抽卡 ×"+earned+"</b>，已加進可用抽卡次數（目前共 <b>"+tickets+" 次</b>）並存檔。"+
-      (remainder>0?"<br>多出來的 "+remainder+" "+(isXmas()?"個":"塊")+"還差 <b>"+leftToNext+" "+(isXmas()?"個":"塊")+"</b>就能再換 1 次，下次加油！":(isXmas()?"<br>剛好整除，一個都沒浪費，聖誕老人都點頭了！":"<br>剛好整除，一塊餅乾都沒浪費，太厲害了！"));
-    $("miniMsg").innerHTML="💔 愛心沒了，這一局結束！結算換到抽卡 ×"+earned+"，可以再玩一次累積更多，或直接去抽卡。";
-    toast("🎴 結算得到抽卡 ×"+earned+"！目前可用 "+tickets+" 次");
+    result.innerHTML="<div class='big'>🏁 接住 "+score+" "+(isXmas()?"個聖誕寶貝":"塊餅乾")+"</div>"+
+      "每 10 "+(isXmas()?"個":"塊")+"換抽卡 ×1，這次換到 <b>抽卡 ×"+earned+"</b>，現在共有 <b>"+tickets+" 次</b>，存好了。"+
+      (remainder>0?"<br>多出來的 "+remainder+" "+(isXmas()?"個":"塊")+"還差 <b>"+leftToNext+" "+(isXmas()?"個":"塊")+"</b>就再換 1 次，下次加油。":(isXmas()?"<br>剛好整除，一個都沒浪費，聖誕老人都點頭了。":"<br>剛好，一塊都沒浪費，太厲害了。"));
+    $("miniMsg").innerHTML="💔 愛心沒了，這局結束。換到抽卡 ×"+earned+"，再玩一次多累積一點，或直接去抽卡。";
+    toast("🎴 換到抽卡 ×"+earned+"！現在有 "+tickets+" 次");
     sndUnlock();confetti(60);
   }else{
-    result.innerHTML="<div class='big'>🏁 結算：接住 "+score+" "+(isXmas()?"個聖誕寶貝":"塊餅乾")+"</div>"+
-      "還沒集滿 10 "+(isXmas()?"個":"塊")+"，這次換到 <b>抽卡 ×0</b>，還差 <b>"+leftToNext+" "+(isXmas()?"個":"塊")+"</b>就能換 1 次。再玩一次，"+(isXmas()?"聖誕靴":"籃子")+"跟著慢慢移就好！";
-    $("miniMsg").textContent=isXmas()?"💔 愛心沒了，這一局結束！再玩一次挑戰接滿 10 個禮物吧。":"💔 愛心沒了，這一局結束！再玩一次挑戰接滿 10 塊吧。";
+    result.innerHTML="<div class='big'>🏁 接住 "+score+" "+(isXmas()?"個聖誕寶貝":"塊餅乾")+"</div>"+
+      "還沒接到 10 "+(isXmas()?"個":"塊")+"，這次 <b>抽卡 ×0</b>，還差 <b>"+leftToNext+" "+(isXmas()?"個":"塊")+"</b>就換 1 次。再玩一次，"+(isXmas()?"聖誕靴":"籃子")+"慢慢移就好。";
+    $("miniMsg").textContent=isXmas()?"💔 愛心沒了，這局結束。再玩一次，挑戰接滿 10 個禮物。":"💔 愛心沒了，這局結束。再玩一次，挑戰接滿 10 塊。";
     sndWrong();
   }
   $("miniStartBtn").textContent="再玩一次";
@@ -3831,7 +3832,7 @@ function setMemDiff(diff){
   $("memGrid").className="mem-grid"+(MEM_DIFFS[diff].cols===5?" cols5":"");
   $("memStartBtn").textContent=isXmas()?"開始翻聖誕牌！":"開始翻牌！";
   $("memDrawBtn").classList.add("hidden");
-  $("memMsg").textContent="已選「"+MEM_DIFFS[diff].label+"」："+mem.pairs+" 組、"+mem.timeLeft+" 秒。按開始，"+(isXmas()?"聖誕牌":"牌")+"會洗好等你翻！";
+  $("memMsg").textContent="選了「"+MEM_DIFFS[diff].label+"」："+mem.pairs+" 組、"+mem.timeLeft+" 秒。按開始，"+(isXmas()?"聖誕牌":"牌")+"洗好等你翻。";
   if(wasPlaying)saveProfile();
 }
 document.querySelectorAll(".diff-btn").forEach(function(b){
@@ -3845,7 +3846,7 @@ function startMemory(){
   miniPlays++;saveProfile();
   $("memMatched").textContent="0";$("memMoves").textContent="0";
   $("memTotal").textContent=cfg.pairs;$("memTime").textContent=cfg.time;
-  $("memMsg").textContent=isXmas()?"記住聖誕圖案的位置，配對全部 "+cfg.pairs+" 組吧！（必有 🍪🍬🦌🎁⛄）":"記住圖案的位置，配對全部 "+cfg.pairs+" 組吧！（必有 🍪🍬🪑🥔🍠）";
+  $("memMsg").textContent=isXmas()?"記住聖誕圖案在哪，全部 "+cfg.pairs+" 組配完吧（一定有 🍪🍬🦌🎁⛄）。":"記住圖案在哪，全部 "+cfg.pairs+" 組配完吧（一定有 🍪🍬🪑🥔🍠）。";
   $("memStartBtn").textContent="重新開始";
   $("memDrawBtn").classList.add("hidden");
   var req=isXmas()?MEM_REQUIRED_XMAS:MEM_REQUIRED,pool=isXmas()?MEM_POOL_XMAS:MEM_POOL;
@@ -3865,7 +3866,7 @@ function startMemory(){
     mem.timeLeft--;$("memTime").textContent=Math.max(0,mem.timeLeft);
     if(mem.timeLeft<=0&&mem.playing){
       guardNav();stopMemory();saveProfile();renderStats();
-      $("memMsg").innerHTML="⏰ 時間到！配對了 <b>"+mem.matched+" / "+mem.pairs+"</b> 組，差一點點，再試一次！";
+      $("memMsg").innerHTML="⏰ 時間到，配對了 <b>"+mem.matched+" / "+mem.pairs+"</b> 組，差一點，再試一次。";
       $("memStartBtn").textContent="再試一次";
       sndWrong();
     }
@@ -3891,7 +3892,7 @@ function flipCard(card){
       stopMemory();
       $("memStartBtn").textContent="再玩一次";
       miniGameWin($("memMsg"),$("memDrawBtn"),
-        "<b>"+(isXmas()?"🎄":"🎉")+" "+label+"難度 "+pairs+" 組全部配對成功！</b>用了 "+moves+" 次翻牌、還剩 "+timeLeft+" 秒，記憶力超好！抽卡 ×1 已存進「"+esc(playerName)+"」的存檔。");
+        "<b>"+(isXmas()?"🎄":"🎉")+" "+label+"難度 "+pairs+" 組全配對成功！</b>翻了 "+moves+" 次、還剩 "+timeLeft+" 秒，記憶力很好耶。抽卡 ×1 存進"+esc(playerName)+"的存檔了。");
     }
   }else{
     mem.lock=true;
@@ -4246,10 +4247,10 @@ function jumpLoop(ts){
         updateJumpHud();
         if(jump.score%5===0){
           sndUnlock();
-          $("jumpMsg").innerHTML=(isXmas()?"🎄":"🎉")+" 已通過 <b>"+jump.score+"</b> 個"+(isXmas()?"聖誕柱子":"柱子")+"，已累積可換抽卡 <b>×"+jumpEarnedCount()+"</b>！還沒結束，繼續跳，輸了才結算！";
+          $("jumpMsg").innerHTML=(isXmas()?"🎄":"🎉")+" 過了 <b>"+jump.score+"</b> 個"+(isXmas()?"聖誕柱子":"柱子")+"，累積抽卡 <b>×"+jumpEarnedCount()+"</b>！還沒結束，繼續跳，輸了才結算。";
         }else{
           sndCatch();
-          $("jumpMsg").innerHTML="穿過去了！已通過 <b>"+jump.score+"</b> 個"+(isXmas()?"聖誕柱子":"柱子")+"（已累積抽卡 ×"+jumpEarnedCount()+"，再 "+(5-(jump.score%5))+" 個換下一次），繼續跳！";
+          $("jumpMsg").innerHTML="穿過去了！過了 <b>"+jump.score+"</b> 個"+(isXmas()?"聖誕柱子":"柱子")+"（累積抽卡 ×"+jumpEarnedCount()+"，再 "+(5-(jump.score%5))+" 個換下一次），繼續跳。";
         }
       }
       if(p.x+JUMP_PIPE_W<-10)jump.pipes.splice(i,1);
@@ -4271,7 +4272,7 @@ function flapJump(){
   if(!jump.started){
     jump.started=true;
     $("jumpHint").classList.add("hidden");
-    $("jumpMsg").textContent="飛起來了！點一下跳一下，穿過柱子縫隙！";
+    $("jumpMsg").textContent="飛起來了，點一下跳一下，穿過柱子中間。";
   }
   jump.vy=JUMP_FLAP;
   tone(620,0,.1,"sine",.12);tone(930,.05,.12,"sine",.1);
@@ -4286,7 +4287,7 @@ function startJump(){
   drawJump();
   jump.playing=true;jump.paused=false;jump.lastTs=0;jump.settled=false;
   miniPlays++;saveProfile();
-  $("jumpMsg").textContent=isXmas()?"準備好了就點遊戲畫面，戴聖誕帽的餅乾騎上麋鹿起飛！穿過聖誕樹和拐杖糖，一直跳到輸為止，每 5 個柱子換抽卡 ×1。":"準備好了就點遊戲畫面，餅乾會起飛！一直跳到輸為止，每 5 個柱子換抽卡 ×1。";
+  $("jumpMsg").textContent=isXmas()?"準備好就點畫面，餅乾騎麋鹿起飛，穿過聖誕樹跟拐杖糖，一直跳到輸，每 5 個柱子換抽卡 ×1。":"準備好就點畫面，餅乾起飛，一直跳到輸，每 5 個柱子換抽卡 ×1。";
   $("jumpStartBtn").textContent="重新開始";
   $("jumpDrawBtn").classList.add("hidden");
   syncPauseBtn();
@@ -4307,16 +4308,16 @@ function loseJump(){
   var result=$("jumpResult");
   result.classList.remove("hidden");
   if(earned>0){
-    result.innerHTML="<div class='big'>🏁 結算：通過 "+score+" 個"+(isXmas()?"聖誕柱子":"柱子")+"</div>"+
-      "每 5 個柱子換抽卡 ×1，這次換到 <b>抽卡 ×"+earned+"</b>，已加進可用抽卡次數（目前共 <b>"+tickets+" 次</b>）並存檔。"+
-      (remainder>0?"<br>多出來的 "+remainder+" 個柱子還差 <b>"+leftToNext+" 個</b>就能再換 1 次，下次加油！":(isXmas()?"<br>剛好整除，聖誕老人雪橇都為你繞一圈！":"<br>剛好整除，一個柱子都沒浪費，太厲害了！"));
-    $("jumpMsg").innerHTML="💥 撞到了，這一局結束！結算換到抽卡 ×"+earned+"，可以再玩一次累積更多，或直接去抽卡。";
-    toast("🎴 結算得到抽卡 ×"+earned+"！目前可用 "+tickets+" 次");
+    result.innerHTML="<div class='big'>🏁 過了 "+score+" 個"+(isXmas()?"聖誕柱子":"柱子")+"</div>"+
+      "每 5 個柱子換抽卡 ×1，這次換到 <b>抽卡 ×"+earned+"</b>，現在共有 <b>"+tickets+" 次</b>，存好了。"+
+      (remainder>0?"<br>多出來的 "+remainder+" 個還差 <b>"+leftToNext+" 個</b>就再換 1 次，下次加油。":(isXmas()?"<br>剛好整除，聖誕老人雪橇都為你繞一圈。":"<br>剛好，一個柱子都沒浪費，太厲害了。"));
+    $("jumpMsg").innerHTML="💥 撞到了，這局結束。換到抽卡 ×"+earned+"，再玩一次多累積一點，或直接去抽卡。";
+    toast("🎴 換到抽卡 ×"+earned+"！現在有 "+tickets+" 次");
     sndUnlock();confetti(60);
   }else{
-    result.innerHTML="<div class='big'>🏁 結算：通過 "+score+" 個"+(isXmas()?"聖誕柱子":"柱子")+"</div>"+
-      "還沒集滿 5 個，這次換到 <b>抽卡 ×0</b>，還差 <b>"+leftToNext+" 個</b>柱子就能換 1 次。再玩一次，慢慢點、不要連點太快！";
-    $("jumpMsg").textContent=isXmas()?"💥 撞到聖誕樹了，這一局結束！再玩一次挑戰集滿 5 個柱子吧。":"💥 撞到了，這一局結束！再玩一次挑戰集滿 5 個柱子吧。";
+    result.innerHTML="<div class='big'>🏁 過了 "+score+" 個"+(isXmas()?"聖誕柱子":"柱子")+"</div>"+
+      "還沒過滿 5 個，這次 <b>抽卡 ×0</b>，還差 <b>"+leftToNext+" 個</b>就換 1 次。再玩一次，慢慢點，不要連點太快。";
+    $("jumpMsg").textContent=isXmas()?"💥 撞到聖誕樹了，這局結束。再玩一次，挑戰過滿 5 個柱子。":"💥 撞到了，這局結束。再玩一次，挑戰過滿 5 個柱子。";
     sndWrong();
   }
   $("jumpStartBtn").textContent="再玩一次";
@@ -4395,7 +4396,7 @@ function startWhack(){
   whack.playing=true;whack.score=0;whack.timeLeft=20;
   miniPlays++;saveProfile();
   $("whackScore").textContent="0";$("whackTime").textContent="20";
-  $("whackMsg").textContent=isXmas()?"雪人和禮物從雪堆冒出來了，快敲它們！":"餅乾冒出來了，快敲它！";
+  $("whackMsg").textContent=isXmas()?"雪人跟禮物冒出來了，快敲。":"餅乾冒出來了，快敲。";
   $("whackStartBtn").textContent="重新開始";
   $("whackDrawBtn").classList.add("hidden");
   spawnWhack();
@@ -4406,7 +4407,7 @@ function startWhack(){
       guardNav();
       var score=whack.score;
       stopWhack();saveProfile();renderStats();
-      $("whackMsg").innerHTML="⏰ 時間到！敲到 <b>"+score+" / 12</b> "+(isXmas()?"個":"塊")+"，差一點點，再試一次！";
+      $("whackMsg").innerHTML="⏰ 時間到，敲到 <b>"+score+" / 12</b> "+(isXmas()?"個":"塊")+"，差一點，再試一次。";
       $("whackStartBtn").textContent="再試一次";
       sndWrong();
     }
@@ -4423,7 +4424,7 @@ function hitWhack(idx){
     stopWhack();
     $("whackStartBtn").textContent="再玩一次";
     miniGameWin($("whackMsg"),$("whackDrawBtn"),
-      "<b>"+(isXmas()?"🎄 敲到 12 個聖誕寶貝，成功！":"🎉 敲到 12 塊餅乾，成功！")+"</b>還剩 "+timeLeft+" 秒，手速驚人！抽卡 ×1 已存進「"+esc(playerName)+"」的存檔。");
+      "<b>"+(isXmas()?"🎄 敲到 12 個聖誕寶貝，成功！":"🎉 敲到 12 塊餅乾，成功！")+"</b>還剩 "+timeLeft+" 秒，手速很快耶。抽卡 ×1 存進"+esc(playerName)+"的存檔了。");
   }
 }
 $("whackStartBtn").addEventListener("click",function(){this.blur();startWhack()});
@@ -4455,7 +4456,7 @@ function updateDrawButtons(){
     btn.classList.toggle("selected",pendingDraw===req);
     btn.setAttribute("aria-pressed",pendingDraw===req?"true":"false");
     sub.textContent=tickets<req?("還差 "+(req-tickets)+" 次"):
-      (r>0&&r<req)?("只剩 "+r+" 張 · 消耗 "+r+" 次"):("消耗 "+req+" 次");
+      (r>0&&r<req)?("只剩 "+r+" 張 · 用 "+r+" 次"):("用 "+req+" 次");
   });
 }
 function updateDrawHint(){
@@ -4463,9 +4464,9 @@ function updateDrawHint(){
   var eff=effectiveDraw(pendingDraw);
   $("unboxTitle").textContent=(isXmas()?"🎄 聖誕禮物盒 · ":"🎁 拆禮物 · ")+drawLabel(pendingDraw);
   $("unboxHint").innerHTML=tickets>0?
-    "先在下面選好張數，再拉著蝴蝶結下面<b>一條繩角</b>往下拉，<br>像拆鞋帶一樣解開！點一下盒子也可以開<br>已選<b>"+drawLabel(pendingDraw)+"</b>，拆開跳出 "+eff+" 張照片（消耗 "+eff+" 次）":
-    (isXmas()?"目前沒有可用抽卡次數。先答對 3 題，或玩聖誕小遊戲成功，就能得到 1 次抽卡拆聖誕禮物盒！":
-              "目前沒有可用抽卡次數。先答對 3 題，或玩小遊戲成功，就能得到 1 次抽卡拆禮物盒！");
+    "先選要抽幾張，再拉蝴蝶結下面<b>一條繩角</b>往下拉，<br>像拆鞋帶那樣解開，點一下盒子也可以開。<br>選了<b>"+drawLabel(pendingDraw)+"</b>，拆開有 "+eff+" 張照片（用 "+eff+" 次）":
+    (isXmas()?"現在沒有抽卡次數。先答對 3 題，或聖誕小遊戲過關，就有 1 次可以拆聖誕禮物盒了。":
+              "現在沒有抽卡次數。先答對 3 題，或小遊戲過關，就有 1 次可以拆禮物盒了。");
 }
 function selectDraw(req){
   if(unboxOpened||unboxAnimating)return;
@@ -4600,7 +4601,7 @@ function animatePull(toP,toDx,toDy,dur,ease,onDone){
 }
 function autoUnravel(side){
   if(unboxOpened||unboxAnimating)return;
-  if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先賺抽卡次數 🎴");return}
+  if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先去賺一點 🎴");return}
   unboxAnimating=true;pullState.side=side;lastPullTick=0;
   animatePull(1,side*84,168,580,function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},
     function(){unboxAnimating=false;openGift()});
@@ -4614,7 +4615,7 @@ $("draw10Btn").addEventListener("click",function(){this.blur();selectDraw(10)});
   stage.addEventListener("pointerdown",function(e){
     if(unboxOpened||unboxAnimating)return;
     e.preventDefault();
-    if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先賺抽卡次數 🎴");return}
+    if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先去賺一點 🎴");return}
     cancelPullAnim();
     stage.classList.remove("spring");
     /* 按在左半邊就是拉左繩角，右半邊拉右繩角 */
@@ -4658,7 +4659,7 @@ $("draw10Btn").addEventListener("click",function(){this.blur();selectDraw(10)});
 function openGift(){
   if(unboxOpened)return;
   var count=effectiveDraw(pendingDraw);
-  if(tickets<count){toast("抽卡次數不夠，還差 "+(count-tickets)+" 次，先賺抽卡次數 🎴");return}
+  if(tickets<count){toast("抽卡次數不夠，還差 "+(count-tickets)+" 次，先去賺一點 🎴");return}
   unboxOpened=true;
   var results=[];
   tickets-=count;totalDraws+=count;
@@ -4721,12 +4722,12 @@ function showDrawResult(results){
       (r.isNew?'<span class="newbadge">NEW!</span>':"")+
       '<img src="'+photoImg(r.n)+'" alt="圖庫照片 '+photoNo(r.n)+'">'+
       '<div class="cap"><div class="nm">'+photoNo(r.n)+'</div>'+
-      '<div class="ds">圖庫收藏 '+owned+' / 100 張'+(complete?"，全圖庫集滿！":"")+'</div></div>';
-    $("resultTitle").textContent=complete&&r.isNew?"🎊 圖庫 100 張全集滿！！":
-      r.isNew?(isXmas()?"🎄 聖誕禮物開出新照片！":"✨ 新照片點亮圖庫！"):(isXmas()?"🎁 禮物盒開出照片啦！":"🎴 抽到照片啦！");
+      '<div class="ds">圖庫 '+owned+' / 100 張'+(complete?"，全集滿了！":"")+'</div></div>';
+    $("resultTitle").textContent=complete&&r.isNew?"🎊 100 張全集滿了！！":
+      r.isNew?(isXmas()?"🎄 聖誕禮物開出新照片！":"✨ 新照片，圖庫亮起來了！"):(isXmas()?"🎁 禮物盒開出照片了！":"🎴 抽到照片了！");
     $("resultText").textContent=complete?
-      playerName+" 太厲害了，100 張照片全部集滿，圖庫完成！這是官方認證的真愛。":
-      (isXmas()?"從禮物盒抽到 ":"抽到 ")+photoNo(r.n)+"，已在圖庫裡亮起來並存檔。目前收集 "+owned+" / 100 張，還剩 "+(TOTAL_PHOTOS-owned)+" 張；可用抽卡剩 "+tickets+" 次。";
+      playerName+" 太厲害了，100 張全集滿，圖庫完成，真愛認證。":
+      (isXmas()?"從禮物盒抽到 ":"抽到 ")+photoNo(r.n)+"，圖庫裡亮起來了，也存好了。現在 "+owned+" / 100 張，還剩 "+(TOTAL_PHOTOS-owned)+" 張，抽卡剩 "+tickets+" 次。";
     show("resultView");
     var flip=$("flip");
     flip.classList.add("instant","go"); /* 照片已從盒子跳出，結果頁直接顯示，不再翻一次 */
@@ -4746,15 +4747,15 @@ function showDrawResult(results){
       cell.addEventListener("click",function(){sndClick();openModal(r.n)});
       grid.appendChild(cell);
     });
-    $("resultTitle").textContent=complete?"🎊 圖庫 100 張全集滿！！":
-      (isXmas()?"🎁 聖誕":"🎁 ")+label+"完成！"+(newCount?"開出 "+newCount+" 張新照片！":"");
+    $("resultTitle").textContent=complete?"🎊 100 張全集滿了！！":
+      (isXmas()?"🎁 聖誕":"🎁 ")+label+"拆完了！"+(newCount?"新照片 "+newCount+" 張！":"");
     $("resultText").textContent=complete?
-      playerName+" 太厲害了，100 張照片全部集滿，圖庫完成！這是官方認證的真愛。":
+      playerName+" 太厲害了，100 張全集滿，圖庫完成，真愛認證。":
       label+"抽到 "+results.map(function(r){return photoNo(r.n)}).join("、")+
-      "，都已在圖庫裡亮起來並存檔（點照片可以放大）。目前收集 "+owned+" / 100 張，還剩 "+(TOTAL_PHOTOS-owned)+" 張；可用抽卡剩 "+tickets+" 次。";
+      "，都亮起來存好了，點照片可以放大。現在 "+owned+" / 100 張，還剩 "+(TOTAL_PHOTOS-owned)+" 張，抽卡剩 "+tickets+" 次。";
     show("resultView");
   }
-  $("againBtn").textContent=tickets>0?"🎁 再拆一個禮物盒（可用 "+tickets+" 次）":"賺抽卡次數去";
+  $("againBtn").textContent=tickets>0?"🎁 再拆一個（還有 "+tickets+" 次）":"去賺抽卡";
   renderStats();renderCollection();
   $("stage").scrollIntoView({block:"start"});
 }
@@ -4803,18 +4804,18 @@ function renderCollection(){
   }
   if(!grid.children.length){
     grid.innerHTML='<p style="color:var(--sub);font-weight:700;grid-column:1/-1;text-align:center;padding:24px 0">'+
-      (galleryFilter==="owned"?"還沒有收集到照片，先賺抽卡次數拆禮物盒吧！":"全部都收集完啦，圖庫完成！🎊")+"</p>";
+      (galleryFilter==="owned"?"還沒抽到照片，先賺抽卡拆禮物盒吧。":"全部收集完了，圖庫完成！🎊")+"</p>";
   }
   var ownedAll=ownedCount();
   $("collBar").style.width=ownedAll+"%";
   $("collSummary").textContent=ownedAll>=TOTAL_PHOTOS?
-    "🎊 100 / 100 全集滿！"+playerName+" 真愛認證完成。":
-    "已點亮 "+ownedAll+" / 100 張，還剩 "+(TOTAL_PHOTOS-ownedAll)+" 張。暗的是還沒抽到的，點亮的可以點開大圖。";
+    "🎊 100 / 100 全集滿，"+playerName+" 真愛認證完成。":
+    "亮了 "+ownedAll+" / 100 張，還剩 "+(TOTAL_PHOTOS-ownedAll)+" 張。暗的是還沒抽到的，亮的可以點開看大圖。";
 }
 function openModal(n){
   $("modalCard").innerHTML='<img src="'+photoImg(n)+'" alt="圖庫照片 '+photoNo(n)+'">'+
     '<div class="cap"><div class="nm" style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:26px">'+photoNo(n)+'</div>'+
-    '<div style="font-size:14px;opacity:.92">圖庫收藏 '+ownedCount()+' / 100 張</div></div>';
+    '<div style="font-size:14px;opacity:.92">圖庫 '+ownedCount()+' / 100 張</div></div>';
   $("modal").classList.add("show");
 }
 $("modal").addEventListener("click",function(){sndClick();this.classList.remove("show")});
@@ -4842,29 +4843,29 @@ function xmasSwapTargets(){
     {el:$("idleMiniBtn"),xmas:"🎅 玩聖誕小遊戲"},
     {el:document.querySelector("#modeQuiz .mode-title"),xmas:"🎄 答 ZB1 題"},
     {el:document.querySelector("#modeMini .mode-title"),xmas:"🎅 小遊戲<br>大廳"},
-    {el:document.querySelector("#modeMini small"),xmas:"4 種聖誕遊戲，成功得抽卡 ×1"},
+    {el:document.querySelector("#modeMini small"),xmas:"4 種聖誕遊戲，過關換抽卡 ×1"},
     {el:document.querySelector("#modeDraw .mode-title"),xmas:"🎁 抽卡"},
     {el:document.querySelector("#miniView h2"),xmas:"🎅 聖誕小遊戲大廳"},
     {el:document.querySelector('.game-card[data-game="catch"]'),
-     xmas:"🎁 接禮物<small>無盡模式 · 每接 10 個換抽卡 ×1</small>"},
+     xmas:"🎁 接禮物<small>一直玩到輸 · 每 10 個換抽卡 ×1</small>"},
     {el:document.querySelector('.game-card[data-game="memory"]'),
-     xmas:"🎄 聖誕翻牌<small>聖誕圖案 · 3 種難度</small>"},
+     xmas:"🎄 聖誕翻牌<small>每局圖案都不一樣 · 3 種難度</small>"},
     {el:document.querySelector('.game-card[data-game="jump"]'),
-     xmas:"🎅 餅乾跳跳<small>無盡模式 · 每 5 個柱子換抽卡 ×1</small>"},
+     xmas:"🎅 餅乾跳跳<small>一直玩到輸 · 每 5 個柱子換抽卡 ×1</small>"},
     {el:document.querySelector('.game-card[data-game="whack"]'),
      xmas:"⛄ 敲雪人<small>20 秒敲到 12 個</small>"},
     {el:document.querySelector("#gameCatch>h2"),xmas:"🎁 接禮物大作戰"},
     {el:document.querySelector("#gameCatch>p"),
-     xmas:"🎁 禮物、餅乾、糖果會從天上掉下來，用手指（或滑鼠）左右移動聖誕靴，讓禮物掉進襪口裡才算接到（碰到靴身不算喔）。偶爾會掉下<b>金色禮物盒</b>，接到會爆出糖果甜點、一次算 5 個還回一顆愛心，漏接不扣愛心。這是<b>無盡模式</b>：一直連著玩，<b>每接住 10 個換抽卡 ×1</b>；漏接一個扣一顆愛心，<b>3 顆愛心沒了才結束結算</b>。速度會慢慢變快一點點，玩到一半可以按右上角 ⏸ 暫停。"},
+     xmas:"🎁 禮物、餅乾、糖果會掉下來，左右滑移動聖誕靴，要掉進襪口裡才算接到，碰到靴子不算喔。偶爾有<b>金色禮物盒</b>，接到會爆糖果、一次算 5 個，還回一顆愛心，漏掉也不扣。可以一直玩，<b>每接住 10 個換抽卡 ×1</b>；漏掉一個扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameMemory>h2"),xmas:"🎄 聖誕記憶翻牌"},
     {el:document.querySelector("#gameMemory>p"),
-     xmas:"翻開兩張聖誕牌，圖案相同就配對成功，全部配對完就得抽卡 ×1。每局必有 🍪🍬🦌🎁⛄，其他聖誕圖案隨機換，玩幾次都不一樣！"},
+     xmas:"翻兩張聖誕牌，圖案一樣就配對成功，全部配完換抽卡 ×1。每局一定有 🍪🍬🦌🎁⛄，其他隨機，玩幾次都不一樣。"},
     {el:document.querySelector("#gameJump>h2"),xmas:"🎅 餅乾跳跳"},
     {el:document.querySelector("#gameJump>p"),
-     xmas:"戴聖誕帽的餅乾騎上麋鹿出發！<b>點一下螢幕</b>（或按空白鍵）麋鹿就會載著餅乾往上跳，穿過聖誕樹和拐杖糖柱子的縫隙。這是<b>無盡模式</b>：一直連著玩，<b>每通過 5 個柱子換抽卡 ×1</b>，撞到或掉到雪地上（輸了）才結算。聖誕老人雪橇會在背景飛過，玩到一半可以按右上角 ⏸ 暫停。"},
+     xmas:"戴聖誕帽的餅乾騎麋鹿出發！<b>點一下畫面</b>（或按空白鍵）就往上跳，穿過聖誕樹跟拐杖糖中間。可以一直玩，<b>每過 5 個柱子換抽卡 ×1</b>，撞到或掉雪地上才結算。聖誕老人雪橇會在後面飛，想休息按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameWhack>h2"),xmas:"⛄ 敲雪人"},
     {el:document.querySelector("#gameWhack>p"),
-     xmas:"雪人、禮物和聖誕老人會從雪堆裡冒出來，<b>20 秒</b>內敲到 <b>12 個</b>就成功得抽卡 ×1，手速要快！"},
+     xmas:"雪人、禮物、聖誕老人會從雪堆冒出來，<b>20 秒</b>內敲到 <b>12 個</b>就換抽卡 ×1，手速要快喔。"},
     {el:document.querySelector("#drawBtn .draw-title"),xmas:"🎁 單抽"},
     {el:document.querySelector("#draw5Btn .draw-title"),xmas:"🎁 五抽"},
     {el:document.querySelector("#draw10Btn .draw-title"),xmas:"🎁 十抽"},
@@ -4872,18 +4873,18 @@ function xmasSwapTargets(){
     {el:$("memStartBtn"),xmas:"開始翻聖誕牌！"},
     {el:$("jumpStartBtn"),xmas:"🎅 開始跳跳！"},
     {el:$("whackStartBtn"),xmas:"開始敲雪人！"},
-    {el:$("miniMsg"),xmas:"按開始，禮物就會掉下來！一直接到愛心沒了為止，再結算抽卡次數。"},
-    {el:$("memMsg"),xmas:"按開始，聖誕牌會洗好等你翻！"},
-    {el:$("jumpMsg"),xmas:"按開始，再點遊戲畫面讓騎麋鹿的餅乾起飛！一直跳到輸為止，再結算抽卡次數。"},
-    {el:$("whackMsg"),xmas:"按開始，雪人就要從雪堆冒出來啦！"},
+    {el:$("miniMsg"),xmas:"按開始就掉禮物了，一直接到愛心沒了再結算。"},
+    {el:$("memMsg"),xmas:"按開始，洗好聖誕牌等你翻。"},
+    {el:$("jumpMsg"),xmas:"按開始，再點畫面讓餅乾騎麋鹿起飛，一直跳到輸再結算。"},
+    {el:$("whackMsg"),xmas:"按開始，雪人就要冒出來了。"},
     {el:document.querySelector("#miniView .center p"),
-     xmas:"選一種聖誕小遊戲來玩，<b>成功就得抽卡 ×1</b>，失敗可以馬上重試。接禮物和餅乾跳跳都是<b>無盡模式</b>，可以一直連著玩到輸為止，再一起結算抽卡次數；玩到一半還可以按右上角<b>⏸ 暫停</b>休息一下！"},
+     xmas:"隨便挑一個玩，<b>過關就換抽卡 ×1</b>，沒過也沒關係，馬上再來一次。接禮物跟餅乾跳跳可以一直玩到輸才結算，累積的抽卡一次算；想休息就按右上角 <b>⏸ 暫停</b>。"},
   ];
 }
 function xmasCountdownText(){
   var d=new Date().getDate();
-  if(d>=25)return "🎅 今天是聖誕節！限定最後一天<br>點聖誕老人和雪人會爆禮物 🎁 點一下畫面播放《鈴兒響叮噹》🎶";
-  return "限定到 12/25 聖誕節當天 · 還剩 "+(25-d)+" 天<br>點聖誕老人和雪人會爆禮物 🎁 點一下畫面播放《鈴兒響叮噹》🎶";
+  if(d>=25)return "🎅 今天聖誕節，限定最後一天<br>點聖誕老人跟雪人會爆禮物 🎁 點一下畫面有《鈴兒響叮噹》🎶";
+  return "到 12/25 聖誕節為止，還剩 "+(25-d)+" 天<br>點聖誕老人跟雪人會爆禮物 🎁 點一下畫面有《鈴兒響叮噹》🎶";
 }
 /* 飄雪：數量依螢幕寬度控制（手機約 45 顆起），多數圓點＋少量雪花圖案，不用陰影，手機不卡 */
 var snowCanvas=$("snow"),snowCtx=snowCanvas.getContext("2d"),snowFlakes=[],snowRAF=null,snowW=0,snowH=0;
@@ -5000,7 +5001,7 @@ document.addEventListener("visibilitychange",function(){
    沒看過的離線顯示佔位圖並提示需要網路（下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v29";
+  var OFFLINE_CACHE="zb1-offline-v30";
   var TOTAL=100; /* 跟上面 TOTAL_PHOTOS 同步 */
   var CORE=["./","index.html"];
   var ASSETS=[
@@ -5022,7 +5023,7 @@ document.addEventListener("visibilitychange",function(){
     clearTimeout(pillTimer);
     if(navigator.onLine){pill.classList.remove("show")}
     else{
-      pill.textContent="📴 離線模式 · 存檔照常保存";
+      pill.textContent="📴 沒網路，存檔照樣存";
       pill.classList.add("show");
       /* 顯示幾秒就淡出，不長期遮住畫面；下次斷線會再出現 */
       pillTimer=setTimeout(function(){pill.classList.remove("show")},4500);
@@ -5045,8 +5046,8 @@ document.addEventListener("visibilitychange",function(){
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">'+
     '<rect width="300" height="400" fill="#ffe9f1"/>'+
     '<text x="150" y="185" font-size="72" text-anchor="middle">🎁</text>'+
-    '<text x="150" y="245" font-size="21" font-weight="bold" fill="#8a5a76" text-anchor="middle">這張照片還沒存到手機</text>'+
-    '<text x="150" y="282" font-size="19" fill="#8a5a76" text-anchor="middle">連上網路就會出現喔</text></svg>');
+    '<text x="150" y="245" font-size="21" font-weight="bold" fill="#8a5a76" text-anchor="middle">這張還沒存到手機</text>'+
+    '<text x="150" y="282" font-size="19" fill="#8a5a76" text-anchor="middle">連上網路就有了</text></svg>');
   function cacheMatch(url){
     if(!("caches" in window))return Promise.resolve(null);
     return caches.match(url,{ignoreSearch:true}).catch(function(){return null});
@@ -5205,7 +5206,7 @@ document.addEventListener("visibilitychange",function(){
       if(localStorage.getItem(key))return;
       localStorage.setItem(key,"1");
     }catch(e){return}
-    say("📴 離線快取準備好了，沒網路也能玩");
+    say("📴 離線也準備好了，沒網路也能玩");
   }
 
   /* ----- 註冊 service worker（能接管整個遊戲就接管；不行也至少預先快取） ----- */
@@ -5239,7 +5240,7 @@ document.addEventListener("visibilitychange",function(){
           if(!worker)return;
           worker.addEventListener("statechange",function(){
             if(worker.state==="installed"&&hadActive){
-              say("🎁 有新版本，下次打開就是最新版");
+              say("🎁 有新版，下次打開就是新的了");
             }
           });
         });
