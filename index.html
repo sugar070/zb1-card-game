@@ -351,6 +351,11 @@ html.xmas .multi-cell{border-color:#fff8e7;outline:1.5px solid rgba(217,164,65,.
 .video-ph .big{font-size:44px}
 .cell .video-ph .big{font-size:34px}
 .flip .face.front .video-ph,.pop-card .video-ph,.multi-cell .video-ph{position:absolute;inset:0}
+.deleted-ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#4a4a55,#23232b);color:#e8e8ee;font-weight:900;text-align:center;padding:12px}
+.deleted-ph .big{font-size:44px}
+.cell .deleted-ph{font-size:13px}
+.cell .deleted-ph .big{font-size:30px}
 .confirmbox{background:var(--panel);color:var(--ink);border-radius:22px;padding:28px 24px;width:min(400px,90vw);
   text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .confirmbox h3{margin:0 0 10px;font-size:22px;font-weight:900}
@@ -856,7 +861,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
         <div class="rules">
           <span>📝 答對 3 題 = 抽卡 ×1</span>
           <span>🎮 小遊戲也能賺抽卡</span>
-          <span>🖼️ 圖庫共 6,365 張</span>
+          <span>🖼️ 圖庫共 <span id="ruleTotal">6,365</span> 張</span>
           <span>🎴 不會抽到重複的</span>
         </div>
         <div class="xmas-scene small"><span aria-hidden="true">🎄</span><span aria-hidden="true">🎁</span><span class="burst-host"><img src="assets/xmas-snowman.webp" alt="雪人，點我爆禮物" title="點我爆禮物 🎁" draggable="false"></span><span>🔔</span><span>🧦</span></div>
@@ -873,7 +878,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
     <section class="panel" id="stage">
       <div class="stats">
         <span class="tickets">🎴 抽卡還有 <b id="statTickets">0</b> 次</span>
-        <span>🖼️ 圖庫 <b id="statColl">0</b> / 6,365 張</span>
+        <span>🖼️ 圖庫 <b id="statColl">0</b> / <span id="statTotal">6,365</span> 張</span>
         <span>✅ 答對 <b id="statCorrect">0</b> / <b id="statAnswered">0</b> 題</span>
         <span>🎮 小遊戲成功 <b id="statMini">0</b> 次</span>
         <span class="saved" id="savedChip">💾 存好了</span>
@@ -1078,7 +1083,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       <div class="btnrow" style="margin-top:16px"><button class="ghost hidden" id="collMoreBtn">再看更多 ↓</button></div>
     </section>
 
-    <p class="foot">這是粉絲自己做的小遊戲，圖庫 6,365 張照片是從共用的「帥哥們」資料夾即時載入的，題目是看這幾頁出的：
+    <p class="foot">這是粉絲自己做的小遊戲，圖庫 <span id="footTotal">6,365</span> 張照片是從共用的「帥哥們」資料夾即時載入的，她加新照片進去，圖庫會自己更新，題目是看這幾頁出的：
       <a href="https://zh.wikipedia.org/zh-tw/ZEROBASEONE" target="_blank" rel="noopener">維基百科・ZEROBASEONE</a>、
       <a href="https://zh.wikipedia.org/wiki/%E7%AB%A0%E6%98%8A" target="_blank" rel="noopener">維基百科・章昊</a>、
       <a href="https://en.wikipedia.org/wiki/Kim_Ji-woong" target="_blank" rel="noopener">Wikipedia・Kim Ji-woong</a>、
@@ -1571,8 +1576,11 @@ var QUESTIONS=[
 var TOTAL_PHOTOS=6365;
 var TOTAL_LABEL="6,365";
 /* 圖庫照片直接用餅乾「帥哥們」資料夾原圖即時載入（資料夾已設知道連結的人可看）：
-   編號 No.001–No.6365 依資料夾清單順序，格子小圖 w400、揭曉與放大 w1600，
-   放大再點照片可開 Drive 原圖。照片不佔使用者自己的雲端空間。 */
+   下面 PHOTO_IDS 是基準清單，編號 No.001–No.6365 固定不變（存檔編號永遠對同一張），
+   格子小圖 w400、揭曉與放大 w1600，放大再點照片可開 Drive 原圖。
+   她之後在資料夾加減照片，遊戲會自己抓最新清單更新（見下面 PHOTO-SYNC）：
+   新照片依建立時間接在編號後面，被刪掉的保留編號顯示佔位，總數跟著變。
+   照片不佔使用者自己的雲端空間。 */
 var PHOTO_IDS=[
 "18nqKadc7M5cuybm1jS27CP_4NUu8NmHS","1yxlnS2GOCIYOnskqg3hDlX4IT9NIfiiy","12kJsH7hMy0MXa4EjzdXvxxT1_jvFUgNj","1FF-fGAddgqdh7SIRHECPMro9EUlMtaRt","1OCskcBWz_y1KLfJ-ZXzwXjUvcRLFg3Rr","1zpC58RQnog2kw5Gpm-2fryu7BM6oaMWu","1e6_KmAh8oZo8MnC14DUPJl-2ONjxpexs","13rooUr_IbGYN5v8uWK97fjcWE2dc9fun",
 "1jbVxNnJYtegJ_PV1voyoSVdiiCSMxrds","14kBF5UZJKbjw4A6IZbhOQ3JR1CTlmyTb","1MnQ7QPdQun39NXL_ClcDaM7l6SkYeju5","112gRWbN7qzz0hHcyBLSH8Tr1jnvmx9MG","1rtafnC1hkt6wO6Z6ZzuhKtIPLZgx6Jja","1wWNeDO_DJ5oahNI6EpvONlXE9eEp9otc","11LuN7NE3hTAU02gFjxIr6sryHZzqrgfP","1jakrXa1XpU19DjW5sQASOVciu_JPO3jW",
@@ -2386,6 +2394,190 @@ var NO_THUMB={741:true,742:true};
 function photoNo(n){return "No."+(n<1000?("00"+n).slice(-3):n)}
 var $=function(id){return document.getElementById(id)};
 function isXmas(){return document.documentElement.classList.contains("xmas")}
+
+/* PHOTO-SYNC-START */
+/* ---------- 🖼️ 圖庫自動跟著「帥哥們」資料夾加減 ----------
+   基準 6,365 張編號固定（存檔編號絕不位移）；有網路打開時向雲端服務
+   抓資料夾最新清單（action=photos）比對：
+   - 新增的照片依 createdTime 接在編號後面（No.6366 起），總數自動變大；
+   - 被刪掉的照片保留編號：已收集的顯示「這張被刪掉了」佔位不破圖，
+     未收集的從抽卡池排除、也不算進「還沒抽到」；
+   - 她把照片救回來（同一個檔案 ID 回到資料夾）就自動恢復。
+   清單（新增編號順序＋已刪除清單）快取在本機，離線用上次清單照常玩；
+   抓不到清單就用內嵌基準清單。整個過程不碰存檔：已收集張數、
+   抽卡次數與統計都不動。 */
+var BASE_PHOTOS=PHOTO_IDS.length;
+var BASE_PHOTO_IDS=PHOTO_IDS.slice();
+var PHOTO_DELETED={};
+var PHOTO_LIST_KEY="zb1-photo-list-v1";
+var PHOTO_LIST_ENDPOINT="https://script.google.com/macros/s/AKfycbxCKlRDlXovHUA0sjFMqQLLfrMGGjolQrDb8QFxJaq4U1yuT7Rk350KgBKuQ46WwSLf/exec";
+var photoListUpdatedAt=0,photoListLoading=false,photoListCbSeq=0;
+function photoDeleted(n){return !!PHOTO_DELETED[n]}
+function syncPhotoTotals(){
+  TOTAL_PHOTOS=PHOTO_IDS.length;
+  TOTAL_LABEL=TOTAL_PHOTOS.toLocaleString("en-US");
+}
+function validPhotoId(id){return typeof id==="string"&&/^[A-Za-z0-9_-]{10,}$/.test(id)}
+function persistPhotoListCache(){
+  try{
+    var deletedIds=[];
+    Object.keys(PHOTO_DELETED).forEach(function(n){
+      var id=PHOTO_IDS[+n-1];if(id)deletedIds.push(id);
+    });
+    localStorage.setItem(PHOTO_LIST_KEY,JSON.stringify({v:1,
+      extras:PHOTO_IDS.slice(BASE_PHOTOS),deletedIds:deletedIds,
+      updatedAt:photoListUpdatedAt}));
+  }catch(e){}
+}
+function appendPhotoIds(ids){
+  var known={},added=0;
+  PHOTO_IDS.forEach(function(id){known[id]=true});
+  (ids||[]).forEach(function(id){
+    if(validPhotoId(id)&&!known[id]){known[id]=true;PHOTO_IDS.push(id);added++}
+  });
+  if(added)syncPhotoTotals();
+  return added;
+}
+function markDeletedPhotoIds(ids){
+  var byId={},changed=false;
+  PHOTO_IDS.forEach(function(id,i){byId[id]=i+1});
+  (ids||[]).forEach(function(id){
+    var n=byId[id];
+    if(n&&!PHOTO_DELETED[n]){PHOTO_DELETED[n]=true;changed=true}
+  });
+  return changed;
+}
+function loadPhotoListCache(){
+  try{
+    var data=JSON.parse(localStorage.getItem(PHOTO_LIST_KEY)||"null");
+    if(!data||typeof data!=="object")return;
+    appendPhotoIds(Array.isArray(data.extras)?data.extras:[]);
+    markDeletedPhotoIds(Array.isArray(data.deletedIds)?data.deletedIds:[]);
+    photoListUpdatedAt=Math.floor(Number(data.updatedAt)||0);
+    syncPhotoTotals();
+  }catch(e){}
+}
+loadPhotoListCache();
+/* 雲端存檔帶回來的編號對照（換設備時新增照片編號不跑掉）：
+   只補本機還不知道的新增編號與已刪除標記，之後抓到資料夾清單會再校正。 */
+function mergePhotoRegistry(extras,deletedIds){
+  var prevLabel=TOTAL_LABEL;
+  var added=appendPhotoIds(Array.isArray(extras)?extras:[]);
+  var marked=markDeletedPhotoIds(Array.isArray(deletedIds)?deletedIds:[]);
+  if(added||marked){
+    persistPhotoListCache();
+    updatePhotoTotalsUI(prevLabel);
+  }
+  return added;
+}
+function drawableRemainingCount(coll){
+  coll=coll||{};var left=0;
+  for(var n=1;n<=TOTAL_PHOTOS;n++)if(!coll[n]&&!PHOTO_DELETED[n])left++;
+  return left;
+}
+function remainingPhotos(){
+  return drawableRemainingCount(typeof collection!=="undefined"?collection:{});
+}
+function pickPhoto(){
+  var unowned=[],pool=[],n;
+  for(n=1;n<=TOTAL_PHOTOS;n++){
+    if(PHOTO_DELETED[n])continue; /* 被刪掉的永遠抽不到 */
+    pool.push(n);
+    if(!collection[n])unowned.push(n);
+  }
+  if(unowned.length)return unowned[Math.floor(Math.random()*unowned.length)];
+  if(pool.length)return pool[Math.floor(Math.random()*pool.length)];
+  return 1;
+}
+function updatePhotoTotalsUI(prevLabel){
+  if(typeof document==="undefined")return;
+  ["ruleTotal","statTotal","footTotal"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.textContent=TOTAL_LABEL;
+  });
+  var fa=document.getElementById("filterAll");
+  if(fa)fa.textContent="全部 "+TOTAL_LABEL;
+  var lede=document.getElementById("heroLede");
+  if(lede&&prevLabel&&prevLabel!==TOTAL_LABEL&&lede.innerHTML.indexOf(prevLabel)!==-1)
+    lede.innerHTML=lede.innerHTML.split(prevLabel).join(TOTAL_LABEL);
+  /* 主程式還沒跑完（存檔還沒讀）時只更新靜態數字，畫面之後自然會用新總數畫 */
+  if(typeof saves==="undefined"||!saves)return;
+  var identity=document.getElementById("identityScreen");
+  if(identity&&!identity.classList.contains("hidden")&&
+     typeof renderIdentity==="function")renderIdentity();
+  if(typeof currentKey!=="undefined"&&currentKey){
+    if(typeof renderStats==="function")renderStats();
+    if(typeof renderCollection==="function")renderCollection();
+    if(typeof refreshIdleSummary==="function")refreshIdleSummary();
+  }
+}
+/* 把資料夾最新清單套進來：files 是 [[id,createdMs],...]（也接受物件/字串）。
+   清單明顯不完整（不到基準一半，多半是服務或權限出問題）就整份忽略，
+   絕不因為抓到壞清單把圖庫誤判成大量刪除。 */
+function applyPhotoList(files,updatedAt){
+  if(!Array.isArray(files))return null;
+  var live={},liveCount=0;
+  files.forEach(function(f){
+    var id=null,t=0;
+    if(Array.isArray(f)){id=f[0];t=Number(f[1])||0}
+    else if(f&&typeof f==="object"){id=f.id;t=Number(f.t||f.createdTime)||0}
+    else if(typeof f==="string"){id=f}
+    if(validPhotoId(id)&&!live[id]){live[id]=t||1;liveCount++}
+  });
+  if(liveCount<Math.floor(BASE_PHOTOS/2))return null;
+  var prevLabel=TOTAL_LABEL;
+  var known={};
+  PHOTO_IDS.forEach(function(id){known[id]=true});
+  var fresh=Object.keys(live).filter(function(id){return !known[id]});
+  fresh.sort(function(a,b){
+    return (live[a]-live[b])||(a<b?-1:a>b?1:0);
+  });
+  var added=appendPhotoIds(fresh);
+  var deletedBefore=Object.keys(PHOTO_DELETED).length;
+  PHOTO_DELETED={};
+  PHOTO_IDS.forEach(function(id,i){if(!live[id])PHOTO_DELETED[i+1]=true});
+  var deletedNow=Object.keys(PHOTO_DELETED).length;
+  photoListUpdatedAt=Math.floor(Number(updatedAt)||Date.now());
+  persistPhotoListCache();
+  updatePhotoTotalsUI(prevLabel);
+  if(added>0&&typeof toast==="function")
+    toast("🖼️ 圖庫更新了，現在共 "+TOTAL_LABEL+" 張");
+  return {added:added,deleted:deletedNow,deletedBefore:deletedBefore,
+    total:TOTAL_PHOTOS,live:liveCount};
+}
+function refreshPhotoList(){
+  if(photoListLoading)return;
+  if(typeof navigator!=="undefined"&&!navigator.onLine)return;
+  if(typeof document==="undefined"||!document.createElement)return;
+  photoListLoading=true;
+  var cbName="zb1PhotosCb"+(++photoListCbSeq)+"_"+Date.now().toString(36);
+  var script=document.createElement("script"),finished=false;
+  var timer=setTimeout(function(){finish(null)},90000);
+  function finish(result){
+    if(finished)return;
+    finished=true;photoListLoading=false;clearTimeout(timer);
+    try{delete window[cbName]}catch(e){window[cbName]=undefined}
+    if(script.parentNode)script.parentNode.removeChild(script);
+    /* 抓不到就安靜用本機清單照常玩，不跳錯誤、不動存檔 */
+    if(result&&result.ok&&Array.isArray(result.files))
+      applyPhotoList(result.files,result.updatedAt);
+  }
+  window[cbName]=function(result){finish(result)};
+  script.onerror=function(){finish(null)};
+  script.async=true;
+  script.src=PHOTO_LIST_ENDPOINT+"?action=photos&callback="+encodeURIComponent(cbName);
+  document.head.appendChild(script);
+}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+  /* 開頁後背景抓一次（不擋畫面）；連上網路、或切回來且清單超過 10 分鐘再抓 */
+  setTimeout(refreshPhotoList,800);
+  window.addEventListener("online",refreshPhotoList);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&Date.now()-photoListUpdatedAt>10*60*1000)refreshPhotoList();
+  });
+  updatePhotoTotalsUI(null);
+}
+/* PHOTO-SYNC-END */
+
 /* 避免隱藏的輸入框/按鈕還留著焦點：手機會因此突然跳出鍵盤或捲回焦點位置，把玩家踢出遊戲 */
 function blurActive(){var a=document.activeElement;if(a&&a.blur)a.blur()}
 /* 遊戲結束/成功當下版面會變（結算框、去抽卡按鈕出現），短時間內擋掉連點誤觸的跳轉 */
@@ -2827,13 +3019,13 @@ function localPasswordOk(key,token){
   return !!expected&&sha256Hex("zb1-cloud:"+key+":"+token)===expected;
 }
 /* 存檔格式整理：本機沿用 collection 物件；雲端用 bitset 壓縮收集清單，
-   之後圖庫擴到 6,365 張也只有約 1 KB，網址長度沒問題 */
+   之後圖庫擴到六千多張也只有約 1 KB，網址長度沒問題 */
 function normalizeCollection(coll){
   var out={};
   if(coll&&typeof coll==="object"){
     Object.keys(coll).forEach(function(k){
       var id=Math.floor(Number(k)),count=Math.floor(Number(coll[k])||0);
-      if(id>=1&&id<=TOTAL_PHOTOS&&count>=1)out[id]=Math.min(count,100000);
+      if(id>=1&&id<=200000&&count>=1)out[id]=Math.min(count,100000); /* 上限放寬：清單還沒抓到時，已收集的新編號也不能被洗掉 */
     });
   }
   return out;
@@ -2900,8 +3092,15 @@ function encodeCloudProfile(p){
   });
   var bin="";
   bytes.forEach(function(b){bin+=String.fromCharCode(b)});
+  /* 新增照片的編號對照跟著雲端存檔走，換設備編號不跑掉；
+     太多時不塞進網址（那台靠資料夾清單依建立時間重排也一樣） */
+  var photoExtras=PHOTO_IDS.slice(BASE_PHOTOS);
+  var photoDeletedIds=Object.keys(PHOTO_DELETED).map(function(n){return PHOTO_IDS[+n-1]})
+    .filter(function(id){return !!id});
   return {v:2,gv:2,name:p.name||"",rev:nn(p.rev),updatedAt:nn(p.updatedAt)||Date.now(),
     totalPhotos:TOTAL_PHOTOS,owned:owned,collectionBits:btoa(bin),
+    photoExtras:photoExtras.length<=300?photoExtras:[],
+    photoDeletedIds:photoDeletedIds.length<=300?photoDeletedIds:[],
     collectionExtra:extras,tickets:nn(p.tickets),totalDraws:nn(p.totalDraws),
     totalCorrect:nn(p.totalCorrect),totalAnswered:nn(p.totalAnswered),
     miniWins:nn(p.miniWins),miniPlays:nn(p.miniPlays),cleared:!!p.cleared};
@@ -2932,6 +3131,8 @@ function decodeCloudSave(s){
     rev:nn(s.rev),updatedAt:nn(s.updatedAt),cleared:!!s.cleared,gv:s.gv===2?2:0};
   /* 舊版雲端存檔（圖庫 100 張）載入時先遷移編號，合併後會同步回雲端，
      不會跟本機已遷移的編號重複計算。 */
+  if(Array.isArray(s.photoExtras)||Array.isArray(s.photoDeletedIds))
+    mergePhotoRegistry(s.photoExtras,s.photoDeletedIds);
   if(decoded.gv!==2&&(nn(s.totalPhotos)<=100||!s.totalPhotos))migrateProfile(decoded);
   decoded.gv=2;
   return decoded;
@@ -3009,7 +3210,7 @@ function refreshIdleSummary(){
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+
     (owned>0||tickets>0?"歡迎回來，"+playerName+"！":"準備好了嗎，"+playerName+"？");
   $("idleText").textContent=(owned>0||tickets>0)?
-    "存檔都在：圖庫 "+owned+" / 6,365 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
+    "存檔都在：圖庫 "+owned+" / "+TOTAL_LABEL+" 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
     (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+playerName+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗的，都會存在「"+playerName+"」的存檔裡。");
 }
 function applyProfile(key,p){
@@ -3380,7 +3581,7 @@ function saveProfile(){
 function profileSummary(p){
   if(!p||(!p.totalDraws&&!p.totalAnswered&&!p.miniPlays&&!p.tickets))return "還沒玩過，點我開始";
   var owned=(typeof p.owned==="number")?p.owned:Object.keys(p.collection||{}).length;
-  return "💾 圖庫 "+owned+" / 6,365 張<br>🎴 抽卡 ×"+(p.tickets||0)+" · 抽過 "+(p.totalDraws||0)+" 次";
+  return "💾 圖庫 "+owned+" / "+TOTAL_LABEL+" 張<br>🎴 抽卡 ×"+(p.tickets||0)+" · 抽過 "+(p.totalDraws||0)+" 次";
 }
 /* 身分選擇畫面直接看雲端摘要：餅乾在別台手機玩過，
    這台的卡片也要顯示他的進度，不再誤寫「還沒玩過」。
@@ -3441,7 +3642,7 @@ function renderIdentity(){
     if(k.indexOf("other:")!==0)return;
     var p=saves[k],owned=Object.keys(p.collection||{}).length;
     var b=document.createElement("button");
-    b.textContent="✨ "+p.name+"（圖庫 "+owned+" / 6,365 · 抽卡 ×"+(p.tickets||0)+"）";
+    b.textContent="✨ "+p.name+"（圖庫 "+owned+" / "+TOTAL_LABEL+" · 抽卡 ×"+(p.tickets||0)+"）";
     b.addEventListener("click",function(){chooseIdentity(k,p.name)});
     box.appendChild(b);
   });
@@ -3465,12 +3666,12 @@ function chooseIdentity(key,name){
   $("identityScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   $("playerChip").textContent=(isXmas()?"🎅 ":"👤 ")+name+" 的存檔";
-  $("heroLede").innerHTML=esc(name)+"，來集 ZB1 的照片吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>6,365 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"");
+  $("heroLede").innerHTML=esc(name)+"，來集 ZB1 的照片吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"");
   $("collTitle").textContent=(isXmas()?"🎄 ":"🖼️ ")+name+" 的圖庫";
   var owned=ownedCount();
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+(owned>0||tickets>0?"歡迎回來，"+name+"！":"準備好了嗎，"+name+"？");
   $("idleText").textContent=(owned>0||tickets>0)?
-    "存檔都在：圖庫 "+owned+" / 6,365 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
+    "存檔都在：圖庫 "+owned+" / "+TOTAL_LABEL+" 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
     (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+name+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗的，都會存在「"+name+"」的存檔裡。");
   show("idleView");renderStats();renderCollection();
   window.scrollTo(0,0);
@@ -3556,7 +3757,7 @@ $("switchBtn").addEventListener("click",function(){
   window.scrollTo(0,0);
 });
 $("clearBtn").addEventListener("click",function(){
-  $("confirmText").innerHTML="真的要清掉「<b>"+esc(playerName)+"</b>」的存檔嗎？<br>圖庫 "+ownedCount()+" / 6,365 張、抽卡 "+tickets+" 次，還有其他紀錄都會歸零，清掉就回不來了。其他人的存檔不會動到。"+
+  $("confirmText").innerHTML="真的要清掉「<b>"+esc(playerName)+"</b>」的存檔嗎？<br>圖庫 "+ownedCount()+" / "+TOTAL_LABEL+" 張、抽卡 "+tickets+" 次，還有其他紀錄都會歸零，清掉就回不來了。其他人的存檔不會動到。"+
     (isCloudId(currentKey)?"<br>☁️ 雲端那份也會一起刪，換別台手機進來也是從頭開始。":"");
   $("confirmModal").classList.add("show");
 });
@@ -3579,7 +3780,7 @@ $("confirmYes").addEventListener("click",function(){
 });
 
 /* ---------- 備份存檔 / 還原（存檔碼） ----------
-   把目前身分的全部存檔壓成一串短碼：圖庫 6,365 張用編號清單或
+   把目前身分的全部存檔壓成一串短碼：圖庫六千多張用編號清單或
    點陣（自動選短的），重複抽到的張數另外記，統計用 varint，
    最後加 2 bytes 檢查碼，貼錯、少複製都能被檢查碼擋下來。
    舊版（100 張）備份碼也能還原，編號會自動遷移成新編號。 */
@@ -3609,18 +3810,23 @@ function backupUtf8Decode(bytes){
   return decodeURIComponent(escape(s));
 }
 function backupEncode(){
-  /* 版本 2：圖庫 6,365 張。收集少時用編號清單（delta varint）比較短，
-     收集多時用 6,365 bit 點陣（796 bytes），自動選短的那種。 */
-  var bytes=[2]; /* 版本 */
+  /* 版本 3：圖庫總數會跟著資料夾長大，備份碼裡記下當時的總數，
+     還原時點陣大小才對得起來。收集少時用編號清單（delta varint）比較短，
+     收集多時用 bit 點陣，自動選短的那種。舊版 v1/v2 備份碼照樣能還原。 */
+  var bytes=[3]; /* 版本 */
   var nameBytes=backupUtf8Encode(playerName);
   bytes.push(nameBytes.length);
   bytes=bytes.concat(nameBytes);
-  var ownedIds=[],extras=[],n;
-  for(n=1;n<=TOTAL_PHOTOS;n++){
-    var c=collection[n]||0;
-    if(c>0){ownedIds.push(n);if(c>1)extras.push([n,c-1])}
-  }
-  var bitmapBytes=Math.ceil(TOTAL_PHOTOS/8);
+  var ownedIds=[],extras=[];
+  Object.keys(collection).forEach(function(k){
+    var n=+k,c=collection[k]||0;
+    if(n>=1&&c>0){ownedIds.push(n);if(c>1)extras.push([n,c-1])}
+  });
+  ownedIds.sort(function(a,b){return a-b});
+  extras.sort(function(a,b){return a[0]-b[0]});
+  var backupTotal=Math.max(TOTAL_PHOTOS,ownedIds.length?ownedIds[ownedIds.length-1]:0);
+  backupPushVarint(bytes,backupTotal);
+  var bitmapBytes=Math.ceil(backupTotal/8);
   if(ownedIds.length*2<bitmapBytes){
     bytes.push(1); /* 稀疏清單 */
     backupPushVarint(bytes,ownedIds.length);
@@ -3683,7 +3889,7 @@ function backupDecode(raw){
     return result;
   }
   var version=body[pos++];
-  if(version!==1&&version!==2)
+  if(version!==1&&version!==2&&version!==3)
     throw new Error("這是別的版本的存檔碼，這裡沒辦法還原。");
   need(1);
   var nameLen=body[pos++];
@@ -3693,6 +3899,12 @@ function backupDecode(raw){
   try{name=backupUtf8Decode(body.slice(pos,pos+nameLen))}
   catch(e){throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。")}
   pos+=nameLen;
+  var backupTotal=6365; /* v2 備份碼的圖庫就是基準 6,365 張 */
+  if(version===3){
+    backupTotal=readVarint();
+    if(backupTotal<100||backupTotal>200000)
+      throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
+  }
   var restored={},owned=0,n;
   if(version===1){
     /* 舊版備份碼：100 bit 點陣，編號是舊版 1–100，還原時遷移成新編號 */
@@ -3720,22 +3932,22 @@ function backupDecode(raw){
     need(1);
     var mode=body[pos++];
     if(mode===0){
-      var bitmapBytes=Math.ceil(TOTAL_PHOTOS/8);
+      var bitmapBytes=Math.ceil(backupTotal/8);
       need(bitmapBytes);
-      for(n=1;n<=TOTAL_PHOTOS;n++){
+      for(n=1;n<=backupTotal;n++){
         if(body[pos+Math.floor((n-1)/8)]&(1<<((n-1)%8))){restored[n]=1;owned++}
       }
       pos+=bitmapBytes;
     }else if(mode===1){
       var count=readVarint();
-      if(count>TOTAL_PHOTOS)
+      if(count>backupTotal)
         throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
       var prevId=0;
       for(var k2=0;k2<count;k2++){
         var delta=readVarint();
         if(delta<1)throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
         prevId+=delta;
-        if(prevId>TOTAL_PHOTOS)
+        if(prevId>backupTotal)
           throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
         restored[prevId]=1;owned++;
       }
@@ -3743,13 +3955,13 @@ function backupDecode(raw){
       throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
     }
     var extraCount=readVarint();
-    if(extraCount>TOTAL_PHOTOS)
+    if(extraCount>backupTotal)
       throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
     var seenExtra={};
     for(var k=0;k<extraCount;k++){
       var id=readVarint();
       var extra=readVarint();
-      if(id<1||id>TOTAL_PHOTOS||!restored[id]||seenExtra[id]||extra<1||extra>100000)
+      if(id<1||id>backupTotal||!restored[id]||seenExtra[id]||extra<1||extra>100000)
         throw new Error("這串內容怪怪的，沒辦法還原，確認一下貼的是完整那串。");
       seenExtra[id]=true;
       restored[id]=1+extra;
@@ -3778,7 +3990,7 @@ function openBackup(){
   $("backupCodeIn").value="";
   $("backupCodeOut").value=backupEncode();
   $("backupOutHint").textContent="這是 "+playerName+" 現在的存檔（圖庫 "+ownedCount()+
-    " / 6,365 張、抽卡 ×"+tickets+"）。複製起來存備忘錄或傳給自己，換手機時選同一個身分，貼到下面還原就好。"+
+    " / "+TOTAL_LABEL+" 張、抽卡 ×"+tickets+"）。複製起來存備忘錄或傳給自己，換手機時選同一個身分，貼到下面還原就好。"+
     (isCloudId(currentKey)?"餅乾、焦糖平常會自己同步，這串是多一層保險。":"");
   /* 開著才啟用輸入框，關閉就停用：隱藏的輸入框在 iOS 上不能拿到焦點跳鍵盤 */
   $("backupCodeOut").disabled=false;
@@ -3836,10 +4048,10 @@ $("backupRestoreBtn").addEventListener("click",function(){
   backupShowError("");
   var sameName=parsed.name===playerName;
   $("backupConfirmText").innerHTML=
-    "這是「<b>"+esc(parsed.name||"未命名")+"</b>」的備份：圖庫 <b>"+parsed.owned+" / 6,365</b> 張、"+
+    "這是「<b>"+esc(parsed.name||"未命名")+"</b>」的備份：圖庫 <b>"+parsed.owned+" / "+TOTAL_LABEL+"</b> 張、"+
     "抽卡 <b>×"+parsed.tickets+"</b>、答對 "+parsed.totalCorrect+" / "+parsed.totalAnswered+
     " 題、小遊戲過關 "+parsed.miniWins+" 次。<br>還原會<b>蓋掉現在「"+esc(playerName)+"」的紀錄</b>"+
-    "（圖庫 "+ownedCount()+" / 6,365 張、抽卡 ×"+tickets+"），蓋掉就回不來了。"+
+    "（圖庫 "+ownedCount()+" / "+TOTAL_LABEL+" 張、抽卡 ×"+tickets+"），蓋掉就回不來了。"+
     (sameName?"":"<br>⚠️ 這份備份跟你現在選的身分不一樣，確定要還原到「"+esc(playerName)+"」嗎？");
   $("backupConfirm").classList.remove("hidden");
   $("backupConfirm").scrollIntoView({block:"nearest"});
@@ -3859,7 +4071,7 @@ $("backupConfirmYes").addEventListener("click",function(){
   saveProfile();
   closeBackup();
   $("idleTitle").textContent="還原好了，"+playerName+"！";
-  $("idleText").textContent="圖庫 "+ownedCount()+" / 6,365 張、抽卡 "+tickets+
+  $("idleText").textContent="圖庫 "+ownedCount()+" / "+TOTAL_LABEL+" 張、抽卡 "+tickets+
     " 次都回來了，繼續答題或玩小遊戲，把圖庫點亮吧。";
   show("idleView");renderStats();renderCollection();
   window.scrollTo(0,0);
@@ -5385,16 +5597,11 @@ $("whackStartBtn").addEventListener("click",function(){this.blur();startWhack()}
 buildWhackGrid();
 
 /* ---------- gacha ---------- */
-function pickPhoto(){
-  var unowned=[];
-  for(var n=1;n<=TOTAL_PHOTOS;n++)if(!collection[n])unowned.push(n);
-  if(unowned.length)return unowned[Math.floor(Math.random()*unowned.length)];
-  return 1+Math.floor(Math.random()*TOTAL_PHOTOS);
-}
+/* pickPhoto 在上面 PHOTO-SYNC：只抽還沒收集、也沒被刪掉的照片 */
 /* 單抽／五抽／十抽是禮物盒下方的「選擇」（預設單抽），選好再拉繩角拆盒；
    次數不夠的選項變灰並顯示還差幾次，選到的次數變不夠時自動退回單抽。
    圖庫剩餘張數比抽數少時只抽剩下的、只扣剩下的次數，不多扣 */
-function remainingPhotos(){return TOTAL_PHOTOS-ownedCount()}
+/* remainingPhotos 在上面 PHOTO-SYNC：還能抽到的張數（被刪掉的未收集不算） */
 function effectiveDraw(req){
   var r=remainingPhotos();
   return r>0?Math.min(req,r):req; /* 圖庫集滿後照舊可抽重複照片 */
@@ -5637,7 +5844,7 @@ function openGift(){
   tone(392,0,.15,"triangle",.14);tone(494,.12,.15,"triangle",.14);tone(587,.24,.18,"triangle",.14);
   if(isXmas()){melodicBell(1568,.08,.13,.45);melodicBell(2093,.28,.13,.45);melodicBell(2637,.5,.12,.5)}
   sndDraw();
-  var owned=ownedCount(),complete=owned>=TOTAL_PHOTOS;
+  var owned=ownedCount(),complete=remainingPhotos()===0;
   confetti(complete?220:(isXmas()?150:110));
   /* 照片一張張從盒子裡跳出來（照片上不疊文字，新照片只在角落標 NEW） */
   var layer=$("popLayer"),stageW=stage.clientWidth||340;
@@ -5666,7 +5873,7 @@ function openGift(){
   renderStats();renderCollection();
 }
 function showDrawResult(results){
-  var owned=ownedCount(),complete=owned>=TOTAL_PHOTOS;
+  var owned=ownedCount(),complete=remainingPhotos()===0;
   var newCount=results.filter(function(r){return r.isNew}).length;
   var label=drawLabel(results.length);
   if(results.length===1){
@@ -5678,12 +5885,12 @@ function showDrawResult(results){
       (NO_THUMB[r.n]?'<div class="video-ph"><span class="big">🎬</span>這張是影片<br>去圖庫點開看</div>':
       '<img src="'+photoImg(r.n)+'" alt="圖庫照片 '+photoNo(r.n)+'">')+
       '<div class="cap"><div class="nm">'+photoNo(r.n)+'</div>'+
-      '<div class="ds">圖庫 '+owned+' / 6,365 張'+(complete?"，全集滿了！":"")+'</div></div>';
-    $("resultTitle").textContent=complete&&r.isNew?"🎊 6,365 張全集滿了！！":
+      '<div class="ds">圖庫 '+owned+' / '+TOTAL_LABEL+' 張'+(complete?"，全集滿了！":"")+'</div></div>';
+    $("resultTitle").textContent=complete&&r.isNew?"🎊 全集滿了！！":
       r.isNew?(isXmas()?"🎄 聖誕禮物開出新照片！":"✨ 新照片，圖庫亮起來了！"):(isXmas()?"🎁 禮物盒開出照片了！":"🎴 抽到照片了！");
     $("resultText").textContent=complete?
-      playerName+" 太厲害了，6,365 張全集滿，圖庫完成，真愛認證。":
-      (isXmas()?"從禮物盒抽到 ":"抽到 ")+photoNo(r.n)+"，圖庫裡亮起來了，也存好了。現在 "+owned+" / 6,365 張，還剩 "+(TOTAL_PHOTOS-owned)+" 張，抽卡剩 "+tickets+" 次。";
+      playerName+" 太厲害了，能抽的照片全集滿，圖庫完成，真愛認證。":
+      (isXmas()?"從禮物盒抽到 ":"抽到 ")+photoNo(r.n)+"，圖庫裡亮起來了，也存好了。現在 "+owned+" / "+TOTAL_LABEL+" 張，還剩 "+remainingPhotos()+" 張，抽卡剩 "+tickets+" 次。";
     show("resultView");
     var flip=$("flip");
     flip.classList.add("instant","go"); /* 照片已從盒子跳出，結果頁直接顯示，不再翻一次 */
@@ -5704,12 +5911,12 @@ function showDrawResult(results){
       cell.addEventListener("click",function(){sndClick();openModal(r.n)});
       grid.appendChild(cell);
     });
-    $("resultTitle").textContent=complete?"🎊 6,365 張全集滿了！！":
+    $("resultTitle").textContent=complete?"🎊 全集滿了！！":
       (isXmas()?"🎁 聖誕":"🎁 ")+label+"拆完了！"+(newCount?"新照片 "+newCount+" 張！":"");
     $("resultText").textContent=complete?
-      playerName+" 太厲害了，6,365 張全集滿，圖庫完成，真愛認證。":
+      playerName+" 太厲害了，能抽的照片全集滿，圖庫完成，真愛認證。":
       label+"抽到 "+results.map(function(r){return photoNo(r.n)}).join("、")+
-      "，都亮起來存好了，點照片可以放大。現在 "+owned+" / 6,365 張，還剩 "+(TOTAL_PHOTOS-owned)+" 張，抽卡剩 "+tickets+" 次。";
+      "，都亮起來存好了，點照片可以放大。現在 "+owned+" / "+TOTAL_LABEL+" 張，還剩 "+remainingPhotos()+" 張，抽卡剩 "+tickets+" 次。";
     show("resultView");
   }
   $("againBtn").textContent=tickets>0?"🎁 再拆一個（還有 "+tickets+" 次）":"去賺抽卡";
@@ -5743,7 +5950,7 @@ document.querySelectorAll(".filters button").forEach(function(b){
   });
 });
 /* 圖庫 6,365 格分批顯示：先出 240 格，捲到底（或按「再看更多」）再出下一批，
-   手機不會一次塞 6,365 個格子卡住；只有已收集的格子才載 w400 小圖，
+   手機不會一次塞六千多個格子卡住；只有已收集的格子才載 w400 小圖，
    還沒抽到的是暗格＋編號，不載圖、不浪費流量。 */
 var GALLERY_PAGE=240,galleryShown=0,galleryList=[];
 function galleryNumbers(){
@@ -5753,7 +5960,7 @@ function galleryNumbers(){
     list.sort(function(a,b){return a-b});
   }else{
     for(n=1;n<=TOTAL_PHOTOS;n++){
-      if(galleryFilter==="locked"&&collection[n])continue;
+      if(galleryFilter==="locked"&&(collection[n]||photoDeleted(n)))continue;
       list.push(n);
     }
   }
@@ -5767,10 +5974,13 @@ function appendGalleryCells(){
     var n=galleryList[i],count=collection[n]||0,owned=count>0;
     var cell=document.createElement(owned?"button":"div");
     cell.className="cell"+(owned?"":" locked");
-    if(owned)cell.setAttribute("aria-label","放大查看圖庫照片 "+photoNo(n));
+    if(owned)cell.setAttribute("aria-label",photoDeleted(n)?
+      photoNo(n)+"，這張被刪掉了":"放大查看圖庫照片 "+photoNo(n));
     cell.innerHTML=
       (count>1?'<span class="count">×'+count+'</span>':"")+
-      (owned?(NO_THUMB[n]?'<div class="video-ph"><span class="big">🎬</span>影片</div>':
+      (photoDeleted(n)?'<div class="deleted-ph"><span class="big">🗑️</span>'+
+          (owned?"這張被刪掉了":"被刪掉了")+'</div>':
+       owned?(NO_THUMB[n]?'<div class="video-ph"><span class="big">🎬</span>影片</div>':
         '<img src="'+photoThumb(n)+'" alt="圖庫照片 '+photoNo(n)+'" loading="lazy">'):
         '<div class="qm">?</div>')+
       '<div class="no">'+photoNo(n)+'</div>';
@@ -5795,15 +6005,17 @@ function renderCollection(){
       (galleryFilter==="owned"?"還沒抽到照片，先賺抽卡拆禮物盒吧。":"全部收集完了，圖庫完成！🎊")+"</p>";
     var moreBtn=$("collMoreBtn");if(moreBtn)moreBtn.classList.add("hidden");
   }else appendGalleryCells();
-  var ownedAll=ownedCount();
-  $("collBar").style.width=(ownedAll/TOTAL_PHOTOS*100)+"%";
-  $("collSummary").textContent=ownedAll>=TOTAL_PHOTOS?
-    "🎊 6,365 / 6,365 全集滿，"+playerName+" 真愛認證完成。":
-    "亮了 "+ownedAll.toLocaleString("en-US")+" / 6,365 張，還剩 "+(TOTAL_PHOTOS-ownedAll).toLocaleString("en-US")+" 張。暗的是還沒抽到的，亮的可以點開看大圖。";
+  var ownedAll=ownedCount(),leftAll=remainingPhotos();
+  var deletedAll=Object.keys(PHOTO_DELETED).length;
+  $("collBar").style.width=Math.min(100,ownedAll/TOTAL_PHOTOS*100)+"%";
+  $("collSummary").textContent=leftAll===0?
+    "🎊 能抽的都集滿了（"+ownedAll.toLocaleString("en-US")+" / "+TOTAL_LABEL+" 張），"+playerName+" 真愛認證完成。":
+    "亮了 "+ownedAll.toLocaleString("en-US")+" / "+TOTAL_LABEL+" 張，還剩 "+leftAll.toLocaleString("en-US")+" 張。暗的是還沒抽到的，亮的可以點開看大圖。"+
+    (deletedAll?"有 "+deletedAll+" 張被刪掉了，編號還留著，抽不到也不用等它。":"");
   var fa=$("filterAll"),fo=$("filterOwned"),fl=$("filterLocked");
-  if(fa)fa.textContent="全部 6,365";
+  if(fa)fa.textContent="全部 "+TOTAL_LABEL;
   if(fo)fo.textContent="抽到的 "+ownedAll.toLocaleString("en-US");
-  if(fl)fl.textContent="還沒抽到 "+(TOTAL_PHOTOS-ownedAll).toLocaleString("en-US");
+  if(fl)fl.textContent="還沒抽到 "+leftAll.toLocaleString("en-US");
 }
 $("collMoreBtn").addEventListener("click",function(){this.blur();sndClick();appendGalleryCells()});
 if(window.IntersectionObserver){
@@ -5816,11 +6028,13 @@ if(window.IntersectionObserver){
 function openModal(n){
   $("modalCard").innerHTML=
     '<button class="modal-close" id="modalClose" aria-label="關閉大圖">✕</button>'+
-    '<a href="'+photoOriginalUrl(n)+'" target="_blank" rel="noopener" aria-label="在 Google Drive 看原圖 '+photoNo(n)+'">'+
-    (NO_THUMB[n]?'<div class="video-ph"><span class="big">🎬</span>這張是影片<br>點我到 Drive 看</div>':
-      '<img src="'+photoImg(n)+'" alt="圖庫照片 '+photoNo(n)+'">')+'</a>'+
+    (photoDeleted(n)?
+      '<div class="deleted-ph"><span class="big">🗑️</span>這張被刪掉了<br>編號還留著，抽到的紀錄也在</div>':
+      '<a href="'+photoOriginalUrl(n)+'" target="_blank" rel="noopener" aria-label="在 Google Drive 看原圖 '+photoNo(n)+'">'+
+      (NO_THUMB[n]?'<div class="video-ph"><span class="big">🎬</span>這張是影片<br>點我到 Drive 看</div>':
+        '<img src="'+photoImg(n)+'" alt="圖庫照片 '+photoNo(n)+'">')+'</a>')+
     '<div class="cap"><div class="nm" style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:26px">'+photoNo(n)+'</div>'+
-    '<div style="font-size:14px;opacity:.92">圖庫 '+ownedCount().toLocaleString("en-US")+' / 6,365 張 · 點照片看原圖 ↗</div></div>';
+    '<div style="font-size:14px;opacity:.92">圖庫 '+ownedCount().toLocaleString("en-US")+' / '+TOTAL_LABEL+' 張'+(photoDeleted(n)?"":" · 點照片看原圖 ↗")+'</div></div>';
   $("modal").classList.add("show");
   $("modalClose").addEventListener("click",function(e){
     e.stopPropagation();sndClick();$("modal").classList.remove("show");
@@ -6016,7 +6230,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v33";
+  var OFFLINE_CACHE="zb1-offline-v34";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
@@ -6183,7 +6397,7 @@ document.addEventListener("visibilitychange",function(){
       return precacheUrls(cache,CORE.map(abs)).then(function(){
         /* 探測 assets/ 素材在不在：在就把展示照與聖誕素材預存，
            離線也能看；不在（素材沒上傳的部署）就跳過。
-           圖庫 6,365 張 Drive 照片不預抓，看過才進快取。 */
+           圖庫六千多張 Drive 照片不預抓，看過才進快取。 */
         return fetch(abs(ASSETS[0]),{method:"HEAD",cache:"no-store"})
           .then(function(res){
             if(!res.ok)return;
