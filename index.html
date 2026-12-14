@@ -2523,8 +2523,51 @@ function saveProfile(){
 }
 function profileSummary(p){
   if(!p||(!p.totalDraws&&!p.totalAnswered&&!p.miniPlays&&!p.tickets))return "還沒玩過，點我開始";
-  var owned=Object.keys(p.collection||{}).length;
+  var owned=(typeof p.owned==="number")?p.owned:Object.keys(p.collection||{}).length;
   return "💾 圖庫 "+owned+" / 100 張<br>🎴 抽卡 ×"+(p.tickets||0)+" · 抽過 "+(p.totalDraws||0)+" 次";
+}
+/* 身分選擇畫面直接看雲端摘要：餅乾在別台手機玩過，
+   這台的卡片也要顯示他的進度，不再誤寫「還沒玩過」。
+   摘要只含數字（圖庫張數/抽卡/抽過），不含存檔內容，
+   進入身分照樣要密碼；離線或查詢失敗就安靜退回本機資料。 */
+var cloudSummaries=null,cloudSummaryLoading=false;
+function summaryScore(s){
+  if(!s)return -1;
+  return (s.totalDraws||0)+(s.totalAnswered||0)+(s.miniPlays||0);
+}
+function bestSummaryProfile(key){
+  var local=saves[key]||null;
+  var cloud=cloudSummaries?cloudSummaries[key]:null;
+  if(!cloud||!cloud.exists)return local;
+  var localScore=local?summaryScore(local):-1;
+  /* 本機有還沒同步的新進度時以本機為準，其餘顯示雲端 */
+  if(localScore>summaryScore(cloud))return local;
+  return cloud;
+}
+function refreshCloudSummaries(){
+  if(cloudSummaryLoading||!navigator.onLine)return;
+  cloudSummaryLoading=true;
+  var cbName="zb1SummaryCb"+(++cloudCallbackSeq)+"_"+Date.now().toString(36);
+  var script=document.createElement("script"),finished=false;
+  var timer=setTimeout(function(){finish(null)},12000);
+  function finish(result){
+    if(finished)return;
+    finished=true;cloudSummaryLoading=false;clearTimeout(timer);
+    try{delete window[cbName]}catch(e){window[cbName]=undefined}
+    if(script.parentNode)script.parentNode.removeChild(script);
+    if(result&&result.ok&&result.summaries){
+      cloudSummaries=result.summaries;
+      var cookieEl=$("saveCookie"),caramelEl=$("saveCaramel");
+      if(cookieEl)cookieEl.innerHTML=profileSummary(bestSummaryProfile("cookie"));
+      if(caramelEl)caramelEl.innerHTML=profileSummary(bestSummaryProfile("caramel"));
+    }
+    /* 失敗不顯示任何錯誤，卡片維持本機資料 */
+  }
+  window[cbName]=function(result){finish(result)};
+  script.onerror=function(){finish(null)};
+  script.async=true;
+  script.src=CLOUD_ENDPOINT+"?action=summary&callback="+encodeURIComponent(cbName);
+  document.head.appendChild(script);
 }
 function renderIdentity(){
   [parseSavesRaw(readRaw(STORAGE_KEY)),
@@ -2534,8 +2577,9 @@ function renderIdentity(){
       if(!profileHasProgress(saves[k])&&profileHasProgress(all[k]))saves[k]=all[k];
     });
   });
-  $("saveCookie").innerHTML=profileSummary(saves["cookie"]);
-  $("saveCaramel").innerHTML=profileSummary(saves["caramel"]);
+  $("saveCookie").innerHTML=profileSummary(bestSummaryProfile("cookie"));
+  $("saveCaramel").innerHTML=profileSummary(bestSummaryProfile("caramel"));
+  refreshCloudSummaries();
   var box=$("customList");box.innerHTML="";
   Object.keys(saves).forEach(function(k){
     if(k.indexOf("other:")!==0)return;
@@ -5004,7 +5048,7 @@ document.addEventListener("visibilitychange",function(){
    沒看過的離線顯示佔位圖並提示需要網路（下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v31";
+  var OFFLINE_CACHE="zb1-offline-v32";
   var TOTAL=100; /* 跟上面 TOTAL_PHOTOS 同步 */
   var CORE=["./","index.html"];
   var ASSETS=[
