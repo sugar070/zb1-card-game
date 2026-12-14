@@ -823,7 +823,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       </div>
     </div>
     <div class="custom-list" id="customList"></div>
-    <p class="note">☁️ 餅乾和焦糖的存檔會自動同步到雲端：換手機、換瀏覽器、清掉網站資料都沒關係，選同一個身分、輸入密碼就會把存檔抓回來繼續玩，只有按「清除存檔」才會真的消失。「其他」身分的存檔只保存在這台裝置的這個瀏覽器裡，換手機前先按「備份存檔」把存檔碼存起來。<br>📴 第一次用網路打開後，遊戲會先存一份在手機裡，之後沒網路也能打開繼續玩（答題、小遊戲、抽卡、圖庫都可以，存檔照常保存）；還沒看過的新照片離線時會先顯示佔位圖，連上網路就會出現。</p>
+    <p class="note">☁️ 餅乾和焦糖的存檔會自動同步到雲端：換手機、換瀏覽器、清掉網站資料都沒關係，選同一個身分、輸入密碼就會把存檔抓回來繼續玩，只有按「清除存檔」才會真的消失。「其他」身分的存檔只保存在這台裝置的這個瀏覽器裡，換手機前先按「備份存檔」把存檔碼存起來。<br>📴 第一次用網路打開後，遊戲會先存一份在手機裡，之後沒網路也能打開、輸入密碼繼續玩（答題、小遊戲、抽卡、圖庫都可以，存檔照常保存）；還沒看過的新照片離線時會先顯示佔位圖，連上網路就會出現。</p>
   </section>
 
   <!-- ===== 遊戲 ===== -->
@@ -1852,7 +1852,9 @@ function memoryHasProgress(){
    （雲端留下刪除標記，舊設備的舊存檔不會復活）。
    「其他」身分維持只存本機，不同步。
    雲端失敗（沒網路、服務錯誤）絕不弄丟本機存檔，照常玩，
-   連線後自動補同步。token 由玩家輸入的密碼算出，不存明文密碼。 */
+   連線後自動補同步。token 由玩家輸入的密碼算出，不存明文密碼；
+   密碼先在本機用加鹽雜湊驗證（見 IDENTITY_TOKEN_HASHES），
+   沒網路也能輸入密碼進去玩本機存檔，連線後再自動同步。 */
 var CLOUD_ENDPOINT="https://script.google.com/macros/s/AKfycbxCKlRDlXovHUA0sjFMqQLLfrMGGjolQrDb8QFxJaq4U1yuT7Rk350KgBKuQ46WwSLf/exec";
 var CLOUD_SYNC_IDS={cookie:true,caramel:true};
 var CLOUD_META_KEY="zb1-cloud-sync-v1";
@@ -1958,6 +1960,19 @@ function sha256Hex(str){
     H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
   }
   return H.map(function(x){return ("0000000"+x.toString(16)).slice(-8)}).join("");
+}
+/* 身分密碼的加鹽雜湊（跟雲端存檔服務同一份）：
+   輸入密碼 -> token = sha256("zb1-save-token:<id>:<密碼>")，
+   再比對 sha256("zb1-cloud:<id>:<token>") 是否等於下面這串。
+   原始碼裡沒有明文密碼、也沒有 token 本身，拿到雜湊也推不回
+   密碼或 token；本機先驗證，離線也能進，雲端同步照常在背景跑。 */
+var IDENTITY_TOKEN_HASHES={
+  cookie:"c6821c24857dbfc070079c5e0d459eb76cbaa6cb213ccd930c03ac9ce3e71502",
+  caramel:"7a9ac85761df4545f9152cd778a4f45f57b5763f7004eb487e48e5d9642f54d2"
+};
+function localPasswordOk(key,token){
+  var expected=IDENTITY_TOKEN_HASHES[key];
+  return !!expected&&sha256Hex("zb1-cloud:"+key+":"+token)===expected;
 }
 /* 存檔格式整理：本機沿用 collection 物件；雲端用 bitset 壓縮收集清單，
    之後圖庫擴到 6,365 張也只有約 1 KB，網址長度沒問題 */
@@ -2112,7 +2127,9 @@ function cloudFailed(key,err,result){
     scheduleCloudRetry(key,10*60*1000);
   }else if(code==="bad_password"||code==="no_token"){
     state.authFailed=true;
+    meta.verified=false;
     setCloudStatus(key,"☁️ 同步失敗，存檔在本機");
+    if(key===currentKey)toast("☁️ 雲端密碼驗證沒過，先存本機，進度不會不見");
   }else{
     setCloudStatus(key,"☁️ 同步失敗，存檔在本機，稍後自動重試");
     scheduleCloudRetry(key,90000);
@@ -2562,10 +2579,11 @@ function chooseIdentity(key,name){
   else refreshCloudStatusForCurrent();
 }
 /* ---------- 身分密碼（餅乾／焦糖需要，其他不用） ----------
-   密碼不在前端驗證、原始碼裡沒有任何密碼驗證資料：
-   用輸入的密碼算 token 向雲端存檔服務驗證（服務端比對並限次數），
-   驗證那次 load 順便把雲端存檔抓回來。離線時若這台裝置之前成功
-   進入過，用留下的 token 比對即可離線進入，連線後再同步。 */
+   密碼先在本機驗證（IDENTITY_TOKEN_HASHES 加鹽雜湊比對）：
+   正確就立刻放行，不等雲端——沒網路也能進去玩本機存檔，
+   token 照算並存好，連上網路後自動雲端同步；錯密碼本機就
+   擋下提示。有網路時進身分照常抓雲端存檔合併，雲端若回
+   bad_password（例如密碼已更換）就停同步、只存本機並提示。 */
 var pendingIdentity=null,pendingVerify=false;
 function requestIdentity(key,name){
   if(!isCloudId(key)){chooseIdentity(key,name);return}
@@ -2587,30 +2605,6 @@ function submitPassword(){
   if(!pendingIdentity||pendingVerify)return;
   var input=$("pwInput"),entered=input.value,target=pendingIdentity;
   var meta=cloudMeta(target.key);
-  var token=sha256Hex("zb1-save-token:"+target.key+":"+entered);
-  function enter(verified){
-    pendingVerify=false;
-    $("pwEnter").disabled=false;$("pwEnter").textContent="進入存檔 →";
-    closePwModal();
-    sndCorrect();
-    /* 只存 token，不存明文密碼 */
-    meta.token=token;
-    if(verified)meta.verified=true;
-    cloudState(target.key).authFailed=false;
-    persistCloudMeta();
-    chooseIdentity(target.key,target.name);
-  }
-  function hasLocalProgress(){
-    return profileHasProgress(saves[target.key])||
-      profileHasProgress(diskProfile(target.key));
-  }
-  function enterLocal(){
-    /* 雲端連不上但本機已有存檔：照常玩本機存檔，連線後自動驗證＋同步，
-       絕不因為雲端失敗把玩家擋在門外或弄丟本機進度 */
-    cloudEnterLocal[target.key]=true;
-    enter(false);
-    toast("☁️ 連不上雲端，先用本機存檔玩，連線後自動同步");
-  }
   function fail(msg){
     $("pwError").textContent=msg;
     input.value="";
@@ -2618,38 +2612,19 @@ function submitPassword(){
     sndWrong();
     input.focus();
   }
-  if(!navigator.onLine){
-    if(meta.token&&meta.token===token)enter(meta.verified);
-    else if(meta.token&&meta.verified)fail("💔 密碼不對喔，再試一次");
-    else if(hasLocalProgress())enterLocal();
-    else fail("📴 第一次進入需要網路驗證密碼，連上網路再試一次");
-    return;
-  }
-  pendingVerify=true;
-  $("pwEnter").disabled=true;$("pwEnter").textContent="驗證中…";
-  $("pwError").textContent="";
-  var prevToken=meta.token;
-  meta.token=token; /* 先放記憶體驗證，成功才存下來 */
-  var action=meta.pendingDeleteRev?"delete":"load";
-  var params={action:action};
-  if(action==="delete")params.rev=String(meta.pendingDeleteRev);
-  cloudRequest(target.key,params,function(result,err){
-    pendingVerify=false;
-    $("pwEnter").disabled=false;$("pwEnter").textContent="進入存檔 →";
-    if(result&&result.ok){
-      cloudPreloaded[target.key]={action:action,result:result};
-      enter(true);
-    }else{
-      meta.token=prevToken;
-      if(result&&result.error==="bad_password")fail("💔 密碼不對喔，再試一次");
-      else if(prevToken&&prevToken===token)enter(meta.verified);
-      else if(prevToken&&meta.verified)fail("💔 密碼不對喔，再試一次");
-      else if(hasLocalProgress())enterLocal();
-      else if(result&&result.error==="too_many_attempts")
-        fail("☁️ 嘗試次數太多了，稍等一下再試");
-      else fail("☁️ 連不上雲端驗證密碼，檢查網路再試一次");
-    }
-  });
+  if(!entered){fail("先輸入密碼喔 🔒");return}
+  var token=sha256Hex("zb1-save-token:"+target.key+":"+entered);
+  if(!localPasswordOk(target.key,token)){fail("💔 密碼不對喔，再試一次");return}
+  /* 本機驗證通過就放行，不等雲端：離線先玩本機存檔，
+     token 照算並存好，連線後 startCloudOnEnter／online 事件自動同步 */
+  closePwModal();
+  sndCorrect();
+  meta.token=token; /* 只存 token，不存明文密碼 */
+  cloudState(target.key).authFailed=false;
+  persistCloudMeta();
+  if(!navigator.onLine)cloudEnterLocal[target.key]=true;
+  chooseIdentity(target.key,target.name);
+  if(!navigator.onLine)toast("📴 離線模式，先玩本機存檔，連線後自動同步");
 }
 $("pwEnter").addEventListener("click",submitPassword);
 $("pwCancel").addEventListener("click",closePwModal);
@@ -4929,7 +4904,7 @@ document.addEventListener("visibilitychange",function(){
    沒看過的離線顯示佔位圖並提示需要網路（下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v27";
+  var OFFLINE_CACHE="zb1-offline-v28";
   var TOTAL=100; /* 跟上面 TOTAL_PHOTOS 同步 */
   var CORE=["./","index.html"];
   var ASSETS=[
