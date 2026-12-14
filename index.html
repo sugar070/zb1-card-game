@@ -768,6 +768,186 @@ html.xmas .foot a{color:var(--gold)}
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .flip.go .face.front,.flip.go .face.back{transition-delay:0s}
 }
+/* ===== 敲雪人／敲餅乾：雪洞（土洞）探頭＋反派 =====
+   每格是一座雪堆／土堆：橢圓洞口在中下段，角色被 pop-clip 裁切，
+   先露帽子／頭頂探頭張望，再彈上來搖晃，最後縮回洞裡；
+   前緣雪唇（土唇）蓋住角色下半身，看起來真的從洞裡冒出來。 */
+.hole{position:relative;overflow:visible;container-type:inline-size;
+  border-radius:50% 50% 46% 46%/56% 56% 44% 44%;
+  border:2px solid #c98d5f;
+  background:
+    radial-gradient(circle at 24% 30%,rgba(255,235,210,.5) 0 7%,transparent 8%),
+    radial-gradient(circle at 78% 22%,rgba(255,235,210,.4) 0 5%,transparent 6%),
+    radial-gradient(ellipse 92% 78% at 50% 38%,#d9a06b 0 52%,#b57a45 78%,#96603a 100%);
+  box-shadow:inset 0 -10px 16px rgba(90,50,20,.35),inset 0 6px 10px rgba(255,240,220,.45),0 8px 18px rgba(0,0,0,.22)}
+.hole::before{content:"";position:absolute;z-index:1;left:14%;right:14%;bottom:28%;height:26%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 46%,#2e1a0c 0 58%,#54331a 82%,rgba(84,51,26,0) 100%);
+  box-shadow:inset 0 7px 10px rgba(0,0,0,.65)}
+.hole .pop-clip{position:absolute;z-index:2;left:2%;right:2%;top:0;bottom:28%;
+  overflow:hidden;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.hole .cookie-pop{position:relative;display:flex;align-items:flex-end;justify-content:center;
+  width:85%;line-height:1;transform:translateY(114%);will-change:transform;animation:none}
+.hole .cookie-pop .pop-char{font-size:54px;font-size:56cqw;line-height:1;display:block}
+.hole .cookie-pop img{display:block;width:100%;height:auto;pointer-events:none}
+.hole .cookie-pop img.flipx,.hole .cookie-pop .pop-char.flipx{transform:scaleX(-1)}
+.hole.up .cookie-pop{animation:whackPeek 1.08s cubic-bezier(.34,1.3,.5,1) forwards}
+@keyframes whackPeek{
+  0%{transform:translateY(114%) rotate(0deg)}
+  15%{transform:translateY(54%) rotate(-3.5deg)}   /* 只露帽子／頭頂，先探頭 */
+  27%{transform:translateY(47%) rotate(3.5deg)}    /* 左右張望一下 */
+  43%{transform:translateY(-5%) rotate(-2deg) scale(1.04)} /* 彈上來，衝過頭一點 */
+  53%{transform:translateY(2.5%) rotate(2.5deg)}
+  65%{transform:translateY(0) rotate(-2deg)}
+  77%{transform:translateY(1.5%) rotate(1.6deg)}   /* 探出頭搖晃 */
+  88%{transform:translateY(50%) rotate(0deg)}      /* 縮回去，先剩頭頂 */
+  100%{transform:translateY(114%) rotate(0deg)}}
+.hole.bonked .cookie-pop{animation:whackBonk .36s ease-in forwards}
+@keyframes whackBonk{
+  0%{transform:translateY(0) scale(1,1)}
+  35%{transform:translateY(9%) scale(1.18,.52) rotate(-4deg)} /* 被敲扁 */
+  100%{transform:translateY(114%) scale(.9,.7)}}
+.hole.villain-hit .cookie-pop{animation:whackVillainHit .42s ease-in forwards}
+@keyframes whackVillainHit{
+  0%{transform:translateY(0) rotate(0)}
+  20%{transform:translateY(-3%) rotate(-7deg) scale(1.08)}
+  45%{transform:translateY(2%) rotate(6deg)}
+  100%{transform:translateY(114%) rotate(0)}}
+.hole .hole-lip{position:absolute;z-index:3;left:4%;right:4%;bottom:3%;height:28%;
+  border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(circle at 26% 42%,rgba(90,52,26,.55) 0 4.5%,transparent 5.5%),
+    radial-gradient(circle at 58% 62%,rgba(90,52,26,.5) 0 4%,transparent 5%),
+    radial-gradient(circle at 80% 38%,rgba(90,52,26,.45) 0 3.5%,transparent 4.5%),
+    radial-gradient(ellipse 88% 92% at 50% 30%,#e3ac74 0 55%,#c08552 82%,#a06a3e 100%);
+  box-shadow:inset 0 5px 8px rgba(255,240,220,.55),inset 0 -7px 10px rgba(90,50,20,.35)}
+.hole .whack-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hole .fx-score{position:absolute;left:50%;top:6%;transform:translate(-50%,0);
+  font-weight:900;font-size:24px;font-size:25cqw;white-space:nowrap;
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 10px rgba(255,255,255,.55);
+  animation:fxFloat .72s ease-out forwards}
+.hole .fx-score.plus{color:#ffd166}
+.hole .fx-score.minus{color:#ff3b30;font-size:30px;font-size:31cqw}
+@keyframes fxFloat{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}
+  25%{opacity:1;transform:translate(-50%,0) scale(1.18)}
+  100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+.hole .fx-star{position:absolute;left:50%;top:26%;font-size:19px;font-size:20cqw;line-height:1;
+  animation:fxStar .5s ease-out forwards}
+@keyframes fxStar{0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--fx-dx,0px)),calc(-50% + var(--fx-dy,-30px))) scale(1.25) rotate(70deg)}}
+/* 反派：戴墨鏡的壞企鵝（聖誕）／燒焦餅乾（平常），暗紅氣場＋別敲我牌子 */
+.hole .cookie-pop.villain{filter:drop-shadow(0 0 7px rgba(255,45,45,.65))}
+.hole .cookie-pop.villain .pop-char{font-size:62px;font-size:64cqw}
+.hole .cookie-pop.villain::before{content:"";position:absolute;left:50%;bottom:2%;
+  width:88%;padding-top:88%;transform:translateX(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(60,8,18,.42) 0 50%,rgba(255,45,45,.2) 66%,transparent 74%)}
+.hole .villain-shades{position:absolute;left:50%;top:15%;transform:translateX(-50%) rotate(-5deg);
+  font-size:29px;font-size:30cqw;line-height:1;pointer-events:none}
+.hole .villain-anger{position:absolute;right:2%;top:-4%;font-size:24px;font-size:25cqw;line-height:1;
+  animation:villainPulse .45s ease-in-out infinite alternate;pointer-events:none}
+.hole .villain-smoke{position:absolute;left:4%;top:-8%;font-size:22px;font-size:23cqw;line-height:1;
+  opacity:.85;pointer-events:none}
+@keyframes villainPulse{from{transform:scale(.88) rotate(-6deg)}to{transform:scale(1.16) rotate(6deg)}}
+.hole .villain-tag{position:absolute;right:-9%;top:56%;z-index:2;transform:rotate(7deg);
+  background:#8f1d2c;color:#fff;font-weight:900;font-size:12.5px;font-size:13cqw;line-height:1.25;
+  padding:.22em .55em;border-radius:999px;border:2px solid #ffd166;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(0,0,0,.4);pointer-events:none}
+.hole .pop-char.burnt{filter:brightness(.34) saturate(.32) contrast(1.15)}
+.hole.is-villain::before{background:radial-gradient(ellipse 50% 50% at 50% 46%,#1d0508 0 58%,#5c1220 82%,rgba(92,18,32,0) 100%)}
+#whackScoreChip.penalty{animation:chipPenalty .5s ease}
+@keyframes chipPenalty{0%,100%{transform:scale(1)}30%{transform:scale(1.14) rotate(-2deg);
+  background:#8f1d2c;color:#fff}}
+/* 聖誕版：雪堆雪洞 */
+html.xmas .hole{border:2px solid #bcd9e8;
+  background:
+    radial-gradient(circle at 24% 28%,rgba(255,255,255,.95) 0 6%,transparent 7%),
+    radial-gradient(circle at 80% 20%,rgba(255,255,255,.85) 0 4.5%,transparent 5.5%),
+    radial-gradient(ellipse 95% 80% at 50% 30%,#ffffff 0 42%,#cfe9f6 70%,#8fbcd8 100%);
+  box-shadow:inset 0 -16px 22px rgba(90,140,180,.55),inset 0 6px 10px rgba(255,255,255,.9),0 8px 18px rgba(0,0,0,.35)}
+html.xmas .hole::before{
+  background:radial-gradient(ellipse 50% 50% at 50% 46%,#123a52 0 58%,#2c6484 82%,rgba(44,100,132,0) 100%);
+  box-shadow:inset 0 7px 10px rgba(3,26,40,.7)}
+html.xmas .hole.is-villain::before{
+  background:radial-gradient(ellipse 50% 50% at 50% 46%,#20060c 0 58%,#6d1424 82%,rgba(109,20,36,0) 100%)}
+html.xmas .hole .cookie-pop{filter:drop-shadow(0 5px 7px rgba(20,60,90,.35));animation:none}
+html.xmas .hole.up .cookie-pop{animation:whackPeek 1.08s cubic-bezier(.34,1.3,.5,1) forwards}
+html.xmas .hole.bonked .cookie-pop{animation:whackBonk .36s ease-in forwards}
+html.xmas .hole.villain-hit .cookie-pop{animation:whackVillainHit .42s ease-in forwards}
+html.xmas .hole .cookie-pop.villain{filter:drop-shadow(0 0 10px rgba(255,45,45,.85))}
+html.xmas .hole .cookie-pop img{width:100%;height:auto}
+html.xmas .hole .hole-lip{
+  background:
+    radial-gradient(circle at 26% 40%,rgba(255,255,255,.98) 0 4.5%,transparent 5.5%),
+    radial-gradient(circle at 60% 64%,rgba(190,222,242,.9) 0 4%,transparent 5%),
+    radial-gradient(circle at 82% 36%,rgba(255,255,255,.95) 0 3.5%,transparent 4.5%),
+    radial-gradient(ellipse 88% 92% at 50% 26%,#ffffff 0 48%,#d9eef9 78%,#a8cfe6 100%);
+  box-shadow:inset 0 5px 8px rgba(255,255,255,.95),inset 0 -9px 12px rgba(90,140,180,.5)}
+/* ===== 接禮物／接餅乾：炸彈 ===== */
+.arena .cookie-item.bomb{z-index:2;font-size:calc(40px*var(--catch-scale));
+  filter:drop-shadow(0 0 9px rgba(255,60,40,.85)) drop-shadow(0 5px 7px rgba(0,0,0,.45));
+  animation:bombWobble .5s ease-in-out infinite alternate}
+.arena .cookie-item.bomb::before{content:"";position:absolute;left:50%;top:50%;
+  width:1.55em;height:1.55em;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,transparent 52%,rgba(255,59,48,.55) 62%,transparent 72%);
+  animation:bombRing .55s ease-in-out infinite alternate}
+.arena .cookie-item.bomb .bomb-spark{position:absolute;right:-.32em;top:-.42em;
+  font-size:.52em;line-height:1;animation:villainPulse .3s ease-in-out infinite alternate}
+@keyframes bombWobble{from{margin-left:-3px;rotate:-7deg}to{margin-left:3px;rotate:7deg}}
+@keyframes bombRing{from{opacity:.45;scale:.9}to{opacity:1;scale:1.14}}
+/* 大爆炸：閃光＋衝擊波＋BOOM＋煙霧碎片，整個畫面震 */
+.arena .boom-flash{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(circle at var(--boom-x,50%) var(--boom-y,78%),
+    rgba(255,255,240,.98) 0 12%,rgba(255,190,60,.9) 30%,rgba(255,90,30,.55) 52%,transparent 76%);
+  animation:boomFlash .62s ease-out forwards}
+@keyframes boomFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+.arena .boom-ring{position:absolute;z-index:6;pointer-events:none;border-radius:50%;
+  border:6px solid rgba(255,170,50,.9);transform:translate(-50%,-50%);
+  animation:boomRing .68s cubic-bezier(.17,.67,.35,1) forwards}
+@keyframes boomRing{0%{width:24px;height:24px;opacity:1}
+  100%{width:560px;height:560px;opacity:0;border-width:2px}}
+.arena .boom-word{position:absolute;z-index:7;pointer-events:none;left:50%;top:38%;
+  transform:translate(-50%,-50%) rotate(-8deg);font-weight:900;letter-spacing:.04em;
+  font-size:clamp(44px,13vw,84px);line-height:1;color:#fff3c4;white-space:nowrap;
+  -webkit-text-stroke:3px #c22e12;
+  text-shadow:0 4px 0 #c22e12,0 8px 0 rgba(120,20,0,.55),0 14px 30px rgba(0,0,0,.5);
+  animation:boomWord .95s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes boomWord{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(.3)}
+  22%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.18)}
+  40%{transform:translate(-50%,-50%) rotate(-9deg) scale(1)}
+  78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) rotate(-9deg) scale(1.04)}}
+.arena .boom-core{position:absolute;z-index:6;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);animation:boomCore .8s ease-out forwards}
+@keyframes boomCore{0%{opacity:1;scale:.4;rotate:0deg}
+  45%{opacity:1;scale:1.5;rotate:14deg}100%{opacity:0;scale:2.1;rotate:24deg}}
+.arena.boom-shake{animation:boomShake .58s ease}
+@keyframes boomShake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  12%{transform:translate(-13px,7px) rotate(-1.6deg)}
+  28%{transform:translate(12px,-9px) rotate(1.4deg)}
+  44%{transform:translate(-10px,-6px) rotate(-1.1deg)}
+  60%{transform:translate(8px,6px) rotate(.9deg)}
+  76%{transform:translate(-5px,3px) rotate(-.5deg)}
+  90%{transform:translate(3px,-2px) rotate(.3deg)}}
+#gameOverlay.boom-screen{animation:boomScreen .58s ease}
+@keyframes boomScreen{
+  0%,100%{transform:translate(0,0)}
+  14%{transform:translate(-7px,5px)}
+  32%{transform:translate(7px,-6px)}
+  52%{transform:translate(-5px,-4px)}
+  72%{transform:translate(4px,3px)}
+  88%{transform:translate(-2px,1px)}}
+.arena .bomb-poof{position:absolute;z-index:3;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);animation:bombPoof .7s ease-out forwards}
+@keyframes bombPoof{0%{opacity:.95;scale:.6}100%{opacity:0;scale:1.7;translate:0 -18px}}
+@media (prefers-reduced-motion:reduce){
+  /* 減少動態時角色直接探出頭定格，不會被全域 .01ms 動畫縮回洞裡看不見 */
+  .hole.up .cookie-pop,html.xmas .hole.up .cookie-pop{animation:none;transform:translateY(0)}
+  .hole.bonked .cookie-pop,.hole.villain-hit .cookie-pop,
+  html.xmas .hole.bonked .cookie-pop,html.xmas .hole.villain-hit .cookie-pop{
+    animation:none;transform:translateY(60%)}
+  .arena.boom-shake,#gameOverlay.boom-screen{animation:none}
+  .arena .cookie-item.bomb{animation:none}
+}
 </style>
 <script>
 /* 聖誕限定：2026-12-14 ～ 12-25（含 25 日全天）依裝置本地日期自動套用，12-26 起自動恢復。
@@ -957,12 +1137,12 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <button class="game-card active" data-game="catch">🍪 接餅乾<small>一直玩到輸 · 每 10 塊換抽卡 ×1</small></button>
           <button class="game-card" data-game="memory">🃏 記憶翻牌<small>每局圖案都不一樣 · 3 種難度</small></button>
           <button class="game-card" data-game="jump">🍪 餅乾跳跳<small>一直玩到輸 · 每 5 個柱子換抽卡 ×1</small></button>
-          <button class="game-card" data-game="whack">🔨 敲餅乾<small>20 秒敲到 12 塊</small></button>
+          <button class="game-card" data-game="whack">🔨 敲餅乾<small>20 秒敲到 12 塊 · 小心燒焦的</small></button>
         </div>
 
         <div id="gameCatch" class="game-panel center">
           <h2>🍪 接餅乾大作戰</h2>
-          <p>手指（或滑鼠）左右滑，移動籃子接餅乾。可以一直玩，<b>每接住 10 塊換抽卡 ×1</b>；漏掉一塊扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。</p>
+          <p>手指（或滑鼠）左右滑，移動籃子接餅乾。可以一直玩，<b>每接住 10 塊換抽卡 ×1</b>；漏掉一塊扣一顆愛心，<b>3 顆都沒了才結算</b>。偶爾會掉<b>炸彈 💣</b>，接到會爆炸扣一顆愛心，看到要躲開，漏接炸彈沒事喔。會慢慢變快一點，想休息按右上角 ⏸ 暫停。</p>
           <div class="mini-hud">
             <span id="miniScoreChip">🍪 接到 <b id="miniScore">0</b> 塊</span>
             <span id="miniHearts" aria-label="剩餘愛心">❤️❤️❤️</span>
@@ -1023,7 +1203,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameWhack" class="game-panel center hidden">
           <h2>🔨 敲餅乾</h2>
-          <p>餅乾會從洞裡冒出來，<b>20 秒</b>內敲到 <b>12 塊</b>就換抽卡 ×1，手速要快喔。</p>
+          <p>餅乾會從土洞裡探出頭來，<b>20 秒</b>內敲到 <b>12 塊</b>就換抽卡 ×1，手速要快喔。不過小心，偶爾冒出來的是<b>燒焦餅乾</b>，黑黑的還戴墨鏡，敲到它會<b>扣 2 分</b>，看到就別敲，讓它自己縮回去就好。</p>
           <div class="mini-hud">
             <span id="whackScoreChip">🍪 敲到 <b id="whackScore">0</b> / 12</span>
             <span>⏱️ 剩 <b id="whackTime">20</b> 秒</span>
@@ -4330,6 +4510,26 @@ function sndCatch(){
     tone(1046,0,.12,"sine",.17);tone(1568,.06,.14,"sine",.15);
   }
 }
+function sndBonk(){
+  /* 敲到雪人／餅乾：悶悶的「咚」＋小鈴鐺 */
+  toneSlide(392,196,0,.14,"triangle",.22);
+  noiseHit(0,.05,.1,900);
+  if(isXmas())melodicBell(2093,.02,.1,.3);
+}
+function sndVillain(){
+  /* 敲到反派：低沉下滑的錯誤蜂鳴，聽得出扣分了 */
+  toneSlide(330,98,0,.42,"sawtooth",.14);
+  toneSlide(220,73,.05,.4,"square",.09);
+  tone(65,.02,.4,"sine",.22);
+}
+function sndBoom(){
+  /* 炸彈大爆炸：低頻轟鳴＋噪聲衝擊，整個畫面崩的聲音 */
+  toneSlide(160,34,0,.85,"sine",.5);
+  toneSlide(90,28,.03,1,"triangle",.42);
+  noiseHit(0,.7,.34,240);
+  noiseHit(.02,.45,.26,900);
+  noiseHit(.08,.9,.16,120);
+}
 function sndDraw(){
   if(isXmas()){
     /* 抽卡／拆禮物：搖鈴 swell＋鈴鐺琶音往上衝 */
@@ -4760,7 +4960,8 @@ $("nextBtn").addEventListener("click",function(){
 });
 
 /* ---------- mini game：接餅乾（無盡模式，3 顆愛心，每接 10 塊換抽卡 ×1） ---------- */
-var mini={playing:false,paused:false,score:0,lives:3,cookies:[],basketX:.5,raf:null,lastTs:0,spawnAt:0,settled:true};
+var mini={playing:false,paused:false,score:0,lives:3,cookies:[],basketX:.5,raf:null,lastTs:0,spawnAt:0,settled:true,
+  frozen:false,bombTimer:null,spawnCount:0,lastWasBomb:false,bombDodgedOnce:false,killedByBomb:false};
 /* 接禮物／接餅乾尺寸跟著整個螢幕（競技場實際寬度）等比例縮放：
    以手機競技場實際寬度約 354px（390px 螢幕扣邊距）為基準，
    手機 scale=1，靴子維持原本 62px、判定完全不變；
@@ -4862,17 +5063,90 @@ function updateCatchHud(){
 }
 function spawnCookie(){
   var el=document.createElement("div");
+  mini.spawnCount++;
+  /* 炸彈偶爾掉下來（約 8%）：接到大爆炸扣一顆愛心，漏接沒事。
+     開局前幾顆不掉、不同時兩顆、不連續兩顆，頻率不高；
+     掉落速度維持正常偏慢，讓玩家來得及躲。 */
+  var bombActive=mini.cookies.some(function(r){return r.bomb});
+  var bomb=mini.spawnCount>4&&!bombActive&&!mini.lastWasBomb&&Math.random()<.08;
   /* 聖誕期間偶爾掉下金色禮物盒：接到爆發獎勵，漏接不扣愛心 */
-  var golden=isXmas()&&Math.random()<.09;
-  el.className="cookie-item"+(golden?" golden":"");
+  var golden=!bomb&&isXmas()&&Math.random()<.09;
+  mini.lastWasBomb=bomb;
+  el.className="cookie-item"+(golden?" golden":"")+(bomb?" bomb":"");
+  if(bomb)el.innerHTML='<span aria-hidden="true">💣</span><span class="bomb-spark" aria-hidden="true">✨</span>';
   /* 掉落物不放🧦襪子圖標，避免跟接禮物的聖誕靴搞混 */
-  el.textContent=golden?"🎁":(isXmas()?["🎁","🍪","🎁","🍬","🍭","🔔","⭐"][Math.floor(Math.random()*7)]:"🍪");
+  else el.textContent=golden?"🎁":(isXmas()?["🎁","🍪","🎁","🍬","🍭","🔔","⭐"][Math.floor(Math.random()*7)]:"🍪");
   var x=.07+Math.random()*.86;
   el.style.left=(x*100)+"%";el.style.top="-30px";
   $("arena").appendChild(el);
-  /* 速度隨接住數量慢慢變快，但有上限，不會快到接不到 */
-  mini.cookies.push({el:el,x:x,y:-30,prevY:-30,golden:golden,
-    speed:125+Math.random()*95+Math.min(150,mini.score*3.2)});
+  /* 速度隨接住數量慢慢變快，但有上限，不會快到接不到；炸彈速度正常偏慢，好躲 */
+  mini.cookies.push({el:el,x:x,y:-30,prevY:-30,golden:golden,bomb:bomb,
+    speed:bomb?125+Math.random()*65+Math.min(75,mini.score*1.8)
+              :125+Math.random()*95+Math.min(150,mini.score*3.2)});
+}
+/* 接到炸彈：大爆炸——閃光、衝擊波、BOOM 字、煙霧碎片，競技場跟整個畫面一起震 */
+function explodeBomb(xRatio,yPx){
+  sndBoom();
+  var arena=$("arena"),s=catchScale(arena.clientWidth);
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var flash=document.createElement("div");flash.className="boom-flash";
+  flash.style.setProperty("--boom-x",(xRatio*100)+"%");
+  flash.style.setProperty("--boom-y",yPx+"px");
+  arena.appendChild(flash);
+  var ring=document.createElement("div");ring.className="boom-ring";
+  ring.style.left=(xRatio*100)+"%";ring.style.top=yPx+"px";
+  arena.appendChild(ring);
+  var core=document.createElement("div");core.className="boom-core";core.textContent="💥";
+  core.style.left=(xRatio*100)+"%";core.style.top=yPx+"px";
+  core.style.fontSize=(86*s)+"px";
+  arena.appendChild(core);
+  var word=document.createElement("div");word.className="boom-word";
+  word.textContent="BOOM！轟！";
+  arena.appendChild(word);
+  [flash,ring,core,word].forEach(function(el){
+    setTimeout(function(){el.remove()},1050);
+  });
+  /* 煙霧＋火花＋碎片往外炸開 */
+  var debris=["💨","🔥","⭐","💥","🪨","✨","💨","🔥"];
+  for(var i=0;i<24;i++){
+    var d=document.createElement("div");d.className="burst-item";
+    d.textContent=debris[Math.floor(Math.random()*debris.length)];
+    d.style.left=(xRatio*100)+"%";d.style.top=yPx+"px";
+    d.style.fontSize=((18+Math.random()*24)*s)+"px";
+    d.style.zIndex=6;
+    arena.appendChild(d);
+    if(d.animate&&!reduced){
+      var ang=Math.random()*Math.PI*2,dist=(70+Math.random()*170)*s;
+      var dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist*.78-46*s;
+      var rot=Math.random()*420-210;
+      d.animate([
+        {transform:"translate(-50%,-50%) translate(0,0) rotate(0deg) scale(.5)",opacity:1},
+        {transform:"translate(-50%,-50%) translate("+(dx*.72)+"px,"+(dy-34*s)+"px) rotate("+(rot*.6)+"deg) scale(1.25)",opacity:1,offset:.5},
+        {transform:"translate(-50%,-50%) translate("+dx+"px,"+(dy+88*s)+"px) rotate("+rot+"deg) scale(1)",opacity:0}
+      ],{duration:780+Math.random()*480,easing:"cubic-bezier(.17,.67,.35,1)"});
+    }
+    (function(el){setTimeout(function(){el.remove()},1350)})(d);
+  }
+  if(!reduced){
+    arena.classList.remove("boom-shake");void arena.offsetWidth;
+    arena.classList.add("boom-shake");
+    var overlay=$("gameOverlay");
+    overlay.classList.remove("boom-screen");void overlay.offsetWidth;
+    overlay.classList.add("boom-screen");
+    setTimeout(function(){
+      arena.classList.remove("boom-shake");
+      overlay.classList.remove("boom-screen");
+    },650);
+  }
+}
+/* 炸彈漏接掉到地上：小小一團煙，沒事 */
+function bombPoof(xRatio,yPx){
+  var arena=$("arena"),d=document.createElement("div");
+  d.className="bomb-poof";d.textContent="💨";
+  d.style.left=(xRatio*100)+"%";d.style.top=yPx+"px";
+  d.style.fontSize=(34*catchScale(arena.clientWidth))+"px";
+  arena.appendChild(d);
+  setTimeout(function(){d.remove()},750);
 }
 /* 金色禮物盒爆發：一堆禮物糖果甜點往外炸開四散（不擋操作、自動清除） */
 function arenaGiftBurst(xRatio,yPx){
@@ -4899,6 +5173,8 @@ function arenaGiftBurst(xRatio,yPx){
 }
 function miniLoop(ts){
   if(!mini.playing||mini.paused)return;
+  /* 炸彈爆炸瞬間凍結一下，禮物不會趁爆炸時掉下來偷扣愛心 */
+  if(mini.frozen){mini.lastTs=ts;mini.raf=requestAnimationFrame(miniLoop);return}
   var dt=Math.min(.05,(ts-mini.lastTs)/1000||0);mini.lastTs=ts;
   var geo=catchGeometry(),h=geo.h,basketY=geo.openingY;
   if(ts>=mini.spawnAt){
@@ -4908,6 +5184,31 @@ function miniLoop(ts){
   for(var i=mini.cookies.length-1;i>=0;i--){
     var r=mini.cookies[i];r.prevY=r.y;r.y+=r.speed*dt;r.el.style.top=r.y+"px";
     if(isCaught(r,r.prevY,geo)){
+      if(r.bomb){
+        /* 接到炸彈：大爆炸，扣一顆愛心；愛心沒了等爆炸演完再結算 */
+        mini.cookies.splice(i,1);
+        var bombX=r.x,bombY=r.y;
+        r.el.remove();
+        mini.lives--;updateCatchHud();
+        explodeBomb(bombX,bombY);
+        mini.frozen=true;
+        if(mini.lives<=0){
+          mini.killedByBomb=true;
+          $("miniMsg").innerHTML="💥 <b>轟！接到炸彈了！</b>最後一顆愛心也炸沒了，這局結束。";
+          if(mini.bombTimer)clearTimeout(mini.bombTimer);
+          mini.bombTimer=setTimeout(function(){
+            mini.bombTimer=null;mini.frozen=false;
+            if(mini.playing)endCatch();
+          },1050);
+        }else{
+          $("miniMsg").innerHTML="💥 <b>轟！接到炸彈了！</b>扣一顆愛心，剩 <b>"+mini.lives+"</b> 顆。看到 💣 要躲開喔，漏接炸彈沒事。";
+          if(mini.bombTimer)clearTimeout(mini.bombTimer);
+          mini.bombTimer=setTimeout(function(){
+            mini.bombTimer=null;mini.frozen=false;
+          },560);
+        }
+        continue;
+      }
       var wasGolden=r.golden,catchX=geo.xmas?geo.openingCenterX/geo.w:r.x,prevScore=mini.score;
       mini.cookies.splice(i,1);
       if(geo.xmas)suckIntoBoot(r,geo);else r.el.remove();
@@ -4933,6 +5234,15 @@ function miniLoop(ts){
       }
     }else if(r.y>h-6){
       r.el.remove();mini.cookies.splice(i,1);
+      if(r.bomb){
+        /* 炸彈漏接沒事，掉地上冒一團煙就好 */
+        bombPoof(r.x,h-14);
+        if(!mini.bombDodgedOnce){
+          mini.bombDodgedOnce=true;
+          $("miniMsg").innerHTML="💣 炸彈掉過去了，躲得好！漏接炸彈沒事，接到才會爆炸扣愛心。";
+        }
+        continue;
+      }
       if(r.golden)continue; /* 金色禮物盒是額外獎勵，漏接不扣愛心 */
       mini.lives--;updateCatchHud();
       var arena=$("arena");
@@ -4960,6 +5270,8 @@ function settleCatchCredit(){
 function stopCatch(){
   if(mini.raf)cancelAnimationFrame(mini.raf);
   mini.raf=null;
+  if(mini.bombTimer){clearTimeout(mini.bombTimer);mini.bombTimer=null}
+  mini.frozen=false;
   var wasPlaying=mini.playing;
   mini.playing=false;mini.paused=false;
   clearCookies();
@@ -4973,10 +5285,15 @@ function startMini(){
   stopMini();
   mini.playing=true;mini.paused=false;mini.score=0;mini.lives=3;
   mini.lastTs=0;mini.spawnAt=0;mini.settled=false;
+  mini.frozen=false;mini.spawnCount=0;mini.lastWasBomb=false;
+  mini.bombDodgedOnce=false;mini.killedByBomb=false;
+  Array.prototype.forEach.call(
+    $("arena").querySelectorAll(".boom-flash,.boom-ring,.boom-core,.boom-word,.burst-item,.bomb-poof"),
+    function(el){el.remove()});
   miniPlays++;saveProfile();
   updateCatchHud();
   $("catchResult").classList.add("hidden");
-  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴去碰，碰到靴子就算接到。發光的金色禮物盒記得接，會爆糖果喔。漏掉扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接。漏掉扣一顆愛心，3 顆沒了才結算。";
+  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴去碰，碰到靴子就算接到。發光的金色禮物盒記得接，會爆糖果喔。偶爾有炸彈 💣，接到會爆炸扣愛心，看到要躲開，漏接沒事。漏掉禮物扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接。偶爾有炸彈 💣，接到會爆炸扣愛心，看到要躲開，漏接沒事。漏掉餅乾扣一顆愛心，3 顆沒了才結算。";
   $("miniStartBtn").textContent="重新開始";
   $("miniDrawBtn").classList.add("hidden");
   setBasket(.5);
@@ -4986,7 +5303,8 @@ function startMini(){
 function endCatch(){
   guardNav();
   if(mini.raf)cancelAnimationFrame(mini.raf);
-  mini.raf=null;mini.playing=false;mini.paused=false;
+  mini.raf=null;mini.playing=false;mini.paused=false;mini.frozen=false;
+  if(mini.bombTimer){clearTimeout(mini.bombTimer);mini.bombTimer=null}
   clearCookies();
   var score=mini.score,earned=settleCatchCredit();
   var remainder=score%10,leftToNext=10-remainder;
@@ -4998,13 +5316,14 @@ function endCatch(){
     result.innerHTML="<div class='big'>🏁 接住 "+score+" "+(isXmas()?"個聖誕寶貝":"塊餅乾")+"</div>"+
       "每 10 "+(isXmas()?"個":"塊")+"換抽卡 ×1，這次換到 <b>抽卡 ×"+earned+"</b>，現在共有 <b>"+tickets+" 次</b>，存好了。"+
       (remainder>0?"<br>多出來的 "+remainder+" "+(isXmas()?"個":"塊")+"還差 <b>"+leftToNext+" "+(isXmas()?"個":"塊")+"</b>就再換 1 次，下次加油。":(isXmas()?"<br>剛好整除，一個都沒浪費，聖誕老人都點頭了。":"<br>剛好，一塊都沒浪費，太厲害了。"));
-    $("miniMsg").innerHTML="💔 愛心沒了，這局結束。換到抽卡 ×"+earned+"，再玩一次多累積一點，或直接去抽卡。";
+    $("miniMsg").innerHTML=(mini.killedByBomb?"💥 被炸彈炸到愛心沒了，這局結束。":"💔 愛心沒了，這局結束。")+"換到抽卡 ×"+earned+"，再玩一次多累積一點，或直接去抽卡。";
     toast("🎴 換到抽卡 ×"+earned+"！現在有 "+tickets+" 次");
     sndUnlock();confetti(60);
   }else{
     result.innerHTML="<div class='big'>🏁 接住 "+score+" "+(isXmas()?"個聖誕寶貝":"塊餅乾")+"</div>"+
       "還沒接到 10 "+(isXmas()?"個":"塊")+"，這次 <b>抽卡 ×0</b>，還差 <b>"+leftToNext+" "+(isXmas()?"個":"塊")+"</b>就換 1 次。再玩一次，"+(isXmas()?"聖誕靴":"籃子")+"慢慢移就好。";
-    $("miniMsg").textContent=isXmas()?"💔 愛心沒了，這局結束。再玩一次，挑戰接滿 10 個禮物。":"💔 愛心沒了，這局結束。再玩一次，挑戰接滿 10 塊。";
+    $("miniMsg").textContent=mini.killedByBomb?"💥 被炸彈炸到愛心沒了，這局結束。再玩一次，看到 💣 記得躲開。":
+      (isXmas()?"💔 愛心沒了，這局結束。再玩一次，挑戰接滿 10 個禮物。":"💔 愛心沒了，這局結束。再玩一次，挑戰接滿 10 塊。");
     sndWrong();
   }
   $("miniStartBtn").textContent="再玩一次";
@@ -5600,52 +5919,140 @@ window.addEventListener("orientationchange",function(){
   },350);
 });
 
-/* ---------- 小遊戲：敲餅乾 ---------- */
-var whack={playing:false,score:0,timeLeft:20,spawnTimer:null,countTimer:null,active:-1};
+/* ---------- 小遊戲：敲雪人／敲餅乾（雪洞探頭＋反派） ----------
+   雪人從雪洞探出頭：先露帽子張望、彈上來搖晃、再縮回去（CSS whackPeek）；
+   偶爾探頭的是反派（聖誕：戴墨鏡的壞企鵝；平常：燒焦餅乾），
+   敲到反派扣 2 分（不低於 0），不敲它自己縮回去沒事。
+   敲滿 12 個雪人／12 塊餅乾換抽卡 ×1，反派不計入。 */
+var whack={playing:false,score:0,timeLeft:20,spawnTimer:null,countTimer:null,
+  winTimer:null,holes:[],spawnCount:0,lastIdx:-1,lastWasVillain:false,villainWarned:false};
 function buildWhackGrid(){
   var grid=$("whackGrid");grid.innerHTML="";
+  whack.holes=[];
   for(var i=0;i<9;i++){
     var b=document.createElement("button");
-    b.className="hole";b.innerHTML='<span class="cookie-pop"></span>';
-    b.setAttribute("aria-label","餅乾洞 "+(i+1));
+    b.className="hole";b.type="button";
+    b.innerHTML='<span class="pop-clip"><span class="cookie-pop"></span></span>'+
+      '<span class="hole-lip" aria-hidden="true"></span>'+
+      '<span class="whack-fx" aria-hidden="true"></span>';
+    b.setAttribute("aria-label",(isXmas()?"雪洞 ":"餅乾洞 ")+(i+1));
     (function(idx){b.addEventListener("click",function(){hitWhack(idx)})})(i);
     grid.appendChild(b);
+    whack.holes.push({type:null,timer:null});
   }
 }
+function whackHoleEl(idx){return $("whackGrid").children[idx]}
+function whackPopEl(idx){return whackHoleEl(idx).querySelector(".cookie-pop")}
+function clearWhackHole(idx){
+  var st=whack.holes[idx];
+  if(st&&st.timer){clearTimeout(st.timer);st.timer=null}
+  if(st)st.type=null;
+  var hole=whackHoleEl(idx);if(!hole)return;
+  hole.classList.remove("up","bonked","villain-hit","is-villain");
+  var pop=whackPopEl(idx);
+  pop.className="cookie-pop";pop.innerHTML="";
+  hole.setAttribute("aria-label",(isXmas()?"雪洞 ":"餅乾洞 ")+(idx+1));
+}
 function clearWhackHoles(){
-  Array.prototype.forEach.call($("whackGrid").children,function(h){
-    h.firstChild.textContent="";
-  });
-  whack.active=-1;
+  for(var i=0;i<9;i++)clearWhackHole(i);
 }
 function stopWhack(){
   if(whack.spawnTimer)clearInterval(whack.spawnTimer);
   if(whack.countTimer)clearInterval(whack.countTimer);
+  if(whack.winTimer){clearTimeout(whack.winTimer);whack.winTimer=null}
   whack.spawnTimer=null;whack.countTimer=null;whack.playing=false;
   if($("whackGrid").children.length)clearWhackHoles();
 }
+function whackFx(idx,text,cls,stars){
+  var fx=whackHoleEl(idx).querySelector(".whack-fx");
+  if(text){
+    var s=document.createElement("span");
+    s.className="fx-score "+cls;s.textContent=text;
+    fx.appendChild(s);
+    setTimeout(function(){s.remove()},760);
+  }
+  if(stars){
+    var glyphs=stars==="anger"?["💢","💢","⭐"]:["⭐","✨","⭐","💫"];
+    glyphs.forEach(function(g,i){
+      var st=document.createElement("span");
+      st.className="fx-star";st.textContent=g;
+      var ang=(i/glyphs.length)*Math.PI*2+Math.random()*.7;
+      st.style.setProperty("--fx-dx",(Math.cos(ang)*44)+"px");
+      st.style.setProperty("--fx-dy",(Math.sin(ang)*34-22)+"px");
+      fx.appendChild(st);
+      setTimeout(function(){st.remove()},560);
+    });
+  }
+}
 function spawnWhack(){
-  clearWhackHoles();
-  whack.active=Math.floor(Math.random()*9);
-  var pop=$("whackGrid").children[whack.active].firstChild;
-  if(isXmas()){
-    var picks=['<img src="assets/xmas-snowman.webp" alt="">',"🎁","🍪",
-      '<img class="wide" src="assets/xmas-sleigh.webp" alt="">',"🦌"];
-    pop.innerHTML=picks[Math.floor(Math.random()*picks.length)];
-  }else pop.textContent="🍪";
+  if(!whack.playing)return;
+  /* 挑一個空洞，不跟上一個同洞；前一隻還在縮回去時新的一隻可以同時探頭 */
+  var free=[];
+  for(var i=0;i<9;i++)if(!whack.holes[i].type&&i!==whack.lastIdx)free.push(i);
+  if(!free.length)for(var j=0;j<9;j++)if(!whack.holes[j].type)free.push(j);
+  if(!free.length)return;
+  var idx=free[Math.floor(Math.random()*free.length)];
+  whack.lastIdx=idx;whack.spawnCount++;
+  /* 反派偶爾出現（約 22%）：開局前兩隻先讓玩家認識雪人，不連續兩隻反派 */
+  var villain=whack.spawnCount>2&&Math.random()<(whack.lastWasVillain ? .07 : .22);
+  whack.lastWasVillain=villain;
+  var hole=whackHoleEl(idx),pop=whackPopEl(idx);
+  var flip=Math.random()<.5?' class="flipx"':"";
+  if(villain){
+    pop.className="cookie-pop villain";
+    hole.classList.add("is-villain");
+    if(isXmas()){
+      pop.innerHTML='<span class="pop-char'+(flip?' flipx':'')+'">🐧</span>'+
+        '<span class="villain-shades">🕶️</span><span class="villain-anger">💢</span>'+
+        '<span class="villain-tag">別敲我！</span>';
+      hole.setAttribute("aria-label","戴墨鏡的壞企鵝，別敲");
+    }else{
+      pop.innerHTML='<span class="pop-char burnt'+(flip?' flipx':'')+'">🍪</span>'+
+        '<span class="villain-shades">🕶️</span><span class="villain-anger">💢</span>'+
+        '<span class="villain-smoke">💨</span><span class="villain-tag">別敲我！</span>';
+      hole.setAttribute("aria-label","燒焦餅乾，別敲");
+    }
+    if(!whack.villainWarned){
+      whack.villainWarned=true;
+      $("whackMsg").innerHTML=isXmas()?
+        "⚠️ 戴墨鏡的<b>壞企鵝</b>探頭了，別敲牠，敲到扣 2 分！":
+        "⚠️ <b>燒焦餅乾</b>探頭了，黑黑的那塊別敲，敲到扣 2 分！";
+    }
+  }else{
+    pop.className="cookie-pop";
+    if(isXmas()){
+      pop.innerHTML=Math.random()<.85?
+        '<img'+flip+' src="assets/xmas-snowman.webp" alt="">':
+        '<span class="pop-char'+(flip?' flipx':'')+'">⛄</span>';
+      hole.setAttribute("aria-label","雪人探出頭了，快敲");
+    }else{
+      pop.innerHTML='<span class="pop-char'+(flip?' flipx':'')+'">🍪</span>';
+      hole.setAttribute("aria-label","餅乾探出頭了，快敲");
+    }
+  }
+  whack.holes[idx].type=villain?"villain":"good";
+  hole.classList.remove("bonked","villain-hit");
+  void hole.offsetWidth; /* 重新觸發探頭動畫 */
+  hole.classList.add("up");
+  /* 探頭動畫 1.08 秒演完就縮回洞裡消失；沒敲到反派沒事 */
+  whack.holes[idx].timer=setTimeout(function(){clearWhackHole(idx)},1090);
 }
 function startWhack(){
   enterOverlay("gameWhack",isXmas()?"⛄ 敲雪人":"🔨 敲餅乾","whack");
   stopMini();
   if(!$("whackGrid").children.length)buildWhackGrid();
+  clearWhackHoles();
   whack.playing=true;whack.score=0;whack.timeLeft=20;
+  whack.spawnCount=0;whack.lastIdx=-1;whack.lastWasVillain=false;whack.villainWarned=false;
   miniPlays++;saveProfile();
   $("whackScore").textContent="0";$("whackTime").textContent="20";
-  $("whackMsg").textContent=isXmas()?"雪人跟禮物冒出來了，快敲。":"餅乾冒出來了，快敲。";
+  $("whackMsg").textContent=isXmas()?
+    "雪人從雪洞探頭了，快敲！戴墨鏡的壞企鵝別敲，敲到扣 2 分喔。":
+    "餅乾從土洞探頭了，快敲！黑黑的燒焦餅乾別敲，敲到扣 2 分喔。";
   $("whackStartBtn").textContent="重新開始";
   $("whackDrawBtn").classList.add("hidden");
   spawnWhack();
-  whack.spawnTimer=setInterval(spawnWhack,640);
+  whack.spawnTimer=setInterval(spawnWhack,620);
   whack.countTimer=setInterval(function(){
     whack.timeLeft--;$("whackTime").textContent=Math.max(0,whack.timeLeft);
     if(whack.timeLeft<=0&&whack.playing){
@@ -5659,17 +6066,52 @@ function startWhack(){
   },1000);
 }
 function hitWhack(idx){
-  if(!whack.playing||idx!==whack.active){
+  if(!whack.playing)return;
+  var st=whack.holes[idx];
+  if(!st||!st.type||st.type==="hit"){
     tone(196,0,.09,"triangle",.05);return;
   }
-  whack.score++;$("whackScore").textContent=whack.score;sndCatch();
-  clearWhackHoles();
+  var hole=whackHoleEl(idx);
+  if(st.timer){clearTimeout(st.timer);st.timer=null}
+  if(st.type==="villain"){
+    /* 敲到反派：扣 2 分（不低於 0），紅色 -2＋扣分音效 */
+    st.type="hit";
+    whack.score=Math.max(0,whack.score-2);
+    $("whackScore").textContent=whack.score;
+    sndVillain();
+    hole.classList.remove("up");hole.classList.add("villain-hit");
+    whackFx(idx,"-2","minus","anger");
+    var chip=$("whackScoreChip");
+    chip.classList.remove("penalty");void chip.offsetWidth;chip.classList.add("penalty");
+    $("whackMsg").innerHTML=isXmas()?
+      "😈 敲到壞企鵝了，<b>扣 2 分</b>！看到戴墨鏡的就別敲，讓牠縮回去。":
+      "😈 敲到燒焦餅乾了，<b>扣 2 分</b>！黑黑的那塊別敲，讓它縮回去。";
+    st.timer=setTimeout(function(){clearWhackHole(idx)},440);
+    return;
+  }
+  /* 敲到雪人／餅乾：+1，被敲扁＋星星 */
+  st.type="hit";
+  whack.score++;$("whackScore").textContent=whack.score;
+  sndBonk();sndCatch();
+  hole.classList.remove("up");hole.classList.add("bonked");
+  whackFx(idx,"+1","plus","stars");
   if(whack.score>=12){
     var timeLeft=whack.timeLeft;
-    stopWhack();
-    $("whackStartBtn").textContent="再玩一次";
-    miniGameWin($("whackMsg"),$("whackDrawBtn"),
-      "<b>"+(isXmas()?"🎄 敲到 12 個聖誕寶貝，成功！":"🎉 敲到 12 塊餅乾，成功！")+"</b>還剩 "+timeLeft+" 秒，手速很快耶。抽卡 ×1 存進"+esc(playerName)+"的存檔了。");
+    whack.playing=false;
+    if(whack.spawnTimer)clearInterval(whack.spawnTimer);
+    if(whack.countTimer)clearInterval(whack.countTimer);
+    whack.spawnTimer=null;whack.countTimer=null;
+    /* 其他洞先縮回去，留最後一隻演完敲扁再結算 */
+    for(var i=0;i<9;i++)if(i!==idx)clearWhackHole(i);
+    whack.winTimer=setTimeout(function(){
+      whack.winTimer=null;
+      clearWhackHoles();
+      $("whackStartBtn").textContent="再玩一次";
+      miniGameWin($("whackMsg"),$("whackDrawBtn"),
+        "<b>"+(isXmas()?"🎄 敲到 12 個雪人，成功！":"🎉 敲到 12 塊餅乾，成功！")+"</b>還剩 "+timeLeft+" 秒，手速很快耶。抽卡 ×1 存進"+esc(playerName)+"的存檔了。");
+    },430);
+  }else{
+    st.timer=setTimeout(function(){clearWhackHole(idx)},380);
   }
 }
 bindTap($("whackStartBtn"),function(){if(replayGuarded())return;this.blur();startWhack()});
@@ -6157,10 +6599,10 @@ function xmasSwapTargets(){
     {el:document.querySelector('.game-card[data-game="jump"]'),
      xmas:"🎅 餅乾跳跳<small>一直玩到輸 · 每 5 個柱子換抽卡 ×1</small>"},
     {el:document.querySelector('.game-card[data-game="whack"]'),
-     xmas:"⛄ 敲雪人<small>20 秒敲到 12 個</small>"},
+     xmas:"⛄ 敲雪人<small>20 秒敲到 12 個 · 小心壞企鵝</small>"},
     {el:document.querySelector("#gameCatch>h2"),xmas:"🎁 接禮物大作戰"},
     {el:document.querySelector("#gameCatch>p"),
-     xmas:"🎁 禮物、餅乾、糖果會掉下來，左右滑移動聖誕靴，碰到靴子就算接到，不用掉進襪口喔。偶爾有<b>金色禮物盒</b>，接到會爆糖果、一次算 5 個，還回一顆愛心，漏掉也不扣。可以一直玩，<b>每接住 10 個換抽卡 ×1</b>；漏掉一個扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。"},
+     xmas:"🎁 禮物、餅乾、糖果會掉下來，左右滑移動聖誕靴，碰到靴子就算接到，不用掉進襪口喔。偶爾有<b>金色禮物盒</b>，接到會爆糖果、一次算 5 個，還回一顆愛心，漏掉也不扣。也要小心偶爾掉下來的<b>炸彈 💣</b>，接到會大爆炸扣一顆愛心，看到就躲開，漏接炸彈沒事。可以一直玩，<b>每接住 10 個換抽卡 ×1</b>；漏掉一個扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameMemory>h2"),xmas:"🎄 聖誕記憶翻牌"},
     {el:document.querySelector("#gameMemory>p"),
      xmas:"翻兩張聖誕牌，圖案一樣就配對成功，全部配完換抽卡 ×1。每局一定有 🍪🍬🦌🎁⛄，其他隨機，玩幾次都不一樣。"},
@@ -6169,7 +6611,7 @@ function xmasSwapTargets(){
      xmas:"戴聖誕帽的餅乾騎麋鹿出發！<b>點一下畫面</b>（或按空白鍵）就往上跳，穿過聖誕樹跟拐杖糖中間。可以一直玩，<b>每過 5 個柱子換抽卡 ×1</b>，撞到或掉雪地上才結算。聖誕老人雪橇會在後面飛，想休息按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameWhack>h2"),xmas:"⛄ 敲雪人"},
     {el:document.querySelector("#gameWhack>p"),
-     xmas:"雪人、禮物、聖誕老人會從雪堆冒出來，<b>20 秒</b>內敲到 <b>12 個</b>就換抽卡 ×1，手速要快喔。"},
+     xmas:"可愛雪人會從雪洞裡探出頭來，先露帽子再彈上來，<b>20 秒</b>內敲到 <b>12 個</b>就換抽卡 ×1，手速要快喔。不過小心，偶爾探頭的是<b>戴墨鏡的壞企鵝</b>，牠是雪人的反派，敲到會<b>扣 2 分</b>，看到就別敲，讓牠自己縮回去就好。"},
     {el:document.querySelector("#drawBtn .draw-title"),xmas:"🎁 單抽"},
     {el:document.querySelector("#draw5Btn .draw-title"),xmas:"🎁 五抽"},
     {el:document.querySelector("#draw10Btn .draw-title"),xmas:"🎁 十抽"},
@@ -6312,7 +6754,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v39";
+  var OFFLINE_CACHE="zb1-offline-v40";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
