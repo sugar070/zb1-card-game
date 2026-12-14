@@ -1,21 +1,21 @@
 /* ZB1 問答抽卡 — 離線快取 service worker
    部署方式：GitHub Pages 版把這份檔案原封不動放到 repo 根目錄、命名 sw.js
    （跟 index.html 同一層，scope 是整個遊戲目錄，離線點連結就能由快取開頁），
-   assets/ 資料夾（展示照、聖誕素材、gallery/001.jpg–100.jpg）一起上傳到 repo；
-   照片都是外部檔案參照，index.html 本身很小，手機內建瀏覽器開頁不會白畫面。
+   assets/ 資料夾（展示照、聖誕素材）一起上傳到 repo；圖庫 6,365 張照片
+   是餅乾「帥哥們」資料夾的 Drive 原圖即時載入，不進 repo。
    Muse 版則放在 assets/ 底下，頁面端會依序嘗試註冊（見 index.html 尾端）。
    每次改版都要把 CACHE_NAME 的版本號 +1（index.html 裡的 OFFLINE_CACHE 也要一起改），
    新版安裝時會清掉舊快取，玩家不會卡在舊版。
    快取策略：
    - 安裝時先預快取遊戲頁面本身（./ 與 ./index.html），啟用後立刻接管，
-     再於背景分批預快取 assets/ 素材與圖庫 100 張照片（每批 6 張、
-     單張失敗不拖垮整批），離線也能玩、也能看圖。
+     再於背景分批預快取 assets/ 素材（每批 6 張、單張失敗不拖垮整批），
+     離線也能玩。圖庫照片不預抓，看過的才進 runtime 快取。
    - 打開遊戲（navigation）有網路先抓最新版並更新快取，離線才回快取頁面。
-   - 圖片（含之後 Drive thumbnail）看過的存進 runtime 快取，離線可看；
+   - 圖片（含圖庫 Drive thumbnail）看過的存進 runtime 快取，離線可看；
      沒看過的離線抓不到，頁面端會顯示佔位圖提示需要網路。
    - 雲端存檔等非圖片的跨站請求一律不快取，直接走網路，避免讀到舊存檔。 */
 "use strict";
-var CACHE_NAME = "zb1-offline-v32";
+var CACHE_NAME = "zb1-offline-v33";
 var BASE = /\/assets\/sw\.js$/.test(self.location.pathname)
   ? new URL("../", self.location.href).href
   : new URL("./", self.location.href).href;
@@ -49,7 +49,7 @@ self.addEventListener("install", function (event) {
   );
 });
 
-/* 背景預快取：assets/ 素材與圖庫照片。先探測素材在不在（沒上傳 assets/
+/* 背景預快取：assets/ 素材。先探測素材在不在（沒上傳 assets/
    的部署就跳過，不逐張發 404）；分批抓、已在快取的跳過、單張失敗不拖垮。 */
 var ASSET_FILES = [
   "assets/hero-jiwoong.jpg", "assets/hero-zhanghao-left.jpg",
@@ -61,9 +61,6 @@ function precacheAssetsInBackground() {
     .then(function (res) {
       if (!res.ok) return;
       var urls = ASSET_FILES.map(function (f) { return BASE + f; });
-      for (var n = 1; n <= 100; n++) {
-        urls.push(BASE + "assets/gallery/" + ("00" + n).slice(-3) + ".jpg");
-      }
       return caches.open(CACHE_NAME).then(function (cache) {
         var i = 0;
         function batch() {
@@ -169,12 +166,31 @@ self.addEventListener("fetch", function (event) {
   }
 
   if (req.destination === "image") {
-    /* 跨站圖片（之後圖庫的 Drive thumbnail 等）：看過的存進快取，離線還能看。
+    /* 跨站圖片（圖庫的 Drive thumbnail）：看過的存進快取，離線還能看。
        只做精確比對——Drive thumbnail 用查詢字串 id 分辨照片，
-       忽略查詢字串會把別張照片誤認成同一張。 */
+       忽略查詢字串會把別張照片誤認成同一張。
+       Drive thumbnail 會轉址到 lh3 且轉址回應沒有 CORS 標頭，
+       直接用 no-cors 抓會變 opaque 回應（快取佔位膨脹、很快塞爆），
+       所以改抓同圖的 lh3 網址（有 CORS）再以原請求網址存進快取；
+       抓不到就退回原本的請求，照片照常顯示、只是不快取。 */
     event.respondWith(
       caches.match(req).then(function (hit) {
         if (hit) return hit;
+        if (url.hostname === "drive.google.com" && url.pathname === "/thumbnail") {
+          var id = url.searchParams.get("id");
+          var sz = url.searchParams.get("sz") || "w400";
+          if (id) {
+            var lh3 = "https://lh3.googleusercontent.com/d/" +
+              encodeURIComponent(id) + "=" + encodeURIComponent(sz);
+            return fetch(lh3, { mode: "cors", credentials: "omit" }).then(function (res) {
+              if (res && res.ok) {
+                putInCache(req, res);
+                return res;
+              }
+              return fetch(req);
+            }).catch(function () { return fetch(req); });
+          }
+        }
         return fetch(req).then(function (res) {
           putInCache(req, res);
           return res;
