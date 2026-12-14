@@ -1,4 +1,4 @@
-/* ZB1 問答抽卡 — 離線快取 service worker
+/* 瘋狂抽卡吧，歐皇！ — 離線快取 service worker
    部署方式：GitHub Pages 版把這份檔案原封不動放到 repo 根目錄、命名 sw.js
    （跟 index.html 同一層，scope 是整個遊戲目錄，離線點連結就能由快取開頁），
    assets/ 資料夾（展示照、聖誕素材）一起上傳到 repo；圖庫 6,365 張照片
@@ -15,7 +15,7 @@
      沒看過的離線抓不到，頁面端會顯示佔位圖提示需要網路。
    - 雲端存檔等非圖片的跨站請求一律不快取，直接走網路，避免讀到舊存檔。 */
 "use strict";
-var CACHE_NAME = "zb1-offline-v36";
+var CACHE_NAME = "zb1-offline-v37";
 var BASE = /\/assets\/sw\.js$/.test(self.location.pathname)
   ? new URL("../", self.location.href).href
   : new URL("./", self.location.href).href;
@@ -134,7 +134,7 @@ self.addEventListener("fetch", function (event) {
           }).then(function (hit) {
             if (hit) return hit;
             return new Response(
-              "<!doctype html><meta charset=utf-8><title>ZB1 問答抽卡</title>" +
+              "<!doctype html><meta charset=utf-8><title>瘋狂抽卡吧，歐皇！</title>" +
               "<p style='font-family:sans-serif;text-align:center;margin-top:20vh'>" +
               "📴 現在沒有網路，遊戲還沒存到這台裝置。<br>連上網路打開一次，之後就能離線玩了。</p>",
               { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }

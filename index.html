@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ZB1 問答抽卡</title>
+<title>瘋狂抽卡吧，歐皇！</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -808,7 +808,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
   <!-- ===== 我是誰 ===== -->
   <section class="identity" id="identityScreen">
-    <div class="en">ZEROBASEONE · ZB1</div>
+    <div class="en">瘋狂抽卡吧，歐皇！</div>
     <h1>我是誰？</h1>
     <p class="sub">先選你是誰，每個人都有自己的存檔。下次回來選同一個，圖庫跟抽卡次數都還在，接著玩就好。</p>
     <div class="fanmini" aria-hidden="true">
@@ -858,7 +858,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
     <section class="hero">
       <div>
-        <h1><span class="en">ZEROBASEONE · ZB1</span>ZB1<br>問答抽卡</h1>
+        <h1><span class="en">ZEROBASEONE · ZB1</span>瘋狂抽卡吧，<br>歐皇！</h1>
         <p class="lede" id="heroLede"></p>
         <div class="rules">
           <span>📝 答對 3 題 = 抽卡 ×1</span>
@@ -3668,7 +3668,7 @@ function chooseIdentity(key,name){
   $("identityScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   $("playerChip").textContent=(isXmas()?"🎅 ":"👤 ")+name+" 的存檔";
-  $("heroLede").innerHTML=esc(name)+"，來集 ZB1 的照片吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"");
+  $("heroLede").innerHTML=esc(name)+"，來抽抽帥哥們吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"");
   $("collTitle").textContent=(isXmas()?"🎄 ":"🖼️ ")+name+" 的圖庫";
   var owned=ownedCount();
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+(owned>0||tickets>0?"歡迎回來，"+name+"！":"準備好了嗎，"+name+"？");
@@ -6088,7 +6088,7 @@ function isXmasDate(){
 var xmasOn=false,xmasOriginals=null;
 function xmasSwapTargets(){
   return [
-    {el:document.querySelector(".identity .en"),xmas:"🎄 ZEROBASEONE · ZB1 🎄"},
+    {el:document.querySelector(".identity .en"),xmas:"🎄 瘋狂抽卡吧，歐皇！ 🎄"},
     {el:document.querySelector(".identity h1"),xmas:"🎄 我是誰？ ⛄"},
     {el:document.querySelector(".hero h1 .en"),xmas:"🎄 ZEROBASEONE · ZB1 🎄"},
     {el:$("startBtn"),xmas:"🎄 開始答題 →"},
@@ -6258,7 +6258,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v36";
+  var OFFLINE_CACHE="zb1-offline-v37";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
