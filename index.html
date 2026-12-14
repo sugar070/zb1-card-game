@@ -787,10 +787,10 @@ html.xmas .foot a{color:var(--gold)}
 html.xmas .arena-snowman{display:block;position:absolute;right:8px;top:5px;width:56px;z-index:0;
   pointer-events:none;filter:drop-shadow(0 4px 7px rgba(0,0,0,.4))}
 /* 敲雪人：探頭的雪人揮快一點，像在跟你打招呼（也比較好瞄） */
-.hole .pop-snowman{display:block;width:73%;margin:0 auto;line-height:0}
+.hole .pop-snowman{display:block;width:var(--pop-w,73%);margin:0 auto;line-height:0}
 .hole .pop-snowman.flipx{transform:scaleX(-1)}
-.hole .pop-snowman .sm-arm-wave{animation-duration:.4s}
-.hole .pop-snowman .sm-head{animation-duration:1.1s}
+.hole .pop-snowman .sm-arm-wave{animation-duration:var(--wave-dur,.4s)}
+.hole .pop-snowman .sm-head{animation-duration:var(--head-dur,1.1s)}
 @media (prefers-reduced-motion:reduce){
   .snowman-svg .sm-arm-wave,.snowman-svg .sm-arm-left,.snowman-svg .sm-head{animation:none}
 }
@@ -814,7 +814,7 @@ html.xmas .arena-snowman{display:block;position:absolute;right:8px;top:5px;width
   overflow:hidden;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .hole .cookie-pop{position:relative;display:flex;align-items:flex-end;justify-content:center;
   width:85%;line-height:1;transform:translateY(114%);will-change:transform;animation:none}
-.hole .cookie-pop .pop-char{font-size:54px;font-size:56cqw;line-height:1;display:block}
+.hole .cookie-pop .pop-char{font-size:54px;font-size:var(--pop-size,56cqw);line-height:1;display:block}
 .hole .cookie-pop img{display:block;width:100%;height:auto;pointer-events:none}
 .hole .cookie-pop img.flipx,.hole .cookie-pop .pop-char.flipx{transform:scaleX(-1)}
 .hole.up .cookie-pop{animation:whackPeek 1.08s cubic-bezier(.34,1.3,.5,1) forwards}
@@ -908,6 +908,139 @@ html.xmas .hole .hole-lip{
     radial-gradient(circle at 82% 36%,rgba(255,255,255,.95) 0 3.5%,transparent 4.5%),
     radial-gradient(ellipse 88% 92% at 50% 26%,#ffffff 0 48%,#d9eef9 78%,#a8cfe6 100%);
   box-shadow:inset 0 5px 8px rgba(255,255,255,.95),inset 0 -9px 12px rgba(90,140,180,.5)}
+
+/* ===== 敲雪人／敲餅乾：每次探頭都不一樣 =====
+   JS 每隻隨機挑一種探頭方式（peek-*）＋停留時間（--peek-dur）＋揮手快慢，
+   慢慢探、快速彈出、探一半縮回去再冒出來、左右搖晃、只露帽子偷看、彈跳。 */
+.hole.up.peek-classic .cookie-pop{animation:whackPeek var(--peek-dur,1.08s) cubic-bezier(.34,1.3,.5,1) forwards}
+.hole.up.peek-slow .cookie-pop{animation:peekSlow var(--peek-dur,1.7s) ease-in-out forwards}
+@keyframes peekSlow{
+  0%{transform:translateY(114%) rotate(0deg)}
+  26%{transform:translateY(52%) rotate(-3deg)}      /* 慢慢露帽子張望 */
+  40%{transform:translateY(44%) rotate(3deg)}
+  58%{transform:translateY(0) rotate(-1.5deg)}      /* 緩緩探出全身 */
+  74%{transform:translateY(1%) rotate(1.5deg)}      /* 停留揮手 */
+  88%{transform:translateY(46%) rotate(0deg)}
+  100%{transform:translateY(114%) rotate(0deg)}}
+.hole.up.peek-fast .cookie-pop{animation:peekFast var(--peek-dur,.84s) cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes peekFast{
+  0%{transform:translateY(114%) rotate(0deg)}
+  16%{transform:translateY(-8%) rotate(-3deg) scale(1.06)} /* 咻一下彈出來 */
+  30%{transform:translateY(2%) rotate(2.5deg)}
+  62%{transform:translateY(0) rotate(-2deg)}
+  80%{transform:translateY(38%) rotate(0deg)}
+  100%{transform:translateY(114%) rotate(0deg)}}          /* 很快縮回去 */
+.hole.up.peek-tease .cookie-pop{animation:peekTease var(--peek-dur,1.6s) cubic-bezier(.34,1.25,.5,1) forwards}
+@keyframes peekTease{
+  0%{transform:translateY(114%) rotate(0deg)}
+  17%{transform:translateY(47%) rotate(-4deg)}      /* 探一半，露帽子跟眼睛 */
+  29%{transform:translateY(42%) rotate(4deg)}       /* 左右偷看 */
+  43%{transform:translateY(90%) rotate(0deg)}       /* 又縮回去躲起來 */
+  56%{transform:translateY(94%) rotate(-2deg)}
+  70%{transform:translateY(-5%) rotate(2deg) scale(1.04)} /* 突然整隻冒出來 */
+  80%{transform:translateY(1.5%) rotate(-2deg)}
+  90%{transform:translateY(44%) rotate(0deg)}
+  100%{transform:translateY(114%) rotate(0deg)}}
+.hole.up.peek-sway .cookie-pop{animation:peekSway var(--peek-dur,1.4s) ease-in-out forwards}
+@keyframes peekSway{
+  0%{transform:translateY(114%) rotate(0deg)}
+  20%{transform:translateY(6%) rotate(-8deg) translateX(-4%)}  /* 探出來左右搖 */
+  36%{transform:translateY(0) rotate(8deg) translateX(4%)}
+  52%{transform:translateY(2%) rotate(-7deg) translateX(-3%)}
+  68%{transform:translateY(0) rotate(6deg) translateX(3%)}
+  82%{transform:translateY(10%) rotate(-3deg)}
+  100%{transform:translateY(114%) rotate(0deg)}}
+.hole.up.peek-hat .cookie-pop{animation:peekHat var(--peek-dur,1.55s) ease-in-out forwards}
+@keyframes peekHat{
+  0%{transform:translateY(114%) rotate(0deg)}
+  22%{transform:translateY(46%) rotate(-5deg)}      /* 只露帽子跟眼睛偷看 */
+  40%{transform:translateY(42%) rotate(5deg)}       /* 歪頭看另一邊 */
+  58%{transform:translateY(47%) rotate(-4deg)}
+  74%{transform:translateY(43%) rotate(3deg)}
+  88%{transform:translateY(72%) rotate(0deg)}
+  100%{transform:translateY(114%) rotate(0deg)}}
+.hole.up.peek-bounce .cookie-pop{animation:peekBounce var(--peek-dur,1.25s) cubic-bezier(.3,1.4,.45,1) forwards}
+@keyframes peekBounce{
+  0%{transform:translateY(114%) rotate(0deg)}
+  22%{transform:translateY(-10%) rotate(-3deg) scale(1.05)} /* 彈過頭 */
+  38%{transform:translateY(7%) rotate(2deg) scale(1.1,.86)} /* 落下壓扁一點 */
+  52%{transform:translateY(-4%) rotate(-2deg)}              /* 再彈一下 */
+  66%{transform:translateY(2%) rotate(1.5deg)}
+  80%{transform:translateY(0) rotate(-1deg)}
+  100%{transform:translateY(114%) rotate(0deg)}}
+/* 餅乾的表情與小配件（平常版） */
+.hole .pop-face{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  font-size:30px;font-size:31cqw;line-height:1;pointer-events:none}
+.hole .pop-acc{position:absolute;right:6%;top:-6%;transform:rotate(14deg);
+  font-size:24px;font-size:25cqw;line-height:1;pointer-events:none}
+/* 誘餌炸彈：戴歪帽子的炸彈／躲在雪人後面的壞企鵝／戴墨鏡的假雪人。
+   引誘你點，但都有破綻：引線火花、墨鏡、帽子歪一邊，仔細看分得出來。 */
+.hole .cookie-pop.decoy{filter:drop-shadow(0 0 8px rgba(255,60,40,.75))}
+.hole .decoy-wrap{position:relative;display:block;width:82%;line-height:1}
+.hole .decoy-wrap .pop-char{font-size:60px;font-size:62cqw}
+.hole .decoy-hat{position:absolute;left:2%;top:-24%;width:58%;height:34%;
+  transform:rotate(-21deg);pointer-events:none}   /* 帽子明顯戴歪＝破綻 */
+.hole .decoy-hat::before{content:"";position:absolute;left:6%;right:6%;bottom:22%;height:88%;
+  border-radius:50% 50% 38% 38%/88% 88% 30% 30%;
+  background:linear-gradient(180deg,#e83a55,#c41f3d)}
+.hole .decoy-hat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+  border-radius:999px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.hole .decoy-hat i{position:absolute;left:-4%;top:-16%;width:34%;padding-top:34%;
+  border-radius:50%;background:#fff;box-shadow:inset 0 -3px 5px rgba(160,200,230,.7)}
+.hole .decoy-cap{position:absolute;left:0;top:-30%;transform:rotate(-24deg);
+  font-size:34px;font-size:35cqw;line-height:1;pointer-events:none}
+.hole .decoy-spark{position:absolute;right:-2%;top:-26%;font-size:26px;font-size:27cqw;
+  line-height:1;pointer-events:none;animation:villainPulse .28s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 6px rgba(255,170,40,.95))}
+.hole .decoy-front{width:64%;margin-right:24%}
+.hole .pop-char.decoy-front{font-size:50px;font-size:52cqw}
+.hole .decoy-behind-char{position:absolute;right:-4%;bottom:4%;z-index:-1;
+  font-size:44px;font-size:46cqw;line-height:1;pointer-events:none}
+.hole .decoy-behind-char.burnt{filter:brightness(.34) saturate(.32) contrast(1.15)}
+.hole .decoy-shades-behind{position:absolute;right:0;top:36%;transform:rotate(-6deg);
+  font-size:22px;font-size:23cqw;line-height:1;pointer-events:none}
+.hole .decoy-shades-face{position:absolute;left:50%;top:25%;transform:translateX(-50%) rotate(-5deg);
+  font-size:25px;font-size:26cqw;line-height:1;pointer-events:none}
+.hole .decoy-spark-face{right:9%;top:-7%}
+.hole .pop-snowman.decoy-tilt{transform:rotate(-6deg)}
+.hole .pop-snowman.decoy-tilt.flipx{transform:scaleX(-1) rotate(6deg)}
+.hole .pop-char.decoy-tilt{transform:rotate(-7deg)}
+.hole .pop-char.decoy-tilt.flipx{transform:scaleX(-1) rotate(7deg)}
+/* 點到誘餌炸彈：BOOM 小爆炸＋整個九宮格晃一下 */
+.hole.decoy-hit .cookie-pop{animation:whackVillainHit .5s ease-in forwards}
+.hole.decoy-hit::after{content:"";position:absolute;inset:-6%;z-index:4;border-radius:50%;
+  pointer-events:none;background:radial-gradient(circle,rgba(255,252,230,.98) 0 18%,
+  rgba(255,180,50,.9) 38%,rgba(255,90,30,.45) 58%,transparent 74%);
+  animation:boomFlash .55s ease-out forwards}
+.hole .fx-boom{position:absolute;left:50%;top:16%;z-index:6;transform:translate(-50%,-50%) rotate(-8deg);
+  font-weight:900;letter-spacing:.03em;font-size:27px;font-size:28cqw;line-height:1;color:#fff3c4;
+  white-space:nowrap;pointer-events:none;-webkit-text-stroke:2px #c22e12;
+  text-shadow:0 3px 0 #c22e12,0 7px 16px rgba(0,0,0,.5);
+  animation:fxBoom .8s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes fxBoom{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(.35)}
+  24%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.22)}
+  45%{transform:translate(-50%,-50%) rotate(-9deg) scale(1)}
+  80%{opacity:1}100%{opacity:0;transform:translate(-50%,-78%) rotate(-9deg) scale(1.05)}}
+.hole .fx-explode{position:absolute;left:50%;top:38%;z-index:6;font-size:52px;font-size:54cqw;
+  line-height:1;pointer-events:none;transform:translate(-50%,-50%);
+  animation:fxExplode .62s ease-out forwards}
+@keyframes fxExplode{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(0)}
+  45%{opacity:1;transform:translate(-50%,-50%) scale(1.45) rotate(12deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2) rotate(22deg)}}
+.whack-grid.boom-shake{animation:whackBoomShake .55s ease}
+@keyframes whackBoomShake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  12%{transform:translate(-13px,7px) rotate(-1.6deg)}
+  28%{transform:translate(12px,-8px) rotate(1.4deg)}
+  44%{transform:translate(-9px,-5px) rotate(-1deg)}
+  60%{transform:translate(7px,5px) rotate(.8deg)}
+  76%{transform:translate(-4px,2px) rotate(-.4deg)}
+  90%{transform:translate(2px,-1px) rotate(.2deg)}}
+@media (prefers-reduced-motion:reduce){
+  .hole.up[class*="peek-"] .cookie-pop{animation:none;transform:translateY(0)}
+  .hole.decoy-hit .cookie-pop{animation:none;transform:translateY(60%)}
+  .whack-grid.boom-shake{animation:none}
+}
 /* ===== 接禮物／接餅乾：炸彈 ===== */
 .arena .cookie-item.bomb{z-index:2;font-size:calc(40px*var(--catch-scale));
   filter:drop-shadow(0 0 9px rgba(255,60,40,.85)) drop-shadow(0 5px 7px rgba(0,0,0,.45));
@@ -1168,7 +1301,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <button class="game-card active" data-game="catch">🍪 接餅乾<small>一直玩到輸 · 每 10 塊換抽卡 ×1</small></button>
           <button class="game-card" data-game="memory">🃏 記憶翻牌<small>每局圖案都不一樣 · 3 種難度</small></button>
           <button class="game-card" data-game="jump">🍪 餅乾跳跳<small>一直玩到輸 · 每 5 個柱子換抽卡 ×1</small></button>
-          <button class="game-card" data-game="whack">🔨 敲餅乾<small>20 秒敲到 12 塊 · 小心燒焦的</small></button>
+          <button class="game-card" data-game="whack">🔨 敲餅乾<small>20 秒敲到 12 塊 · 小心誘餌炸彈</small></button>
         </div>
 
         <div id="gameCatch" class="game-panel center">
@@ -1235,7 +1368,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameWhack" class="game-panel center hidden">
           <h2>🔨 敲餅乾</h2>
-          <p>餅乾會從土洞裡探出頭來，<b>20 秒</b>內敲到 <b>12 塊</b>就換抽卡 ×1，手速要快喔。不過小心，偶爾冒出來的是<b>燒焦餅乾</b>，黑黑的還戴墨鏡，敲到它會<b>扣 2 分</b>，看到就別敲，讓它自己縮回去就好。</p>
+          <p>餅乾會從土洞裡探出頭來，每塊出來的方式都不一樣：慢慢探、咻一下彈出來、探一半縮回去又冒出來、只露半塊偷看……<b>20 秒</b>內敲到 <b>12 塊</b>就換抽卡 ×1。不過小心，偶爾冒出來的是<b>燒焦餅乾</b>，還有會引誘你點的<b>誘餌炸彈</b>（頂著餅乾、躲在餅乾後面、戴墨鏡，頭上有引線火花 🔥），敲到都會<b>扣 2 分</b>，看清楚再敲，讓它們自己縮回去就好。</p>
           <div class="mini-hud">
             <span id="whackScoreChip">🍪 敲到 <b id="whackScore">0</b> / 12</span>
             <span>⏱️ 剩 <b id="whackTime">20</b> 秒</span>
@@ -4766,7 +4899,36 @@ function confetti(n){
 /* 自己畫的可愛雪人（純 SVG，不用外部圖片）：圓滾滾身體、腮紅、紅白圍巾、
    樹枝手——右手揮手動畫、頭輕輕搖（CSS .sm-arm-wave／.sm-head）。
    首頁裝飾、接禮物競技場、敲雪人探頭、跳跳背景都用同一隻。 */
-function snowmanSVG(){
+function snowmanSVG(face){
+  /* 表情：normal／wink 眨眼／tongue 吐舌／wow 驚訝／happy 笑瞇瞇／sleepy 想睡 */
+  var brows='<path d="M84 66 Q92 61 100 66 M120 66 Q128 61 136 66" fill="none" stroke="#8a5a3a" stroke-width="3.5" stroke-linecap="round"/>';
+  var eyes='<ellipse cx="92" cy="80" rx="5" ry="7.5" fill="#2b1a12"/>'+
+    '<ellipse cx="128" cy="80" rx="5" ry="7.5" fill="#2b1a12"/>'+
+    '<circle cx="93.8" cy="77" r="1.9" fill="#ffffff"/><circle cx="129.8" cy="77" r="1.9" fill="#ffffff"/>';
+  var mouth='<path d="M95 105 Q109 118 125 104" fill="none" stroke="#7a3b2e" stroke-width="4" stroke-linecap="round"/>';
+  if(face==="wink"){
+    eyes='<ellipse cx="92" cy="80" rx="5" ry="7.5" fill="#2b1a12"/>'+
+      '<circle cx="93.8" cy="77" r="1.9" fill="#ffffff"/>'+
+      '<path d="M119 81 Q128 87 137 81" fill="none" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round"/>';
+    mouth='<path d="M94 104 Q110 121 127 103" fill="none" stroke="#7a3b2e" stroke-width="4.5" stroke-linecap="round"/>';
+  }else if(face==="tongue"){
+    mouth='<path d="M95 104 Q109 116 125 104" fill="none" stroke="#7a3b2e" stroke-width="4" stroke-linecap="round"/>'+
+      '<ellipse cx="112" cy="114" rx="8" ry="10" fill="#ff8fab" stroke="#e56b8c" stroke-width="2"/>'+
+      '<path d="M112 107 L112 119" stroke="#e56b8c" stroke-width="2" stroke-linecap="round"/>';
+  }else if(face==="wow"){
+    brows='<path d="M84 58 Q92 53 100 58 M120 58 Q128 53 136 58" fill="none" stroke="#8a5a3a" stroke-width="3.5" stroke-linecap="round"/>';
+    eyes='<ellipse cx="92" cy="79" rx="6.5" ry="9" fill="#2b1a12"/>'+
+      '<ellipse cx="128" cy="79" rx="6.5" ry="9" fill="#2b1a12"/>'+
+      '<circle cx="94.2" cy="75.5" r="2.4" fill="#ffffff"/><circle cx="130.2" cy="75.5" r="2.4" fill="#ffffff"/>';
+    mouth='<ellipse cx="110" cy="109" rx="7.5" ry="9" fill="#7a3b2e"/>';
+  }else if(face==="happy"){
+    eyes='<path d="M84 83 Q92 73 100 83 M120 83 Q128 73 136 83" fill="none" stroke="#2b1a12" stroke-width="5" stroke-linecap="round"/>';
+    mouth='<path d="M95 103 Q110 122 125 103 Q110 111 95 103 Z" fill="#7a3b2e"/>';
+  }else if(face==="sleepy"){
+    brows='<path d="M84 70 Q92 66 100 70 M120 70 Q128 66 136 70" fill="none" stroke="#8a5a3a" stroke-width="3.5" stroke-linecap="round"/>';
+    eyes='<path d="M84 80 Q92 85 100 80 M120 80 Q128 85 136 80" fill="none" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round"/>';
+    mouth='<ellipse cx="110" cy="108" rx="5" ry="6" fill="#7a3b2e"/>';
+  }
   return '<svg class="snowman-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" width="220" height="230" aria-hidden="true" focusable="false">'+
   '<ellipse cx="110" cy="215" rx="60" ry="9" fill="rgba(150,200,235,.28)"/>'+
   '<g class="sm-arm-left" fill="none" stroke="#7a4a21" stroke-linecap="round">'+
@@ -4782,13 +4944,10 @@ function snowmanSVG(){
     '<circle cx="110" cy="82" r="48" fill="#ffffff" stroke="#b9d9ea" stroke-width="3"/>'+
     '<ellipse cx="74" cy="98" rx="11" ry="6.5" fill="#ffb3c1" opacity=".9"/>'+
     '<ellipse cx="146" cy="98" rx="11" ry="6.5" fill="#ffb3c1" opacity=".9"/>'+
-    '<ellipse cx="92" cy="80" rx="5" ry="7.5" fill="#2b1a12"/>'+
-    '<ellipse cx="128" cy="80" rx="5" ry="7.5" fill="#2b1a12"/>'+
-    '<circle cx="93.8" cy="77" r="1.9" fill="#ffffff"/><circle cx="129.8" cy="77" r="1.9" fill="#ffffff"/>'+
-    '<path d="M84 66 Q92 61 100 66 M120 66 Q128 61 136 66" fill="none" stroke="#8a5a3a" stroke-width="3.5" stroke-linecap="round"/>'+
+    eyes+brows+
     '<polygon points="108,87 143,95 108,101" fill="#f07f13" stroke="#d96a06" stroke-width="2" stroke-linejoin="round"/>'+
     '<path d="M116 90 L124 97 M126 92 L132 97" stroke="#d96a06" stroke-width="2" stroke-linecap="round"/>'+
-    '<path d="M95 105 Q109 118 125 104" fill="none" stroke="#7a3b2e" stroke-width="4" stroke-linecap="round"/>'+
+    mouth+
     '<path d="M68 50 Q70 12 116 8 Q156 6 158 40 Q132 28 106 32 Q82 36 68 50 Z" fill="#d92644"/>'+
     '<circle cx="60" cy="34" r="14" fill="#ffffff" stroke="#d7e9f4" stroke-width="2.5"/>'+
     '<rect x="65" y="43" width="90" height="20" rx="10" fill="#ffffff" stroke="#d7e9f4" stroke-width="2.5" transform="rotate(-4 110 52)"/>'+
@@ -6016,7 +6175,9 @@ window.addEventListener("orientationchange",function(){
    敲到反派扣 2 分（不低於 0），不敲它自己縮回去沒事。
    敲滿 12 個雪人／12 塊餅乾換抽卡 ×1，反派不計入。 */
 var whack={playing:false,score:0,timeLeft:20,spawnTimer:null,countTimer:null,
-  winTimer:null,holes:[],spawnCount:0,lastIdx:-1,lastWasVillain:false,villainWarned:false};
+  winTimer:null,holes:[],spawnCount:0,lastIdx:-1,lastWasBad:false,
+  villainWarned:false,decoyWarned:false};
+var WHACK_PEEKS=["classic","slow","fast","tease","sway","hat","bounce"];
 function buildWhackGrid(){
   var grid=$("whackGrid");grid.innerHTML="";
   whack.holes=[];
@@ -6039,9 +6200,10 @@ function clearWhackHole(idx){
   if(st&&st.timer){clearTimeout(st.timer);st.timer=null}
   if(st)st.type=null;
   var hole=whackHoleEl(idx);if(!hole)return;
-  hole.classList.remove("up","bonked","villain-hit","is-villain");
+  hole.classList.remove("up","bonked","villain-hit","decoy-hit","is-villain");
+  WHACK_PEEKS.forEach(function(p){hole.classList.remove("peek-"+p)});
   var pop=whackPopEl(idx);
-  pop.className="cookie-pop";pop.innerHTML="";
+  pop.className="cookie-pop";pop.innerHTML="";pop.removeAttribute("style");
   hole.setAttribute("aria-label",(isXmas()?"雪洞 ":"餅乾洞 ")+(idx+1));
 }
 function clearWhackHoles(){
@@ -6063,7 +6225,8 @@ function whackFx(idx,text,cls,stars){
     setTimeout(function(){s.remove()},760);
   }
   if(stars){
-    var glyphs=stars==="anger"?["💢","💢","⭐"]:["⭐","✨","⭐","💫"];
+    var glyphs=stars==="anger"?["💢","💢","⭐"]:
+      stars==="boom"?["💥","🔥","⭐","💢"]:["⭐","✨","⭐","💫"];
     glyphs.forEach(function(g,i){
       var st=document.createElement("span");
       st.className="fx-star";st.textContent=g;
@@ -6075,6 +6238,34 @@ function whackFx(idx,text,cls,stars){
     });
   }
 }
+function whackBoomFx(idx){
+  var fx=whackHoleEl(idx).querySelector(".whack-fx");
+  var boom=document.createElement("span");
+  boom.className="fx-boom";boom.textContent="BOOM!";
+  fx.appendChild(boom);
+  setTimeout(function(){boom.remove()},840);
+  var ex=document.createElement("span");
+  ex.className="fx-explode";ex.textContent="💥";
+  fx.appendChild(ex);
+  setTimeout(function(){ex.remove()},660);
+  var grid=$("whackGrid");
+  grid.classList.remove("boom-shake");void grid.offsetWidth;
+  grid.classList.add("boom-shake");
+  setTimeout(function(){grid.classList.remove("boom-shake")},600);
+}
+/* 每隻探頭方式都不一樣：種類＋停留時間隨機（誘餌偏愛先露帽子引誘人點） */
+function pickWhackPeek(kind){
+  var table;
+  if(kind==="decoy")table=[["hat",34,1400,1750],["tease",30,1450,1750],
+    ["fast",18,820,980],["classic",18,1000,1200]];
+  else if(kind==="villain")table=[["sway",34,1300,1550],["classic",30,1050,1250],
+    ["slow",20,1500,1850],["tease",16,1450,1700]];
+  else table=[["classic",14,1000,1200],["bounce",12,1150,1350],["slow",14,1550,1950],
+    ["fast",14,780,930],["tease",16,1450,1750],["sway",15,1250,1550],["hat",15,1400,1750]];
+  var roll=Math.random()*100,acc=0,row=table[0];
+  for(var i=0;i<table.length;i++){acc+=table[i][1];if(roll<acc){row=table[i];break}}
+  return {style:row[0],dur:Math.round(row[2]+Math.random()*(row[3]-row[2]))};
+}
 function spawnWhack(){
   if(!whack.playing)return;
   /* 挑一個空洞，不跟上一個同洞；前一隻還在縮回去時新的一隻可以同時探頭 */
@@ -6084,21 +6275,29 @@ function spawnWhack(){
   if(!free.length)return;
   var idx=free[Math.floor(Math.random()*free.length)];
   whack.lastIdx=idx;whack.spawnCount++;
-  /* 反派偶爾出現（約 22%）：開局前兩隻先讓玩家認識雪人，不連續兩隻反派 */
-  var villain=whack.spawnCount>2&&Math.random()<(whack.lastWasVillain ? .07 : .22);
-  whack.lastWasVillain=villain;
+  /* 反派＋誘餌炸彈偶爾出現：開局前兩隻先讓玩家認識雪人，壞的不連續來。
+     誘餌會引誘你點（戴歪帽子的炸彈／躲雪人後面的壞企鵝／戴墨鏡的假雪人），
+     但都有破綻：引線火花、墨鏡、帽子歪，仔細看分得出來。 */
+  var kind="good";
+  if(whack.spawnCount>2){
+    var roll=Math.random();
+    if(whack.lastWasBad){if(roll<.05)kind="villain";else if(roll<.09)kind="decoy"}
+    else{if(roll<.15)kind="villain";else if(roll<.28)kind="decoy"}
+  }
+  whack.lastWasBad=kind!=="good";
   var hole=whackHoleEl(idx),pop=whackPopEl(idx);
-  var flip=Math.random()<.5?' class="flipx"':"";
-  if(villain){
+  var flip=Math.random()<.5;
+  var flipCls=flip?' flipx':"";
+  if(kind==="villain"){
     pop.className="cookie-pop villain";
     hole.classList.add("is-villain");
     if(isXmas()){
-      pop.innerHTML='<span class="pop-char'+(flip?' flipx':'')+'">🐧</span>'+
+      pop.innerHTML='<span class="pop-char'+flipCls+'">🐧</span>'+
         '<span class="villain-shades">🕶️</span><span class="villain-anger">💢</span>'+
         '<span class="villain-tag">別敲我！</span>';
       hole.setAttribute("aria-label","戴墨鏡的壞企鵝，別敲");
     }else{
-      pop.innerHTML='<span class="pop-char burnt'+(flip?' flipx':'')+'">🍪</span>'+
+      pop.innerHTML='<span class="pop-char burnt'+flipCls+'">🍪</span>'+
         '<span class="villain-shades">🕶️</span><span class="villain-anger">💢</span>'+
         '<span class="villain-smoke">💨</span><span class="villain-tag">別敲我！</span>';
       hole.setAttribute("aria-label","燒焦餅乾，別敲");
@@ -6109,23 +6308,82 @@ function spawnWhack(){
         "⚠️ 戴墨鏡的<b>壞企鵝</b>探頭了，別敲牠，敲到扣 2 分！":
         "⚠️ <b>燒焦餅乾</b>探頭了，黑黑的那塊別敲，敲到扣 2 分！";
     }
+  }else if(kind==="decoy"){
+    pop.className="cookie-pop decoy";
+    hole.classList.add("is-villain");
+    var decoyKind=Math.floor(Math.random()*3);
+    if(isXmas()){
+      if(decoyKind===0){ /* 炸彈戴著歪掉的雪人帽子，先露帽子引誘你點 */
+        pop.innerHTML='<span class="decoy-wrap"><span class="pop-char">💣</span>'+
+          '<span class="decoy-hat"><i></i></span><span class="decoy-spark">🔥</span></span>';
+        hole.setAttribute("aria-label","戴著歪帽子的炸彈，別敲");
+      }else if(decoyKind===1){ /* 壞企鵝躲在雪人後面探頭 */
+        pop.innerHTML='<span class="pop-snowman decoy-front'+flipCls+'">'+snowmanSVG("wink")+'</span>'+
+          '<span class="decoy-behind-char">🐧</span>'+
+          '<span class="decoy-shades-behind">🕶️</span>';
+        hole.setAttribute("aria-label","雪人後面躲著戴墨鏡的壞企鵝，別敲");
+      }else{ /* 戴墨鏡的假雪人，帽子上有引線火花 */
+        pop.innerHTML='<span class="pop-snowman decoy-tilt'+flipCls+'">'+snowmanSVG("sleepy")+'</span>'+
+          '<span class="decoy-shades-face">🕶️</span>'+
+          '<span class="decoy-spark decoy-spark-face">🔥</span>';
+        hole.setAttribute("aria-label","戴墨鏡的假雪人，別敲");
+      }
+    }else{
+      if(decoyKind===0){ /* 炸彈頂著一塊歪餅乾假裝餅乾 */
+        pop.innerHTML='<span class="decoy-wrap"><span class="pop-char">💣</span>'+
+          '<span class="decoy-cap">🍪</span><span class="decoy-spark">🔥</span></span>';
+        hole.setAttribute("aria-label","頂著餅乾的炸彈，別敲");
+      }else if(decoyKind===1){ /* 燒焦餅乾躲在好餅乾後面 */
+        pop.innerHTML='<span class="pop-char decoy-front'+flipCls+'">🍪</span>'+
+          '<span class="decoy-behind-char burnt">🍪</span>'+
+          '<span class="decoy-shades-behind">🕶️</span>';
+        hole.setAttribute("aria-label","餅乾後面躲著燒焦餅乾，別敲");
+      }else{ /* 戴墨鏡的假餅乾，頭上有引線火花 */
+        pop.innerHTML='<span class="pop-char decoy-tilt'+flipCls+'">🍪</span>'+
+          '<span class="decoy-shades-face">🕶️</span>'+
+          '<span class="decoy-spark decoy-spark-face">🔥</span>';
+        hole.setAttribute("aria-label","戴墨鏡的假餅乾，別敲");
+      }
+    }
+    if(!whack.decoyWarned){
+      whack.decoyWarned=true;
+      $("whackMsg").innerHTML=isXmas()?
+        "💣 小心<b>誘餌炸彈</b>！帽子戴歪、躲雪人後面、戴墨鏡的都別敲，看見引線火花 🔥 就讓它縮回去，敲到 BOOM 扣 2 分！":
+        "💣 小心<b>誘餌炸彈</b>！頂著餅乾、躲餅乾後面、戴墨鏡的都別敲，看見引線火花 🔥 就讓它縮回去，敲到 BOOM 扣 2 分！";
+    }
   }else{
     pop.className="cookie-pop";
     if(isXmas()){
-      /* 自己畫的雪人探頭揮手打招呼（隨機左右翻面，揮手方向跟著換邊） */
-      pop.innerHTML='<span class="pop-snowman'+(flip?' flipx':'')+'">'+snowmanSVG()+'</span>';
+      /* 自己畫的雪人探頭揮手：表情隨機（眨眼／吐舌／驚訝／笑瞇瞇／想睡），左右翻面 */
+      var faces=["normal","normal","wink","tongue","wow","happy","sleepy"];
+      var face=faces[Math.floor(Math.random()*faces.length)];
+      pop.innerHTML='<span class="pop-snowman'+flipCls+'">'+snowmanSVG(face)+'</span>';
       hole.setAttribute("aria-label","雪人探出頭了，快敲");
     }else{
-      pop.innerHTML='<span class="pop-char'+(flip?' flipx':'')+'">🍪</span>';
+      var cookieFaces=["😊","😋","😮","😴","😉","🥰"];
+      var accs=["🎀","🌸","⭐","🍓",""];
+      var cFace=cookieFaces[Math.floor(Math.random()*cookieFaces.length)];
+      var acc=accs[Math.floor(Math.random()*accs.length)];
+      pop.innerHTML='<span class="pop-char'+flipCls+'">🍪</span>'+
+        '<span class="pop-face">'+cFace+'</span>'+
+        (acc?'<span class="pop-acc">'+acc+'</span>':"");
       hole.setAttribute("aria-label","餅乾探出頭了，快敲");
     }
   }
-  whack.holes[idx].type=villain?"villain":"good";
-  hole.classList.remove("bonked","villain-hit");
+  /* 每次探頭感覺都不一樣：方式、停留時間、揮手快慢、大小都隨機 */
+  var peek=pickWhackPeek(kind);
+  pop.style.setProperty("--peek-dur",peek.dur+"ms");
+  pop.style.setProperty("--wave-dur",(0.26+Math.random()*0.55).toFixed(2)+"s");
+  pop.style.setProperty("--head-dur",(0.75+Math.random()*1.1).toFixed(2)+"s");
+  pop.style.setProperty("--pop-w",Math.round(67+Math.random()*13)+"%");
+  pop.style.setProperty("--pop-size",Math.round(50+Math.random()*12)+"cqw");
+  whack.holes[idx].type=kind;
+  hole.classList.remove("bonked","villain-hit","decoy-hit");
+  WHACK_PEEKS.forEach(function(p){hole.classList.remove("peek-"+p)});
   void hole.offsetWidth; /* 重新觸發探頭動畫 */
-  hole.classList.add("up");
-  /* 探頭動畫 1.08 秒演完就縮回洞裡消失；沒敲到反派沒事 */
-  whack.holes[idx].timer=setTimeout(function(){clearWhackHole(idx)},1090);
+  hole.classList.add("up","peek-"+peek.style);
+  /* 探頭動畫演完就縮回洞裡消失；沒敲到反派／誘餌沒事 */
+  whack.holes[idx].timer=setTimeout(function(){clearWhackHole(idx)},peek.dur+30);
 }
 function startWhack(){
   enterOverlay("gameWhack",isXmas()?"⛄ 敲雪人":"🔨 敲餅乾","whack");
@@ -6133,12 +6391,12 @@ function startWhack(){
   if(!$("whackGrid").children.length)buildWhackGrid();
   clearWhackHoles();
   whack.playing=true;whack.score=0;whack.timeLeft=20;
-  whack.spawnCount=0;whack.lastIdx=-1;whack.lastWasVillain=false;whack.villainWarned=false;
+  whack.spawnCount=0;whack.lastIdx=-1;whack.lastWasBad=false;whack.villainWarned=false;whack.decoyWarned=false;
   miniPlays++;saveProfile();
   $("whackScore").textContent="0";$("whackTime").textContent="20";
   $("whackMsg").textContent=isXmas()?
-    "雪人從雪洞探頭了，快敲！戴墨鏡的壞企鵝別敲，敲到扣 2 分喔。":
-    "餅乾從土洞探頭了，快敲！黑黑的燒焦餅乾別敲，敲到扣 2 分喔。";
+    "雪人從雪洞探頭了，每隻出來的方式都不一樣，快敲！戴墨鏡的壞企鵝和誘餌炸彈別敲，敲到扣 2 分喔。":
+    "餅乾從土洞探頭了，每塊出來的方式都不一樣，快敲！燒焦餅乾和誘餌炸彈別敲，敲到扣 2 分喔。";
   $("whackStartBtn").textContent="重新開始";
   $("whackDrawBtn").classList.add("hidden");
   spawnWhack();
@@ -6163,6 +6421,23 @@ function hitWhack(idx){
   }
   var hole=whackHoleEl(idx);
   if(st.timer){clearTimeout(st.timer);st.timer=null}
+  if(st.type==="decoy"){
+    /* 點到誘餌炸彈：BOOM 小爆炸＋九宮格晃，扣 2 分（不低於 0） */
+    st.type="hit";
+    whack.score=Math.max(0,whack.score-2);
+    $("whackScore").textContent=whack.score;
+    sndBoom();
+    hole.classList.remove("up");hole.classList.add("decoy-hit");
+    whackBoomFx(idx);
+    whackFx(idx,"-2","minus","boom");
+    var dchip=$("whackScoreChip");
+    dchip.classList.remove("penalty");void dchip.offsetWidth;dchip.classList.add("penalty");
+    $("whackMsg").innerHTML=isXmas()?
+      "💥 BOOM！那是<b>誘餌炸彈</b>，<b>扣 2 分</b>！帽子戴歪、戴墨鏡、頭上有火花 🔥 的都別敲。":
+      "💥 BOOM！那是<b>誘餌炸彈</b>，<b>扣 2 分</b>！戴墨鏡、頭上有火花 🔥 的都別敲。";
+    st.timer=setTimeout(function(){clearWhackHole(idx)},640);
+    return;
+  }
   if(st.type==="villain"){
     /* 敲到反派：扣 2 分（不低於 0），紅色 -2＋扣分音效 */
     st.type="hit";
@@ -6689,7 +6964,7 @@ function xmasSwapTargets(){
     {el:document.querySelector('.game-card[data-game="jump"]'),
      xmas:"🎅 餅乾跳跳<small>一直玩到輸 · 每 5 個柱子換抽卡 ×1</small>"},
     {el:document.querySelector('.game-card[data-game="whack"]'),
-     xmas:"⛄ 敲雪人<small>20 秒敲到 12 個 · 小心壞企鵝</small>"},
+     xmas:"⛄ 敲雪人<small>20 秒敲到 12 個 · 小心誘餌炸彈</small>"},
     {el:document.querySelector("#gameCatch>h2"),xmas:"🎁 接禮物大作戰"},
     {el:document.querySelector("#gameCatch>p"),
      xmas:"🎁 禮物、餅乾、糖果會掉下來，左右滑移動聖誕靴，碰到靴子就算接到，不用掉進襪口喔。偶爾有<b>金色禮物盒</b>，接到會爆糖果、一次算 5 個，還回一顆愛心，漏掉也不扣。也要小心偶爾掉下來的<b>炸彈 💣</b>，接到會大爆炸扣一顆愛心，看到就躲開，漏接炸彈沒事。可以一直玩，<b>每接住 10 個換抽卡 ×1</b>；漏掉一個扣一顆愛心，<b>3 顆都沒了才結算</b>。會慢慢變快一點，想休息按右上角 ⏸ 暫停。"},
@@ -6701,7 +6976,7 @@ function xmasSwapTargets(){
      xmas:"戴聖誕帽的餅乾騎麋鹿出發！<b>點一下畫面</b>（或按空白鍵）就往上跳，穿過聖誕樹跟拐杖糖中間。可以一直玩，<b>每過 5 個柱子換抽卡 ×1</b>，撞到或掉雪地上才結算。聖誕老人雪橇會在後面飛，想休息按右上角 ⏸ 暫停。"},
     {el:document.querySelector("#gameWhack>h2"),xmas:"⛄ 敲雪人"},
     {el:document.querySelector("#gameWhack>p"),
-     xmas:"可愛雪人會從雪洞裡探出頭來，先露帽子再彈上來，<b>20 秒</b>內敲到 <b>12 個</b>就換抽卡 ×1，手速要快喔。不過小心，偶爾探頭的是<b>戴墨鏡的壞企鵝</b>，牠是雪人的反派，敲到會<b>扣 2 分</b>，看到就別敲，讓牠自己縮回去就好。"},
+     xmas:"可愛雪人會從雪洞裡探出頭來，每隻出來的方式都不一樣：慢慢探、咻一下彈出來、探一半縮回去又冒出來、左右搖晃、只露帽子偷看，還會眨眼吐舌頭。<b>20 秒</b>內敲到 <b>12 個</b>就換抽卡 ×1。不過小心，偶爾探頭的是<b>戴墨鏡的壞企鵝</b>，還有會引誘你點的<b>誘餌炸彈</b>（戴歪帽子的炸彈、躲在雪人後面的壞企鵝、戴墨鏡的假雪人，頭上有引線火花 🔥），敲到都會<b>扣 2 分</b>，看清楚再敲，讓它們自己縮回去就好。"},
     {el:document.querySelector("#drawBtn .draw-title"),xmas:"🎁 單抽"},
     {el:document.querySelector("#draw5Btn .draw-title"),xmas:"🎁 五抽"},
     {el:document.querySelector("#draw10Btn .draw-title"),xmas:"🎁 十抽"},
@@ -6844,7 +7119,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v41";
+  var OFFLINE_CACHE="zb1-offline-v42";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
