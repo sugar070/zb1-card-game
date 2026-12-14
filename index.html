@@ -430,17 +430,25 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   padding-top:max(env(safe-area-inset-top,0px),8px)}
 #gameOverlay.show{display:flex}
 .overlay-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  width:min(680px,100%);margin:0 auto;padding:6px 16px 2px}
-#overlayTitle{font-size:19px;font-weight:900}
+  width:min(680px,100%);margin:0 auto;padding:6px 76px 2px 16px;box-sizing:border-box}
+/* 右上角固定音效圓鈕（right:10px、寬 50px）佔的位置先留出來，
+   「回大廳／暫停」往左排，手機平板筆電都不會跟音效鈕重疊 */
+#overlayTitle{font-size:19px;font-weight:900;min-width:0}
+.overlay-actions{flex:none}
+@media (max-width:760px){
+  .overlay-bar{padding-right:68px;gap:8px}
+  #overlayTitle{font-size:16px;white-space:nowrap}
+  #overlayExit,#overlayPause{padding:8px 12px;font-size:14px;white-space:nowrap}
+}
 #overlayExit{background:var(--panel);color:var(--ink);border:2px solid var(--line);
   border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;touch-action:none}
 #overlayExit:disabled{opacity:.45}
-.overlay-bar{position:relative;z-index:6}
+.overlay-bar{position:relative;z-index:9} /* 暫停時回大廳/暫停鈕仍在最上層可點 */
 .overlay-actions{display:flex;gap:8px;align-items:center}
 #overlayPause{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border:none;
   border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;touch-action:none;
   box-shadow:0 8px 20px rgba(232,67,127,.35)}
-#pauseVeil{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;
+#pauseVeil{position:absolute;inset:0;z-index:8; /* 蓋住結算按鈕(z7)，暫停卡的繼續鈕點得到 */display:none;align-items:center;justify-content:center;
   background:rgba(24,4,20,.48);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:20px}
 #pauseVeil.show{display:flex}
 .pause-card{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:24px;
@@ -451,22 +459,46 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .arena.hurt{animation:shake .4s}
 #overlaySlot{flex:1;min-height:0;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
 #overlaySlot .game-panel{border-top:none;padding:4px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  width:min(680px,100%);margin:0 auto}
+  width:min(680px,100%);max-width:100%;max-height:100%;margin:0 auto;box-sizing:border-box}
+/* 結算按鈕永遠在最上層、永遠收得到點按（雪花/裝飾層都是 pointer-events:none） */
+#overlaySlot .btnrow{position:relative;z-index:7}
+#overlaySlot .btnrow button{position:relative;z-index:7;touch-action:manipulation;pointer-events:auto}
+#pauseVeil{pointer-events:none}
+#pauseVeil.show{pointer-events:auto}
 #overlaySlot .game-panel>h2{display:none}
 #overlaySlot .game-panel>p:first-of-type{display:none}
-#overlaySlot .jump-canvas{height:clamp(250px,52vh,440px);height:clamp(250px,52dvh,440px)}
-#overlaySlot .arena{height:clamp(250px,52vh,400px);height:clamp(250px,52dvh,400px)}
-#overlaySlot .mem-grid{width:min(440px,92vw,56vh);width:min(440px,92vw,56dvh)}
+#overlaySlot .diff-row{display:none} /* 難度在大廳選，遊戲層裡不佔高度 */
+/* 遊戲區高度跟著視窗高縮：矮螢幕（平板橫向加工具列、手機橫向）結算按鈕也不會掉到畫面外 */
+#overlaySlot .jump-canvas{height:clamp(190px,52vh,440px);height:clamp(190px,52dvh,440px);
+  max-height:calc(100vh - 315px);max-height:calc(100dvh - 315px);min-height:165px}
+#overlaySlot .arena{height:clamp(190px,52vh,400px);height:clamp(190px,52dvh,400px);
+  max-height:calc(100vh - 315px);max-height:calc(100dvh - 315px);min-height:165px}
+#overlaySlot .mem-grid{width:min(440px,92vw,56vh,calc(100vh - 320px));width:min(440px,92vw,56dvh,calc(100dvh - 320px));min-width:180px}
 #overlaySlot .mem-card{aspect-ratio:1}
-#overlaySlot .whack-grid{width:min(360px,86vw,54vh);width:min(360px,86vw,54dvh)}
+#overlaySlot .whack-grid{width:min(360px,86vw,54vh,calc(100vh - 320px));width:min(360px,86vw,54dvh,calc(100dvh - 320px));min-width:180px}
 #overlaySlot #jumpMsg,#overlaySlot #miniMsg,#overlaySlot #memMsg,#overlaySlot #whackMsg{min-height:2.8em}
 #overlaySlot .btnrow button:disabled{opacity:.45;cursor:not-allowed}
 #overlaySlot .game-panel{position:relative}
-#overlaySlot .jump-result,#overlaySlot .catch-result{position:absolute;top:92px;left:16px;right:16px;z-index:5;margin:0;
+#overlaySlot .jump-result,#overlaySlot .catch-result{position:absolute;top:92px;left:50%;right:auto;
+  transform:translateX(-50%);width:min(560px,calc(100% - 32px));max-width:calc(100% - 32px);
+  z-index:5;margin:0;box-sizing:border-box;overflow-wrap:break-word;
   background:color-mix(in srgb,var(--gold) 22%,var(--panel));box-shadow:var(--shadow)}
 #overlaySlot .mini-hud{font-size:13.5px;gap:7px}
 #overlaySlot .mini-hud span{padding:6px 11px;white-space:nowrap}
 @media (max-width:760px){#overlaySlot #gameJump .mini-hud{min-height:82px;align-content:flex-start}}
+/* 矮螢幕（橫向手機／平板加工具列）：縮小間距，結算卡與按鈕完整留在畫面內 */
+@media (max-height:560px){
+  #overlaySlot .game-panel{padding-top:2px}
+  #overlaySlot .mini-hud{font-size:12.5px}
+  #overlaySlot .mini-hud span{padding:4px 9px}
+  #overlaySlot #jumpMsg,#overlaySlot #miniMsg,#overlaySlot #memMsg,#overlaySlot #whackMsg{min-height:1.6em;margin-bottom:8px!important}
+  #overlaySlot .jump-wrap{margin:8px auto 8px}
+  #overlaySlot .arena{margin:8px auto 8px}
+  #overlaySlot .mem-grid,#overlaySlot .whack-grid{margin:8px auto}
+  #overlaySlot .jump-result,#overlaySlot .catch-result{top:54px;padding:10px 14px;line-height:1.55}
+  #overlaySlot .btnrow button{padding:10px 22px}
+  .overlay-bar{padding-top:2px}
+}
 img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 @media (max-width:760px){
   .who-grid{grid-template-columns:1fr;gap:12px}
@@ -2582,20 +2614,44 @@ if(typeof window!=="undefined"&&typeof document!=="undefined"){
 
 /* 避免隱藏的輸入框/按鈕還留著焦點：手機會因此突然跳出鍵盤或捲回焦點位置，把玩家踢出遊戲 */
 function blurActive(){var a=document.activeElement;if(a&&a.blur)a.blur()}
-/* 遊戲結束/成功當下版面會變（結算框、去抽卡按鈕出現），短時間內擋掉連點誤觸的跳轉 */
-var navGuardFlag=false,guardTimer=null;
+/* 遊戲結束/成功當下版面會變（結算框、去抽卡按鈕出現），短時間內擋掉連點誤觸的跳轉。
+   用時間戳判斷、不用 disabled 鎖按鈕：disabled 在 iPad Safari 上會讓按鈕看起來
+   變灰又點不動，計時器萬一沒跑完就整排按鈕卡死；時間戳到期自動失效，不會卡住。
+   「再玩一次」只擋 0.3 秒（連點的最後一下不會誤觸重開），之後立刻可點；
+   「去抽卡／回大廳」擋 0.7 秒，避免連點誤觸跳離遊戲。 */
+var navGuardUntil=0,replayGuardUntil=0;
 function guardNav(){
-  /* 結算/成功當下：結算按鈕與「回大廳」至少 1.2 秒不可點，連點不會誤觸跳離遊戲 */
-  navGuardFlag=true;
-  var btns=document.querySelectorAll("#overlayExit,#overlaySlot .btnrow button");
-  btns.forEach(function(b){b.disabled=true});
-  clearTimeout(guardTimer);
-  guardTimer=setTimeout(function(){
-    navGuardFlag=false;
-    document.querySelectorAll("#overlayExit,#overlaySlot .btnrow button").forEach(function(b){b.disabled=false});
-  },1250);
+  var now=Date.now();
+  navGuardUntil=now+700;
+  replayGuardUntil=now+300;
+  /* 保險：結算按鈕與回大廳永遠不是 disabled 狀態 */
+  document.querySelectorAll("#overlayExit,#overlaySlot .btnrow button").forEach(function(b){b.disabled=false});
 }
-function navGuarded(){return navGuardFlag}
+function navGuarded(){return Date.now()<navGuardUntil}
+function replayGuarded(){return Date.now()<replayGuardUntil}
+/* 結算/開始按鈕用 pointerup 立即反應（手指、Apple Pencil、滑鼠都一樣），
+   不等 click——iPad 上筆點按鈕的 click 有時不會送達，看起來就像按鈕壞掉。
+   同一次點按的 click 用時間戳去重；鍵盤 Enter/空白鍵走 click 照常有效。
+   pointerdown 不在同一顆按鈕上（例如從遊戲區滑過來放開）不會誤觸。 */
+function bindTap(el,handler){
+  if(!el)return;
+  var downOnBtn=false,lastFiredAt=0;
+  function fire(e){
+    var now=Date.now();
+    if(now-lastFiredAt<700)return;
+    lastFiredAt=now;
+    handler.call(el,e);
+  }
+  el.addEventListener("pointerdown",function(){downOnBtn=true});
+  el.addEventListener("pointerup",function(e){
+    if(!downOnBtn)return;
+    downOnBtn=false;
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    fire(e);
+  });
+  el.addEventListener("pointercancel",function(){downOnBtn=false});
+  el.addEventListener("click",function(e){downOnBtn=false;fire(e)});
+}
 /* ---------- 全螢幕遊戲層 ----------
    真正原因：遊戲原本嵌在會捲動、會因結算框/HUD 文字增減而移位的長頁面裡，
    連點時版面一移，下一點就可能落在「去抽卡／切換遊戲／身分」等外層按鈕上；
@@ -2639,7 +2695,7 @@ function exitOverlay(){
   document.body.style.top="";
   if(wasShown)window.scrollTo(0,overlayState.scrollY||0);
 }
-$("overlayExit").addEventListener("click",function(){
+bindTap($("overlayExit"),function(){
   if(navGuarded())return;
   this.blur();stopMini();exitOverlay();renderStats();
 });
@@ -2697,8 +2753,8 @@ function togglePause(){
   if(pausedGame)resumeGame();
   else if(overlayState.game==="catch"||overlayState.game==="jump")pauseGame(overlayState.game);
 }
-$("overlayPause").addEventListener("click",function(){this.blur();togglePause()});
-$("pauseContinueBtn").addEventListener("click",function(){this.blur();resumeGame()});
+bindTap($("overlayPause"),function(){this.blur();togglePause()});
+bindTap($("pauseContinueBtn"),function(){this.blur();resumeGame()});
 document.addEventListener("keydown",function(e){
   if(!$("gameOverlay").classList.contains("show"))return;
   if(e.key==="p"||e.key==="P")togglePause();
@@ -2714,11 +2770,6 @@ $("gameOverlay").addEventListener("pointerdown",function(e){
   if(overlayState.game==="jump"&&jump.playing&&!jump.paused&&!(e.target.closest&&e.target.closest("button"))){
     e.preventDefault();e.stopPropagation();
     flapJump();
-  }
-},true);
-$("gameOverlay").addEventListener("click",function(e){
-  if(navGuarded()&&e.target.closest&&e.target.closest("button")){
-    e.preventDefault();e.stopPropagation();
   }
 },true);
 $("gameOverlay").addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
@@ -4959,8 +5010,8 @@ function endCatch(){
   $("miniStartBtn").textContent="再玩一次";
   $("miniDrawBtn").classList.remove("hidden");
 }
-$("miniStartBtn").addEventListener("click",function(){this.blur();startMini()});
-$("miniDrawBtn").addEventListener("click",function(){if(navGuarded())return;exitOverlay();enterDraw()});
+bindTap($("miniStartBtn"),function(){if(replayGuarded())return;this.blur();startMini()});
+bindTap($("miniDrawBtn"),function(){if(navGuarded())return;exitOverlay();enterDraw()});
 function openMini(){
   show("miniView");
   if(!mini.playing){updateCatchHud();setBasket(.5)}
@@ -4991,7 +5042,7 @@ function miniGameWin(msgEl,drawBtn,msgHtml){
   earnTicket("mini");
 }
 ["memDrawBtn","jumpDrawBtn","whackDrawBtn"].forEach(function(id){
-  $(id).addEventListener("click",function(){if(navGuarded())return;exitOverlay();enterDraw()});
+  bindTap($(id),function(){if(navGuarded())return;exitOverlay();enterDraw()});
 });
 
 /* ---------- 小遊戲：記憶翻牌（必備五圖案＋隨機圖案＋難度） ---------- */
@@ -5097,7 +5148,7 @@ function flipCard(card){
     },680);
   }
 }
-$("memStartBtn").addEventListener("click",function(){this.blur();startMemory()});
+bindTap($("memStartBtn"),function(){if(replayGuarded())return;this.blur();startMemory()});
 
 /* ---------- 小遊戲：餅乾跳跳 ---------- */
 var jump={playing:false,paused:false,started:false,score:0,y:0,vy:0,pipes:[],raf:null,lastTs:0,w:640,h:360,dead:false,settled:true,pipeSeq:0};
@@ -5536,7 +5587,7 @@ document.addEventListener("keydown",function(e){
     if(jump.playing)flapJump();
   }
 });
-$("jumpStartBtn").addEventListener("click",function(){this.blur();startJump()});
+bindTap($("jumpStartBtn"),function(){if(replayGuarded())return;this.blur();startJump()});
 window.addEventListener("orientationchange",function(){
   setTimeout(function(){
     if(!$("gameOverlay").classList.contains("show")||overlayState.game!=="jump")return;
@@ -5621,7 +5672,7 @@ function hitWhack(idx){
       "<b>"+(isXmas()?"🎄 敲到 12 個聖誕寶貝，成功！":"🎉 敲到 12 塊餅乾，成功！")+"</b>還剩 "+timeLeft+" 秒，手速很快耶。抽卡 ×1 存進"+esc(playerName)+"的存檔了。");
   }
 }
-$("whackStartBtn").addEventListener("click",function(){this.blur();startWhack()});
+bindTap($("whackStartBtn"),function(){if(replayGuarded())return;this.blur();startWhack()});
 buildWhackGrid();
 
 /* ---------- gacha ---------- */
@@ -6258,7 +6309,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v37";
+  var OFFLINE_CACHE="zb1-offline-v38";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
