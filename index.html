@@ -4996,12 +4996,15 @@ document.addEventListener("visibilitychange",function(){
    Muse 版沒有根目錄 sw.js，會退回 assets/sw.js，頁面端另外把 assets/ 素材與
    圖庫照片預先存進同一份快取（下面 precache 會先探測素材在不在，沒有就跳過）。
    改版時把這裡的 OFFLINE_CACHE 與 sw.js 的 CACHE_NAME 版本號一起 +1：
-   新版會清掉舊快取，有網路打開先抓最新版，不會卡在舊版。
+   新版會清掉舊的程式快取（只清 zb1-offline-* 快取，絕不碰 localStorage
+   裡的存檔與雲端同步資料），有網路打開先抓最新版，不會卡在舊版；
+   頁面已經開著時新版才發布，也會自動重新整理一次換成新版（見下面
+   「自動換新版」），不用玩家手動刷。
    之後圖庫改即時載入時：看過的照片（Drive thumbnail）會留在快取裡離線可看，
    沒看過的離線顯示佔位圖並提示需要網路（下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v30";
+  var OFFLINE_CACHE="zb1-offline-v31";
   var TOTAL=100; /* 跟上面 TOTAL_PHOTOS 同步 */
   var CORE=["./","index.html"];
   var ASSETS=[
@@ -5209,9 +5212,106 @@ document.addEventListener("visibilitychange",function(){
     say("📴 離線也準備好了，沒網路也能玩");
   }
 
+  /* ----- 🔄 自動換新版 -----
+     有網路重新打開本來就先抓最新版（sw.js 導航 network-first），這裡補的是
+     「頁面已經開著、或從背景切回來時，新版才剛發布」的情況：新 service
+     worker 裝好／接管時，頁面自己重新整理一次換成新版，玩家不用手動刷。
+     只換程式碼：重整前先呼叫 flushOnLeave 把目前存檔寫進 localStorage
+     （雲端同步該送的也先送出、dirty 標記留在本機，重整後會接著同步），
+     絕不清除 localStorage／存檔／雲端同步資料，清掉的只有舊的
+     zb1-offline-* 程式快取。
+     防無限重整：第一次安裝（還沒有舊 controller）不重整；同一頁只重整
+     一次，sessionStorage 再記時間，30 秒內不連續自動重整。
+     不打斷玩家：正在答題／玩小遊戲／抽卡／開著視窗輸入時先等，
+     回到首頁（身分選擇或 idleView）才換；一直沒回去就下次打開自然是新版。
+     離線時不會有新版進來，完全不受影響。 */
+  var swControlled=false,swReg=null,lastUpdateCheck=0;
+  var updatePending=false,autoReloading=false,pendingTimer=null,pendingToastShown=false;
+  function pageBusy(){
+    var overlay=document.getElementById("gameOverlay");
+    if(overlay&&overlay.classList.contains("show"))return true;
+    if(document.querySelector(".modal.show"))return true;
+    var game=document.getElementById("gameScreen");
+    if(game&&!game.classList.contains("hidden")){
+      var views=["quizView","miniView","gachaView","resultView"];
+      for(var i=0;i<views.length;i++){
+        var v=document.getElementById(views[i]);
+        if(v&&!v.classList.contains("hidden"))return true;
+      }
+    }
+    var ae=document.activeElement;
+    if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&ae.value)return true;
+    return false;
+  }
+  function tryAutoReload(){
+    if(autoReloading||!updatePending)return;
+    if(pageBusy()){
+      if(!pendingToastShown){
+        pendingToastShown=true;
+        say("🎁 有新版，玩完回首頁就自動換新版");
+      }
+      if(!pendingTimer){
+        pendingTimer=setInterval(function(){
+          if(!updatePending||autoReloading){
+            clearInterval(pendingTimer);pendingTimer=null;return;
+          }
+          if(!pageBusy()){
+            clearInterval(pendingTimer);pendingTimer=null;tryAutoReload();
+          }
+        },1500);
+      }
+      return;
+    }
+    try{
+      var last=Number(sessionStorage.getItem("zb1-auto-reload-at")||0);
+      if(last&&Date.now()-last<30000){
+        /* 剛自動重整過又偵測到新版：先不連續刷，下次打開就是新版 */
+        updatePending=false;
+        say("🎁 有新版，下次打開就是新的了");
+        return;
+      }
+    }catch(e){}
+    autoReloading=true;updatePending=false;
+    say("🎁 有新版，馬上幫你換成新版…");
+    setTimeout(function(){
+      if(pageBusy()){
+        /* 提示這 0.9 秒內玩家剛開始玩：不打斷，回到等回首頁的流程 */
+        autoReloading=false;updatePending=true;tryAutoReload();return;
+      }
+      /* 重整前先把存檔寫好（本機存檔同步寫入；雲端同步先送出，
+         沒送完的 dirty 標記留在本機，重整後自動接著同步） */
+      try{if(typeof window.flushOnLeave==="function")window.flushOnLeave()}catch(e){}
+      try{sessionStorage.setItem("zb1-auto-reload-at",String(Date.now()))}catch(e){}
+      window.location.reload();
+    },900);
+  }
+  function onUpdateReady(){
+    if(autoReloading||updatePending)return;
+    updatePending=true;
+    tryAutoReload();
+  }
+  function checkForUpdate(){
+    if(!swReg||!swReg.update||!navigator.onLine)return;
+    var now=Date.now();
+    if(now-lastUpdateCheck<30000)return;
+    lastUpdateCheck=now;
+    swReg.update().catch(function(){});
+  }
+
   /* ----- 註冊 service worker（能接管整個遊戲就接管；不行也至少預先快取） ----- */
   if("serviceWorker" in navigator&&window.isSecureContext){
-    var hadController=!!navigator.serviceWorker.controller;
+    swControlled=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      if(!swControlled){swControlled=true;return} /* 第一次安裝接管，不是更新 */
+      onUpdateReady();
+    });
+    /* 頁面開很久／從背景切回來／恢復連線時，主動查一次有沒有新版，
+       有的話上面就會自動換，玩家不用手動刷新 */
+    document.addEventListener("visibilitychange",function(){
+      if(!document.hidden)checkForUpdate();
+    });
+    window.addEventListener("online",checkForUpdate);
+    window.addEventListener("pageshow",function(e){if(e.persisted)checkForUpdate()});
     /* 依序嘗試註冊，前一個失敗才試下一個：
        1. sw.js（同目錄根層，GitHub Pages 版）：scope 整個遊戲目錄，
           離線點連結就能由快取開頁，這是正式版的路徑，第一優先。
@@ -5234,16 +5334,22 @@ document.addEventListener("visibilitychange",function(){
     registering
       .then(function(reg){
         if(!reg)return;
-        var hadActive=hadController||!!reg.active;
+        swReg=reg;
         reg.addEventListener("updatefound",function(){
           var worker=reg.installing;
           if(!worker)return;
+          /* 已經有舊版在控制頁面，這次裝的才是「更新」；
+             第一次安裝沒有舊版，不重整 */
+          var isUpdate=swControlled||!!reg.active;
           worker.addEventListener("statechange",function(){
-            if(worker.state==="installed"&&hadActive){
-              say("🎁 有新版，下次打開就是新的了");
-            }
+            if(worker.state==="installed"&&isUpdate)onUpdateReady();
           });
         });
+        /* 之前就有新版裝好在等接管：叫它立刻接管，controllerchange 會觸發自動換版 */
+        if(reg.waiting&&swControlled){
+          try{reg.waiting.postMessage({type:"SKIP_WAITING"})}catch(e){}
+        }
+        lastUpdateCheck=Date.now();
         if(reg.update)reg.update().catch(function(){});
       })
       .catch(function(){});
