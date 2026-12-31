@@ -11,13 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff2f6; --bg2:#ffe3ee; --panel:#ffffff; --ink:#3d1530; --sub:#8a5a76;
-  --rose:#e8437f; --rose-d:#c2255c; --gold:#e8a13a; --line:#f6c9da;
-  --chip:#ffe9f1; --good:#1d9e6c; --bad:#d64550; --shadow:0 18px 44px rgba(194,37,92,.16);
+  --bg:#eef4ff; --bg2:#d7e6ff; --panel:#ffffff; --ink:#16294d; --sub:#52688f;
+  --rose:#3565c9; --rose-d:#1e3f8f; --gold:#d99a2b; --line:#b9cdf2;
+  --chip:#e1ecff; --good:#1d9e6c; --bad:#d64550; --shadow:0 18px 44px rgba(37,79,168,.18);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#190a18; --bg2:#2a1030; --panel:#2c1430; --ink:#ffeef5; --sub:#d9a8c2;
-    --rose:#ff6fa5; --rose-d:#ff8fb8; --gold:#ffc65c; --line:#55264d; --chip:#3d1b3f;
+  :root{ --bg:#081426; --bg2:#10264d; --panel:#12294f; --ink:#eaf2ff; --sub:#a9bde0;
+    --rose:#3b78d6; --rose-d:#8fb8ff; --gold:#ffc65c; --line:#2b4a7d; --chip:#1a3464;
     --good:#4ade9e; --bad:#ff7b86; --shadow:0 18px 44px rgba(0,0,0,.5); }
 }
 *{box-sizing:border-box}
@@ -65,7 +65,7 @@ button.who:hover{transform:translateY(-3px);border-color:var(--rose)}
 .forwho{background:var(--chip);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14.5px}
 #cloudChip{font-size:13.5px;color:var(--sub)}
 .ticket-chip{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border-radius:999px;
-  padding:8px 18px;font-weight:900;font-size:16px;box-shadow:0 8px 20px rgba(232,67,127,.35)}
+  padding:8px 18px;font-weight:900;font-size:16px;box-shadow:0 8px 20px rgba(53,101,201,.35)}
 .topbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .soundbtn{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
 .soundbtn.danger{color:var(--bad)}
@@ -81,7 +81,7 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .rules span{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 13px;font-size:14px;font-weight:700}
 .cta{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border:none;border-radius:16px;
-  padding:15px 30px;font-size:18px;font-weight:900;box-shadow:0 12px 26px rgba(232,67,127,.4);transition:transform .15s}
+  padding:15px 30px;font-size:18px;font-weight:900;box-shadow:0 12px 26px rgba(53,101,201,.4);transition:transform .15s}
 .cta:hover{transform:translateY(-2px)} .cta:active{transform:scale(.97)}
 .cta:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .fan{position:relative;height:360px}
@@ -133,8 +133,8 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .center p.big-tickets{text-align:center}
 /* mini game */
 .arena{position:relative;height:360px;border-radius:20px;overflow:hidden;margin:14px auto 16px;max-width:900px;
-  background:linear-gradient(180deg,#ffe3ee,#fff2f6 70%);border:2px solid var(--line);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-@media (prefers-color-scheme: dark){.arena{background:linear-gradient(180deg,#3d1b3f,#2c1430 70%)}}
+  background:linear-gradient(180deg,#d7e6ff,#eef4ff 70%);border:2px solid var(--line);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (prefers-color-scheme: dark){.arena{background:linear-gradient(180deg,#10264d,#0b1c3a 70%)}}
 /* --catch-scale 由 JS 依競技場寬度設定（手機=1，平板/大螢幕等比例放大，見 catchScale） */
 .arena{--catch-scale:1}
 .arena .cookie-item{position:absolute;font-size:calc(34px*var(--catch-scale));line-height:1;transform:translate(-50%,-50%);pointer-events:none;user-select:none}
@@ -152,7 +152,7 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .mem-card{touch-action:none;-webkit-touch-callout:none}
 #jumpMsg,#miniMsg,#memMsg,#whackMsg{min-height:3.5em}
 .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px);max-width:640px;margin:16px auto;container-type:inline-size}
-.mem-card{aspect-ratio:3/3.4;border-radius:14px;border:2px solid var(--line);background:linear-gradient(150deg,#ff8fb8,#e8437f);
+.mem-card{aspect-ratio:3/3.4;border-radius:14px;border:2px solid var(--line);background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.35),transparent 42%),linear-gradient(150deg,#7fb0ff,#3565c9 55%,#1e3f8f);
   color:#fff;font-size:30px;font-size:clamp(26px,9cqw,64px);display:flex;align-items:center;justify-content:center;transition:transform .18s,background .18s;padding:0}
 .mem-card.flipped{background:var(--chip);transform:rotateY(0) scale(1.03)}
 .mem-card.matched{background:color-mix(in srgb,var(--good) 22%,var(--panel));border-color:var(--good);cursor:default}
@@ -165,7 +165,7 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .mem-grid.cols5{grid-template-columns:repeat(5,1fr);max-width:760px}
 .jump-wrap{position:relative;max-width:900px;margin:14px auto 16px}
 .jump-canvas{display:block;width:100%;height:360px;border-radius:20px;border:2px solid var(--line);
-  touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#ffe3ee}
+  touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#d7e6ff}
 .jump-result,.catch-result{max-width:560px;margin:0 auto 16px;background:color-mix(in srgb,var(--gold) 16%,var(--panel));
   border:2px dashed var(--gold);border-radius:16px;padding:16px 18px;line-height:1.8;text-align:left}
 .jump-result b,.catch-result b{color:var(--rose-d)}
@@ -185,7 +185,7 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .flip{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.25,1)}
 .flip.go{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden}
-.face.back{background:linear-gradient(150deg,#ff8fb8,#e8437f 45%,#8e2a8f);color:#fff;display:flex;flex-direction:column;
+.face.back{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.32),transparent 46%),linear-gradient(150deg,#7fb0ff,#3565c9 48%,#1e3f8f);color:#fff;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:8px;border:3px solid rgba(255,255,255,.65)}
 .face.front{transform:rotateY(180deg);border:4px solid #fff;box-shadow:0 0 0 3px #f2b544,0 0 44px rgba(242,181,68,.6);background:#000}
 /* 背面不放文字/圖示，且翻過一半後直接隱藏背面：部分手機瀏覽器 backface-visibility 失效時，
@@ -205,7 +205,7 @@ html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,
 .draw-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:0 auto 14px}
 .draw-btn{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border:none;border-radius:16px;
   padding:14px 6px 12px;font-size:19px;font-weight:900;line-height:1.35;opacity:.78;
-  box-shadow:0 12px 26px rgba(232,67,127,.35);transition:transform .15s,opacity .15s,outline-color .15s}
+  box-shadow:0 12px 26px rgba(53,101,201,.35);transition:transform .15s,opacity .15s,outline-color .15s}
 .draw-btn.selected{opacity:1;outline:3px solid var(--gold);outline-offset:2px;filter:brightness(1.07)}
 .draw-btn:hover:not(:disabled){transform:translateY(-2px)} .draw-btn:active:not(:disabled){transform:scale(.97)}
 .draw-btn small{display:block;font-size:13px;font-weight:700;opacity:.92;margin-top:2px}
@@ -324,7 +324,7 @@ html.xmas .multi-cell{border-color:#fff8e7;outline:1.5px solid rgba(217,164,65,.
 .filters button.active{border-color:var(--rose);background:var(--chip)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:16px}
 .cell{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:3/4;border:3px solid #fff;
-  box-shadow:0 8px 20px rgba(0,0,0,.16);background:#24101f;padding:0;text-align:left;width:100%}
+  box-shadow:0 8px 20px rgba(0,0,0,.16);background:#101f3d;padding:0;text-align:left;width:100%}
 .cell img{width:100%;height:100%;object-fit:cover;display:block}
 .cell.locked{cursor:default}
 .cell.locked img{filter:brightness(.16) saturate(.25)}
@@ -340,7 +340,7 @@ html.xmas .multi-cell{border-color:#fff8e7;outline:1.5px solid rgba(217,164,65,.
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:110;overflow:hidden}
 .conf{position:absolute;top:-14px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
-.modal{position:fixed;inset:0;background:rgba(24,4,20,.72);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(6,18,40,.72);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}
 .modal.show{display:flex}
 .modal .card{width:min(340px,86vw);aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;
   border:4px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.5)}
@@ -350,7 +350,7 @@ html.xmas .multi-cell{border-color:#fff8e7;outline:1.5px solid rgba(217,164,65,.
 .modal-close{position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.55);color:#fff;
   border:none;border-radius:999px;width:38px;height:38px;font-size:17px;font-weight:900}
 .video-ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,#3a1530,#180a20);color:#fff;font-weight:900;text-align:center;padding:12px}
+  background:linear-gradient(160deg,#1d3a6e,#0d1f42);color:#fff;font-weight:900;text-align:center;padding:12px}
 .video-ph .big{font-size:44px}
 .cell .video-ph .big{font-size:34px}
 .flip .face.front .video-ph,.pop-card .video-ph,.multi-cell .video-ph{position:absolute;inset:0}
@@ -448,7 +448,7 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .overlay-actions{display:flex;gap:8px;align-items:center}
 #overlayPause{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border:none;
   border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;touch-action:none;
-  box-shadow:0 8px 20px rgba(232,67,127,.35)}
+  box-shadow:0 8px 20px rgba(53,101,201,.35)}
 #pauseVeil{position:absolute;inset:0;z-index:8; /* 蓋住結算按鈕(z7)，暫停卡的繼續鈕點得到 */display:none;align-items:center;justify-content:center;
   background:rgba(24,4,20,.48);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:20px}
 #pauseVeil.show{display:flex}
@@ -543,6 +543,196 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-u
   font-size:15px;text-align:left;box-shadow:var(--shadow)}
 .save-warn.show{display:block}
 html.xmas .save-warn{background:#4a3205;color:#ffe9b8;border-color:#d9a441}
+
+/* ===== 💙 藍玫瑰平時版（非聖誕期間） =====
+   餅乾想要的平時版：藍玫瑰配色＋飄花瓣，抽卡是撕小卡包；
+   每年 12-15～12-25 自動切聖誕版（深綠夜空＋拆禮物盒），兩邊不互相漏。
+   裝飾層全部 pointer-events:none，永遠不擋按鈕跟觸控。 */
+.blue-rose{display:inline-block;filter:hue-rotate(222deg) saturate(1.25)}
+html:not(.xmas) .wrap{position:relative;z-index:2}
+#petalLayer{display:none}
+html:not(.xmas) #petalLayer{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#petalLayer .petal{position:absolute;top:-5vh;width:15px;height:21px;opacity:.5;
+  background:linear-gradient(135deg,#bcd6ff,#5b8fe0 60%,#3565c9);
+  border-radius:85% 4px 85% 4px;animation:petalFall linear infinite}
+@keyframes petalFall{to{transform:translate(-7vw,114vh) rotate(560deg)}}
+@media (prefers-reduced-motion:reduce){#petalLayer{display:none!important}}
+/* 藍玫瑰橫幅（平時版才出現，聖誕版換聖誕橫幅） */
+#roseBanner{display:none}
+html:not(.xmas) #roseBanner{display:flex;flex-direction:column;align-items:center;gap:2px;
+  position:relative;overflow:hidden;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#1e3f8f,#3565c9 55%,#5b8fe0);
+  border:2px solid #9cc2ff;border-radius:18px;padding:16px 72px 12px 16px;margin:6px 0 18px;
+  box-shadow:0 14px 34px rgba(30,63,143,.35),inset 0 0 0 2px rgba(255,255,255,.22)}
+#roseBanner .rb-title{font-size:clamp(17px,4.8vw,24px);font-weight:900;letter-spacing:.05em;line-height:1.35;white-space:nowrap;
+  text-shadow:0 2px 0 rgba(10,30,80,.4)}
+#roseBanner .rb-sub{font-size:14px;font-weight:700;color:#dbeafe;line-height:1.6}
+/* 標題與照片角落的藍玫瑰 */
+html:not(.xmas) .hero h1::after{content:" 🌹";font-size:.55em;display:inline-block;
+  filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 4px 8px rgba(30,63,143,.4))}
+html:not(.xmas) .fan,html:not(.xmas) .fanmini{position:relative}
+html:not(.xmas) .fan::before{content:"🌹";position:absolute;left:-4px;bottom:24px;font-size:46px;z-index:3;
+  filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 5px 9px rgba(30,63,143,.45));pointer-events:none}
+html:not(.xmas) .fan::after{content:"🌹";position:absolute;right:-2px;top:6px;font-size:36px;z-index:3;
+  filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 5px 9px rgba(30,63,143,.45));pointer-events:none}
+html:not(.xmas) .fanmini::before{content:"🌹";position:absolute;left:8%;bottom:-6px;font-size:34px;z-index:3;
+  filter:hue-rotate(222deg) saturate(1.25);pointer-events:none}
+html:not(.xmas) .fanmini::after{content:"🌹";position:absolute;right:8%;bottom:-6px;font-size:34px;z-index:3;
+  filter:hue-rotate(222deg) saturate(1.25);pointer-events:none}
+html:not(.xmas) .fan img,html:not(.xmas) .fanmini img{outline:2px solid rgba(91,143,224,.65);outline-offset:2px}
+html:not(.xmas) .who .icon{position:relative}
+html:not(.xmas) .who .icon::after{content:"🌹";position:absolute;top:-15px;right:-13px;font-size:25px;
+  transform:rotate(14deg);filter:hue-rotate(222deg) saturate(1.25)}
+/* 結果卡背面：藍玫瑰（聖誕版是紅金十字，見 html.xmas .face.back） */
+html:not(.xmas) .face.back::before{content:"🌹";font-size:96px;line-height:1;
+  filter:hue-rotate(222deg) saturate(1.3) drop-shadow(0 10px 22px rgba(8,20,60,.55))}
+html:not(.xmas) .face.back::after{content:"BLUE ROSE";font-family:"Baloo 2",sans-serif;font-weight:800;
+  letter-spacing:.34em;font-size:15px;color:#dbeafe;text-shadow:0 2px 8px rgba(8,20,60,.6)}
+html:not(.xmas) .face.front{box-shadow:0 0 0 3px #5b8fe0,0 0 44px rgba(91,143,224,.65)}
+/* 圖庫未抽到：藍玫瑰暗格（聖誕版是禮物格） */
+html:not(.xmas) .cell{outline:1.5px solid rgba(91,143,224,.5)}
+html:not(.xmas) .cell.locked img{filter:brightness(.22) saturate(.5) hue-rotate(18deg)}
+html:not(.xmas) .cell.locked .qm{font-size:0;
+  background:radial-gradient(circle at 50% 42%,rgba(53,101,201,.4),transparent 68%)}
+html:not(.xmas) .cell.locked .qm::after{content:"🌹";font-size:34px;
+  filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 4px 8px rgba(8,20,60,.5))}
+html:not(.xmas) .multi-cell{outline:1.5px solid rgba(91,143,224,.55)}
+/* 記憶翻牌牌背中央一朵藍玫瑰，一眼分得出還沒翻 */
+html:not(.xmas) .mem-card:not(.flipped)::after{content:"🌹";font-size:1.15em;line-height:1;
+  filter:hue-rotate(222deg) saturate(1.3) drop-shadow(0 4px 8px rgba(8,20,60,.5))}
+/* ===== 💙 撕小卡包（平時版抽卡；禮物盒只在聖誕版出現） ===== */
+html:not(.xmas) .gift-stage{display:none}
+html.xmas .pack-stage{display:none}
+.pack-stage{--tear:0;position:relative;height:452px;max-width:560px;margin:2px auto 8px;
+  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
+.pack-stage:active{cursor:grabbing}
+.pack-stage:focus-visible{outline:3px dashed var(--gold);outline-offset:4px;border-radius:20px}
+.pack-glow{position:absolute;left:50%;bottom:44px;width:min(340px,82vw);aspect-ratio:1;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(127,176,255,.45),transparent 65%);
+  animation:giftGlow 1.8s ease-in-out infinite alternate;pointer-events:none}
+.pack-shadow{position:absolute;left:50%;bottom:34px;width:min(250px,64vw);height:28px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse,rgba(10,30,80,.4),transparent 70%);pointer-events:none}
+.pack{position:absolute;left:50%;bottom:46px;width:min(262px,68vw);aspect-ratio:3/4.05;z-index:2;
+  transform:translateX(-50%) rotate(calc(var(--tear)*.018deg))}
+.pack-body{position:absolute;inset:0;z-index:2;border-radius:16px;overflow:hidden;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(156,194,255,.5),transparent 34%),
+    radial-gradient(circle at 84% 78%,rgba(156,194,255,.42),transparent 36%),
+    linear-gradient(160deg,#5b8fe0,#3565c9 42%,#1e3f8f 82%);
+  border:3px solid rgba(219,234,254,.85);
+  box-shadow:0 24px 48px rgba(10,30,80,.42),inset 0 -20px 34px rgba(8,20,60,.35),inset 0 14px 24px rgba(255,255,255,.18)}
+/* 卡包上下壓邊（封口鋸齒感） */
+.pack-body::before,.pack-body::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:3;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 7px,rgba(10,30,80,.22) 7px 14px)}
+.pack-body::before{top:0}.pack-body::after{bottom:0}
+.pack-rose{font-size:84px;line-height:1.05;
+  filter:hue-rotate(222deg) saturate(1.3) drop-shadow(0 10px 20px rgba(8,20,60,.55))}
+.pack-brand{font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:.3em;font-size:14px;color:#dbeafe}
+.pack-name{font-size:27px;font-weight:900;letter-spacing:.08em;text-shadow:0 3px 0 rgba(10,30,80,.45)}
+.pack-sub{font-size:15px;font-weight:800;color:#dbeafe;background:rgba(8,20,60,.34);
+  border:1.5px solid rgba(219,234,254,.55);border-radius:999px;padding:4px 16px}
+.pack-petals{font-size:19px;letter-spacing:.5em;filter:hue-rotate(222deg) saturate(1.25);opacity:.92}
+/* 上方撕開封條：沿虛線往右滑，撕開進度跟著手指走 */
+.pack-seal{position:absolute;left:-3%;right:-3%;top:26px;height:40px;z-index:4;border-radius:8px;
+  background:linear-gradient(180deg,#dbeafe,#9cc2ff);border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 18px rgba(10,30,80,.35);overflow:hidden}
+.pack-seal::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:3px dashed #3565c9;opacity:.75}
+.seal-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-weight:900;font-size:15.5px;color:#1e3f8f;letter-spacing:.06em;white-space:nowrap;
+  opacity:calc(1 - var(--tear)/55)}
+.seal-tear{position:absolute;left:0;top:0;bottom:0;width:calc(var(--tear)*1%);
+  background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(219,234,254,.55));
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 18%,calc(100% - 6px) 38%,100% 55%,calc(100% - 7px) 74%,100% 100%,0 100%)}
+.pack-notch{position:absolute;top:40px;width:18px;height:18px;border-radius:50%;z-index:5;
+  background:var(--bg);border:2px solid rgba(219,234,254,.9)}
+.pack-notch.left{left:-11px}.pack-notch.right{right:-11px}
+/* 包裡的小卡（撕開後探出頭，照片再從上面跳出來） */
+.pack-cards{position:absolute;left:50%;top:8px;width:80%;height:72%;z-index:1;transform:translateX(-50%)}
+.pack-cards span{position:absolute;inset:0;border-radius:14px;opacity:0;
+  background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.35),transparent 46%),
+    linear-gradient(155deg,#7fb0ff,#3565c9 55%,#1e3f8f);
+  border:3px solid #fff;box-shadow:0 14px 30px rgba(10,30,80,.4);
+  transform:translateY(34px) rotate(0deg);transition:transform .55s cubic-bezier(.18,1.4,.36,1),opacity .3s}
+.pack-cards span::after{content:"🌹";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:54px;filter:hue-rotate(222deg) saturate(1.3)}
+.pack-stage.opened{cursor:default}
+.pack-stage.opened .pack-seal{transform:translate(38px,-86px) rotate(-16deg);opacity:0;
+  transition:transform .65s cubic-bezier(.3,.7,.4,1),opacity .5s .1s}
+.pack-stage.opened .pack-notch{opacity:0;transition:opacity .3s}
+.pack-stage.opened .pack-body{animation:giftSquash .6s ease}
+.pack-stage.opened .pack-cards span{opacity:1}
+.pack-stage.opened .pack-cards span:nth-child(1){transform:translate(-34px,-58px) rotate(-11deg)}
+.pack-stage.opened .pack-cards span:nth-child(2){transform:translate(0,-74px) rotate(0deg);transition-delay:.07s}
+.pack-stage.opened .pack-cards span:nth-child(3){transform:translate(34px,-58px) rotate(11deg);transition-delay:.14s}
+@media (prefers-reduced-motion:reduce){
+  .pack-glow{animation:none}
+}
+
+
+/* 餅乾本人場景（平時版）：藍玫瑰花園裡要有餅乾，這才屬於她 */
+.rose-scene{display:none}
+html:not(.xmas) .rose-scene{display:flex;justify-content:center;align-items:flex-end;gap:12px;
+  margin:14px 0 2px;pointer-events:none;font-size:clamp(30px,7vw,44px);line-height:1.15}
+html:not(.xmas) .rose-scene span{display:inline-block;filter:drop-shadow(0 5px 9px rgba(30,63,143,.35));
+  animation:xdBob 2.2s ease-in-out infinite alternate}
+html:not(.xmas) .rose-scene span:nth-child(2){animation-delay:.35s}
+html:not(.xmas) .rose-scene span:nth-child(3){animation-delay:.7s}
+html:not(.xmas) .rose-scene span:nth-child(4){animation-delay:1.05s}
+html:not(.xmas) .rose-scene span:nth-child(5){animation-delay:1.4s}
+html:not(.xmas) .rose-scene .cookie-hero{font-size:1.45em}
+html:not(.xmas) .rose-scene .blue-rose{filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 5px 9px rgba(30,63,143,.35))}
+html:not(.xmas) .rose-scene.small{justify-content:flex-start;font-size:30px;margin:2px 0 16px}
+@media (prefers-reduced-motion:reduce){html:not(.xmas) .rose-scene span{animation:none}}
+/* 首頁照片旁的餅乾徽章（聖誕版那個位置是雪人） */
+.fan .fan-cookie{display:none}
+html:not(.xmas) .fan .fan-cookie{display:block;position:absolute;right:-6px;bottom:8px;z-index:4;
+  font-size:62px;line-height:1;pointer-events:none;
+  filter:drop-shadow(0 8px 14px rgba(30,63,143,.45));animation:xdBob 2.4s ease-in-out infinite alternate}
+html:not(.xmas) .fan .fan-cookie i{position:absolute;right:-16px;top:-14px;font-size:34px;font-style:normal;
+  filter:hue-rotate(222deg) saturate(1.3)}
+@media (prefers-reduced-motion:reduce){html:not(.xmas) .fan .fan-cookie{animation:none}}
+/* 卡包封面：餅乾抱著藍玫瑰 */
+.pack-mascot{display:flex;align-items:flex-end;justify-content:center;line-height:1}
+.pack-cookie{font-size:62px;filter:drop-shadow(0 8px 14px rgba(8,20,60,.5));transform:rotate(-8deg)}
+.pack-mascot .pack-rose{font-size:76px;margin-left:-16px}
+/* ===== 🗑️ 垃圾桶接餅乾（平時版；聖誕版是聖誕靴接禮物） =====
+   判定完全不變（catchGeometry 平時版寬鬆判定），只換接的東西：
+   藍灰色桶身＋桶口＋會翻開的蓋子，桶身上有餅乾跟藍玫瑰。 */
+html.xmas .trash-lid,html.xmas .trash-body{display:none}
+html:not(.xmas) .arena .basket{font-size:0;width:calc(64px*var(--catch-scale));
+  height:calc(58px*var(--catch-scale));z-index:2;filter:drop-shadow(0 6px 9px rgba(10,30,80,.4))}
+.trash-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:calc(50px*var(--catch-scale));height:calc(44px*var(--catch-scale));
+  clip-path:polygon(4% 0,96% 0,87% 100%,13% 100%);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc(7px*var(--catch-scale)),rgba(10,30,80,.20) calc(7px*var(--catch-scale)) calc(9px*var(--catch-scale))),
+    linear-gradient(100deg,#8fb8ff,#5b8fe0 38%,#3565c9 72%,#1e3f8f)}
+.trash-body::before{content:"";position:absolute;left:-4%;right:-4%;top:0;height:calc(9px*var(--catch-scale));
+  border-radius:calc(5px*var(--catch-scale));background:linear-gradient(180deg,#dbeafe,#7fb0ff);
+  box-shadow:0 2px 5px rgba(10,30,80,.35)}
+.trash-body .trash-badge{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+  font-size:calc(21px*var(--catch-scale));line-height:1;white-space:nowrap;
+  filter:drop-shadow(0 2px 3px rgba(8,20,60,.5))}
+.trash-body .trash-badge i{font-style:normal;font-size:.82em;margin-left:calc(-7px*var(--catch-scale));
+  filter:hue-rotate(222deg) saturate(1.3)}
+.trash-lid{position:absolute;left:50%;bottom:calc(43px*var(--catch-scale));
+  width:calc(56px*var(--catch-scale));height:calc(10px*var(--catch-scale));
+  margin-left:calc(-28px*var(--catch-scale));border-radius:calc(6px*var(--catch-scale));
+  background:linear-gradient(180deg,#eaf2ff,#9cc2ff 60%,#5b8fe0);
+  box-shadow:0 3px 7px rgba(10,30,80,.35);transform-origin:8% 100%;transform:rotate(-13deg)}
+.trash-lid::after{content:"";position:absolute;left:50%;top:calc(-7px*var(--catch-scale));
+  width:calc(18px*var(--catch-scale));height:calc(8px*var(--catch-scale));
+  transform:translateX(-50%);border:calc(3px*var(--catch-scale)) solid #3565c9;
+  border-bottom:none;border-radius:calc(9px*var(--catch-scale)) calc(9px*var(--catch-scale)) 0 0}
+html:not(.xmas) .arena .basket.gulp{animation:bootGulp .34s ease}
+html:not(.xmas) .arena .basket.gulp .trash-lid{animation:trashLidFlip .38s ease}
+@keyframes trashLidFlip{35%{transform:rotate(-52deg)}70%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){
+  html:not(.xmas) .arena .basket.gulp,html:not(.xmas) .arena .basket.gulp .trash-lid{animation:none}
+}
+
 /* ===== 🎄 聖誕限定主題（每年 12-15 ～ 12-25，JS 依裝置本地日期自動開關） =====
    整個遊戲聖誕化：深綠夜空＋飄雪＋紅綠金，像聖誕打磚塊的氛圍。
    只換外觀與音樂，玩法／存檔／密碼完全不動；12-26 起 html 不再有 .xmas，自動變回平常版。
@@ -1148,7 +1338,7 @@ html.xmas .hole .hole-lip{
      萬一主程式出錯，10 秒後也會自己消失，不會卡住玩家。 -->
 <style>
 #bootLoader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:14px;background:#fff2f6;color:#3d1530;
+  align-items:center;justify-content:center;gap:14px;background:#eef4ff;color:#16294d;
   font-family:"Noto Sans TC",system-ui,sans-serif;text-align:center;padding:24px;
   transition:opacity .35s ease}
 #bootLoader .boot-emoji{font-size:64px;line-height:1;animation:bootBob 1.1s ease-in-out infinite alternate}
@@ -1156,23 +1346,23 @@ html.xmas .hole .hole-lip{
 html.xmas #bootLoader .boot-xmas{display:inline}
 html.xmas #bootLoader .boot-normal{display:none}
 #bootLoader .boot-text{font-size:22px;font-weight:900;letter-spacing:.06em}
-#bootLoader .boot-sub{font-size:15px;color:#8a5a76;font-weight:700}
-#bootLoader .boot-bar{width:min(220px,60vw);height:10px;border-radius:999px;background:#f6c9da;overflow:hidden}
+#bootLoader .boot-sub{font-size:15px;color:#52688f;font-weight:700}
+#bootLoader .boot-bar{width:min(220px,60vw);height:10px;border-radius:999px;background:#b9cdf2;overflow:hidden}
 #bootLoader .boot-bar i{display:block;height:100%;width:40%;border-radius:999px;
-  background:linear-gradient(90deg,#e8437f,#c2255c);animation:bootSlide 1.2s ease-in-out infinite alternate}
+  background:linear-gradient(90deg,#3565c9,#1e3f8f);animation:bootSlide 1.2s ease-in-out infinite alternate}
 @keyframes bootBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-12px) rotate(4deg)}}
 @keyframes bootSlide{from{transform:translateX(-30%)}to{transform:translateX(190%)}}
 @media (prefers-color-scheme:dark){
-  #bootLoader{background:#190a18;color:#ffeef5}
-  #bootLoader .boot-sub{color:#d9a8c2}
-  #bootLoader .boot-bar{background:#55264d}
+  #bootLoader{background:#081426;color:#eaf2ff}
+  #bootLoader .boot-sub{color:#a9bde0}
+  #bootLoader .boot-bar{background:#2b4a7d}
 }
 @media (prefers-reduced-motion:reduce){
   #bootLoader .boot-emoji,#bootLoader .boot-bar i{animation:none}
 }
 </style>
 <div id="bootLoader" role="status" aria-label="載入中">
-  <div class="boot-emoji" aria-hidden="true"><span class="boot-xmas">🎄</span><span class="boot-normal">🎁</span></div>
+  <div class="boot-emoji" aria-hidden="true"><span class="boot-xmas">🎄</span><span class="boot-normal" style="display:inline-block;filter:hue-rotate(222deg) saturate(1.25)">🌹</span></div>
   <div class="boot-text">載入中…</div>
   <div class="boot-bar" aria-hidden="true"><i></i></div>
   <div class="boot-sub">馬上就好</div>
@@ -1189,10 +1379,17 @@ window.__hideBoot=function(){
 /* 保險：主程式萬一沒跑完，10 秒後自己消失，絕不卡住玩家 */
 setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 </script>
+<div id="petalLayer" aria-hidden="true"><span class="petal" style="left:4%;animation-delay:-2s;animation-duration:12s;transform:scale(1)"></span><span class="petal" style="left:13%;animation-delay:-7s;animation-duration:15s;transform:scale(0.7)"></span><span class="petal" style="left:22%;animation-delay:-4s;animation-duration:11s;transform:scale(1.2)"></span><span class="petal" style="left:31%;animation-delay:-9s;animation-duration:14s;transform:scale(0.8)"></span><span class="petal" style="left:42%;animation-delay:-1s;animation-duration:12.5s;transform:scale(0.9)"></span><span class="petal" style="left:53%;animation-delay:-6s;animation-duration:16s;transform:scale(0.65)"></span><span class="petal" style="left:62%;animation-delay:-3s;animation-duration:11.5s;transform:scale(1.1)"></span><span class="petal" style="left:71%;animation-delay:-8s;animation-duration:14.5s;transform:scale(0.75)"></span><span class="petal" style="left:80%;animation-delay:-5s;animation-duration:12s;transform:scale(0.95)"></span><span class="petal" style="left:88%;animation-delay:-10s;animation-duration:15.5s;transform:scale(0.7)"></span><span class="petal" style="left:95%;animation-delay:-2.5s;animation-duration:11s;transform:scale(1.15)"></span><span class="petal" style="left:8%;animation-delay:-11s;animation-duration:16.5s;transform:scale(0.6)"></span><span class="petal" style="left:67%;animation-delay:-12s;animation-duration:13s;transform:scale(0.85)"></span><span class="petal" style="left:36%;animation-delay:-13s;animation-duration:15s;transform:scale(0.7)"></span></div>
 <div id="xmasSky" aria-hidden="true"></div>
 <div id="xmasDecor"><div class="xd-sleigh"><img src="assets/xmas-sleigh.webp" alt="聖誕老人雪橇，點我爆禮物" title="點我爆禮物 🎁" draggable="false"></div><div class="xd-corner left"><span class="snowman-host burst-snowman" role="button" tabindex="0" aria-label="雪人，點我爆禮物" title="點我爆禮物 🎁"></span><span aria-hidden="true">🎄</span></div><div class="xd-corner right" aria-hidden="true">🎁🍬</div></div>
 <button id="soundFab" aria-pressed="true" aria-label="音樂與音效總開關" title="音樂與音效總開關">🔊</button>
 <div class="wrap">
+
+  <!-- ===== 💙 藍玫瑰平時版橫幅（聖誕期間自動換成聖誕橫幅） ===== -->
+  <div id="roseBanner" role="note">
+    <div class="rb-title">🍪 藍玫瑰平時版 <span class="blue-rose">🌹</span></div>
+    <div class="rb-sub">餅乾的藍玫瑰花園，抽卡改成撕小卡包了</div>
+  </div>
 
   <!-- ===== 🎄 聖誕限定橫幅（每年只在 12-15 ～ 12-25 顯示） ===== -->
   <div id="xmasBanner" role="note">
@@ -1212,6 +1409,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       <img src="assets/hero-jiwoong.jpg" alt="">
       <img src="assets/hero-zhanghao-right.jpg" alt="">
     </div>
+    <div class="rose-scene" aria-hidden="true"><span class="blue-rose">🌹</span><span>💙</span><span class="cookie-hero">🍪</span><span class="blue-rose">🌹</span><span>💙</span></div>
     <div class="xmas-scene"><span aria-hidden="true">🎄</span><span class="burst-host"><span class="snowman-host burst-snowman" role="button" tabindex="0" aria-label="雪人，點我爆禮物" title="點我爆禮物 🎁"></span></span><span>🎁</span><span>🍬</span><span>🦌</span></div>
     <div class="who-grid">
       <button class="who" id="whoCookie">
@@ -1221,13 +1419,13 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
         <span class="go" id="goCookie">🔒 我是餅乾 →</span>
       </button>
       <button class="who" id="whoCaramel">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 26h36l-4 24a6 6 0 0 1-6 5H24a6 6 0 0 1-6-5z" fill="#f6c453"/><path d="M12 26c2-8 10-13 20-13s18 5 20 13c-6 3-10-2-14 1s-8 2-12 0-9 2-14-1z" fill="#b5762f"/><circle cx="32" cy="10" r="5" fill="#e8437f"/></svg></div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 26h36l-4 24a6 6 0 0 1-6 5H24a6 6 0 0 1-6-5z" fill="#f6c453"/><path d="M12 26c2-8 10-13 20-13s18 5 20 13c-6 3-10-2-14 1s-8 2-12 0-9 2-14-1z" fill="#b5762f"/><circle cx="32" cy="10" r="5" fill="#3565c9"/></svg></div>
         <div class="nm">焦糖</div>
         <div class="save" id="saveCaramel">還沒開始玩</div>
         <span class="go" id="goCaramel">🔒 我是焦糖 →</span>
       </button>
       <div class="who other">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l5.5 16.5L54 28l-16.5 5.5L32 50l-5.5-16.5L10 28l16.5-5.5z" fill="#f2b544"/><path d="M50 42l2.2 6.8L59 51l-6.8 2.2L50 60l-2.2-6.8L41 51l6.8-2.2z" fill="#e8437f"/></svg></div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l5.5 16.5L54 28l-16.5 5.5L32 50l-5.5-16.5L10 28l16.5-5.5z" fill="#f2b544"/><path d="M50 42l2.2 6.8L59 51l-6.8 2.2L50 60l-2.2-6.8L41 51l6.8-2.2z" fill="#3565c9"/></svg></div>
         <div class="nm">其他</div>
         <div class="save">打你的名字，就用這個名字玩</div>
         <input id="otherName" type="text" maxlength="12" placeholder="你的名字" autocomplete="off" autocorrect="off" autocapitalize="off" enterkeyhint="done" aria-label="輸入你的名字">
@@ -1262,6 +1460,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <span>🖼️ 圖庫共 <span id="ruleTotal">6,365</span> 張</span>
           <span>🎴 不會抽到重複的</span>
         </div>
+        <div class="rose-scene small" aria-hidden="true"><span>🍪</span><span class="blue-rose">🌹</span><span>💙</span><span class="blue-rose">🌹</span><span>🍪</span></div>
         <div class="xmas-scene small"><span aria-hidden="true">🎄</span><span aria-hidden="true">🎁</span><span class="burst-host"><span class="snowman-host burst-snowman" role="button" tabindex="0" aria-label="雪人，點我爆禮物" title="點我爆禮物 🎁"></span></span><span>🔔</span><span>🧦</span></div>
         <button class="cta" id="startBtn">開始答題 →</button>
       </div>
@@ -1269,6 +1468,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
         <img src="assets/hero-zhanghao-left.jpg" alt="">
         <img src="assets/hero-jiwoong.jpg" alt="">
         <img src="assets/hero-zhanghao-right.jpg" alt="">
+        <span class="fan-cookie" aria-hidden="true">🍪<i>🌹</i></span>
         <span class="fan-snowman snowman-host burst-snowman" role="button" tabindex="0" aria-label="雪人，點我爆禮物" title="點我爆禮物 🎁"></span>
       </div>
     </section>
@@ -1284,7 +1484,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       <div class="modes" role="tablist" aria-label="玩法選擇">
         <button class="mode" id="modeQuiz"><span class="mode-title">📝 答 ZB1 題</span><small>答對 3 題換抽卡 ×1</small></button>
         <button class="mode" id="modeMini"><span class="mode-title">🎮 小遊戲<br>大廳</span><small>4 種遊戲，過關換抽卡 ×1</small></button>
-        <button class="mode" id="modeDraw"><span class="mode-title">🎴 抽卡</span><small id="modeDrawSub">還有 0 次</small></button>
+        <button class="mode" id="modeDraw"><span class="mode-title">💙 抽卡</span><small id="modeDrawSub">還有 0 次</small></button>
       </div>
 
       <div id="idleView" class="center">
@@ -1326,16 +1526,16 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameCatch" class="game-panel center">
           <h2>🍪 接餅乾大作戰</h2>
-          <p>手指（或滑鼠）左右滑，移動籃子接餅乾。可以一直玩，<b>每接住 10 塊換抽卡 ×1</b>；漏掉一塊扣一顆愛心，<b>3 顆都沒了才結算</b>。偶爾會掉<b>炸彈 💣</b>，接到會爆炸扣一顆愛心，看到要躲開，漏接炸彈沒事喔。會慢慢變快一點，想休息按右上角 ⏸ 暫停。</p>
+          <p>手指（或滑鼠）左右滑，移動垃圾桶接餅乾。可以一直玩，<b>每接住 10 塊換抽卡 ×1</b>；漏掉一塊扣一顆愛心，<b>3 顆都沒了才結算</b>。偶爾會掉<b>炸彈 💣</b>，接到會爆炸扣一顆愛心，看到要躲開，漏接炸彈沒事喔。會慢慢變快一點，想休息按右上角 ⏸ 暫停。</p>
           <div class="mini-hud">
             <span id="miniScoreChip">🍪 接到 <b id="miniScore">0</b> 塊</span>
-            <span id="miniHearts" aria-label="剩餘愛心">❤️❤️❤️</span>
+            <span id="miniHearts" aria-label="剩餘愛心">💙💙💙</span>
             <span>🎴 累積抽卡 ×<b id="miniEarned">0</b></span>
             <span id="miniLeftChip">🎯 再 <b id="miniLeft">10</b> 塊換一次</span>
           </div>
-          <div class="arena" id="arena" aria-label="接餅乾遊戲區，左右移動籃子接餅乾">
+          <div class="arena" id="arena" aria-label="接餅乾遊戲區，左右移動垃圾桶接餅乾">
             <span class="arena-snowman snowman-host" aria-hidden="true"></span>
-            <div class="basket" id="basket">🧺</div>
+            <div class="basket" id="basket"><span class="trash-lid" aria-hidden="true"></span><span class="trash-body" aria-hidden="true"><span class="trash-badge">🍪<i>🌹</i></span></span></div>
           </div>
           <div class="catch-result hidden" id="catchResult" role="status"></div>
           <p id="miniMsg" style="margin-bottom:14px">按開始就掉餅乾了，一直接到愛心沒了再結算。</p>
@@ -1368,7 +1568,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
         <div id="gameJump" class="game-panel center hidden">
           <h2>🍪 餅乾跳跳</h2>
-          <p><b>點一下畫面</b>（或按空白鍵）餅乾就往上跳，不點會慢慢掉。可以一直玩，<b>每過 5 個柱子換抽卡 ×1</b>，撞到或掉地上才結算。會慢慢變快一點，慢慢來就好，想休息按右上角 ⏸ 暫停。</p>
+          <p><b>點一下畫面</b>（或按空白鍵）餅乾就騎著藍玫瑰往上飛，像騎掃把那樣，不點會慢慢掉。可以一直玩，<b>每過 5 個柱子換抽卡 ×1</b>，撞到或掉地上才結算。會慢慢變快一點，慢慢來就好，想休息按右上角 ⏸ 暫停。</p>
           <div class="mini-hud">
             <span>🍪 過了 <b id="jumpScore">0</b> 個柱子</span>
             <span>🎴 累積抽卡 ×<b id="jumpEarned">0</b></span>
@@ -1379,7 +1579,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
             <div class="jump-hint" id="jumpHint">👆 點我跳一下！</div>
           </div>
           <div class="jump-result hidden" id="jumpResult" role="status"></div>
-          <p id="jumpMsg" style="margin-bottom:14px">按開始，再點畫面讓餅乾起飛，一直跳到輸再結算。</p>
+          <p id="jumpMsg" style="margin-bottom:14px">按開始，再點畫面讓餅乾騎著藍玫瑰起飛，一直跳到輸再結算。</p>
           <div class="btnrow">
             <button class="cta" id="jumpStartBtn">開始跳跳！</button>
             <button class="ghost hidden" id="jumpDrawBtn">🎴 去抽卡</button>
@@ -1403,7 +1603,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
       </div>
 
       <div id="gachaView" class="hidden center">
-        <h2 id="unboxTitle">🎁 拆禮物 · 單抽</h2>
+        <h2 id="unboxTitle">💙 藍玫瑰小卡包 · 單抽</h2>
         <p class="big-tickets">抽卡還有 <b id="gachaTickets">0</b> 次</p>
         <div class="eval-banner hidden" id="evalBanner"></div>
         <div class="gift-stage" id="giftStage" role="button" tabindex="0"
@@ -1441,11 +1641,29 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           </div>
           <div class="pop-layer" id="popLayer" aria-hidden="true"></div>
         </div>
+        <div class="pack-stage" id="packStage" role="button" tabindex="0"
+             aria-label="藍玫瑰小卡包：沿著上面那條撕開線往右滑撕開，或點一下卡包撕開">
+          <div class="pack-glow" aria-hidden="true"></div>
+          <div class="pack-shadow" aria-hidden="true"></div>
+          <div class="pack" aria-hidden="true">
+            <div class="pack-cards"><span></span><span></span><span></span></div>
+            <div class="pack-body">
+              <div class="pack-mascot"><span class="pack-cookie">🍪</span><span class="pack-rose">🌹</span></div>
+              <div class="pack-brand">ZEROBASEONE</div>
+              <div class="pack-name">藍玫瑰小卡包</div>
+              <div class="pack-sub" id="packSub">裡面有 1 張小卡</div>
+              <div class="pack-petals">🌹 🌹 🌹</div>
+            </div>
+            <div class="pack-seal"><span class="seal-tear"></span><span class="seal-text">✂ 沿著這條線撕開 →</span></div>
+            <div class="pack-notch left"></div><div class="pack-notch right"></div>
+          </div>
+          <div class="pop-layer" id="packPopLayer" aria-hidden="true"></div>
+        </div>
         <p id="unboxHint"></p>
         <div class="draw-btns" role="group" aria-label="選擇抽卡張數">
-          <button class="draw-btn selected" id="drawBtn" aria-pressed="true"><span class="draw-title">🎴 單抽</span><small id="draw1Sub">用 1 次</small></button>
-          <button class="draw-btn" id="draw5Btn" aria-pressed="false"><span class="draw-title">🎴 五抽</span><small id="draw5Sub">用 5 次</small></button>
-          <button class="draw-btn" id="draw10Btn" aria-pressed="false"><span class="draw-title">🎴 十抽</span><small id="draw10Sub">用 10 次</small></button>
+          <button class="draw-btn selected" id="drawBtn" aria-pressed="true"><span class="draw-title">💙 單抽</span><small id="draw1Sub">用 1 次</small></button>
+          <button class="draw-btn" id="draw5Btn" aria-pressed="false"><span class="draw-title">💙 五抽</span><small id="draw5Sub">用 5 次</small></button>
+          <button class="draw-btn" id="draw10Btn" aria-pressed="false"><span class="draw-title">💙 十抽</span><small id="draw10Sub">用 10 次</small></button>
         </div>
         <div class="btnrow">
           <button class="ghost hidden" id="earnBtn">先去賺抽卡</button>
@@ -3629,7 +3847,7 @@ function refreshIdleSummary(){
     (owned>0||tickets>0?"歡迎回來，"+playerName+"！":"準備好了嗎，"+playerName+"？");
   $("idleText").textContent=(owned>0||tickets>0)?
     "存檔都在：圖庫 "+owned+" / "+TOTAL_LABEL+" 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
-    (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+playerName+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗的，都會存在「"+playerName+"」的存檔裡。");
+    (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+playerName+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來撕藍玫瑰小卡包。抽到的照片會在下面圖庫亮起來，還沒抽到的是藍玫瑰暗格，都會存在「"+playerName+"」的存檔裡。");
 }
 function applyProfile(key,p){
   p=cloneProfile(p,identityName(key));
@@ -4084,13 +4302,13 @@ function chooseIdentity(key,name){
   $("identityScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   $("playerChip").textContent=(isXmas()?"🎅 ":"👤 ")+name+" 的存檔";
-  $("heroLede").innerHTML=esc(name)+"，來抽抽帥哥們吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"");
+  $("heroLede").innerHTML=esc(name)+"，來抽抽帥哥們吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"<br>💙 現在是<b>藍玫瑰平時版</b>，抽卡是撕小卡包，沿著封條撕開就好。");
   $("collTitle").textContent=(isXmas()?"🎄 ":"🖼️ ")+name+" 的圖庫";
   var owned=ownedCount();
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+(owned>0||tickets>0?"歡迎回來，"+name+"！":"準備好了嗎，"+name+"？");
   $("idleText").textContent=(owned>0||tickets>0)?
     "存檔都在：圖庫 "+owned+" / "+TOTAL_LABEL+" 張，抽卡還有 "+tickets+" 次。繼續答題或玩小遊戲，把圖庫一張張點亮吧。":
-    (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+name+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗的，都會存在「"+name+"」的存檔裡。");
+    (isXmas()?"先答題或玩聖誕小遊戲賺抽卡，再來拆禮物盒。抽到的照片會在下面圖庫亮起來，還沒抽到的是暗暗的禮物格，都會存在「"+name+"」的存檔裡。":"先答題或玩小遊戲賺抽卡，再來撕藍玫瑰小卡包。抽到的照片會在下面圖庫亮起來，還沒抽到的是藍玫瑰暗格，都會存在「"+name+"」的存檔裡。");
   show("idleView");renderStats();renderCollection();
   window.scrollTo(0,0);
   toast(owned>0||tickets>0?"💾 "+name+"的存檔讀回來了":"✨ "+name+"的存檔建好了");
@@ -4898,7 +5116,7 @@ syncSoundButtons();
 function confetti(n){
   var box=$("confetti"),colors=document.documentElement.classList.contains("xmas")?
     ["#c1274d","#1d6b40","#ffd166","#ffffff","#ff8fa3","#a7e8bd"]:
-    ["#ff6fa5","#ffd700","#9b5de5","#4ade9e","#5ec8f2","#ff8fb8"];
+    ["#3565c9","#7fb0ff","#ffd700","#9cc2ff","#5ec8f2","#1e3f8f"];
   var xmas=document.documentElement.classList.contains("xmas");
   var glyphs=["❄️","🎁","⭐","🍬","🔔"];
   for(var i=0;i<n;i++){
@@ -5127,7 +5345,7 @@ function roundEvaluation(){
 function renderHearts(){
   var h="";
   for(var i=0;i<3;i++)h+='<span class="'+(i<correctThisRound?"":"off")+'">'+
-    (isXmas()?(i<correctThisRound?"🎁":"❄️"):"❤️")+'</span>';
+    (isXmas()?(i<correctThisRound?"🎁":"❄️"):"💙")+'</span>';
   $("hearts").innerHTML=h;
   $("progressText").textContent=correctThisRound>=3?"三題全對，抽卡 ×1 到手！":
     "答對 "+correctThisRound+" / 3 題，再對 "+(3-correctThisRound)+" 題換抽卡 ×1";
@@ -5309,7 +5527,7 @@ function catchEarnedCount(){return Math.floor(mini.score/10)}
 function updateCatchHud(){
   $("miniScore").textContent=mini.score;
   var hearts="";
-  for(var i=0;i<3;i++)hearts+=(i<mini.lives?"❤️":"🖤");
+  for(var i=0;i<3;i++)hearts+=(i<mini.lives?(isXmas()?"❤️":"💙"):"🖤");
   $("miniHearts").textContent=hearts;
   $("miniEarned").textContent=catchEarnedCount();
   $("miniLeft").textContent=10-(mini.score%10);
@@ -5473,7 +5691,7 @@ function miniLoop(ts){
       }
       var wasGolden=r.golden,catchX=geo.xmas?geo.openingCenterX/geo.w:r.x,prevScore=mini.score;
       mini.cookies.splice(i,1);
-      if(geo.xmas)suckIntoBoot(r,geo);else r.el.remove();
+      suckIntoBoot(r,geo); /* 聖誕吸進襪口，平時吸進垃圾桶、蓋子翻一下 */
       mini.score+=wasGolden?5:1;
       var healed=false;
       if(wasGolden&&mini.lives<3){mini.lives++;healed=true}
@@ -5511,7 +5729,7 @@ function miniLoop(ts){
       arena.classList.remove("hurt");void arena.offsetWidth;arena.classList.add("hurt");
       if(mini.lives<=0){endCatch();return}
       tone(262,0,.16,"triangle",.11);tone(196,.11,.2,"triangle",.1);
-      $("miniMsg").innerHTML="💔 漏掉"+(isXmas()?"一個":"一塊")+"！剩 <b>"+mini.lives+"</b> 顆愛心，接住 "+mini.score+" "+(isXmas()?"個":"塊")+"（累積抽卡 ×"+catchEarnedCount()+"），"+(isXmas()?"穩住聖誕靴繼續接。":"穩住籃子繼續接。");
+      $("miniMsg").innerHTML="💔 漏掉"+(isXmas()?"一個":"一塊")+"！剩 <b>"+mini.lives+"</b> 顆愛心，接住 "+mini.score+" "+(isXmas()?"個":"塊")+"（累積抽卡 ×"+catchEarnedCount()+"），"+(isXmas()?"穩住聖誕靴繼續接。":"穩住垃圾桶繼續接。");
     }
   }
   mini.raf=requestAnimationFrame(miniLoop);
@@ -5555,7 +5773,7 @@ function startMini(){
   miniPlays++;saveProfile();
   updateCatchHud();
   $("catchResult").classList.add("hidden");
-  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴去碰，碰到靴子就算接到。發光的金色禮物盒記得接，會爆糖果喔。偶爾有炸彈 💣，接到會爆炸扣愛心，看到要躲開，漏接沒事。漏掉禮物扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動籃子接。偶爾有炸彈 💣，接到會爆炸扣愛心，看到要躲開，漏接沒事。漏掉餅乾扣一顆愛心，3 顆沒了才結算。";
+  $("miniMsg").textContent=isXmas()?"禮物掉下來了，移動聖誕靴去碰，碰到靴子就算接到。發光的金色禮物盒記得接，會爆糖果喔。偶爾有炸彈 💣，接到會爆炸扣愛心，看到要躲開，漏接沒事。漏掉禮物扣一顆愛心，3 顆沒了才結算。":"餅乾掉下來了，快移動垃圾桶接。偶爾有炸彈 💣，接到會爆炸扣愛心，看到要躲開，漏接沒事。漏掉餅乾扣一顆愛心，3 顆沒了才結算。";
   $("miniStartBtn").textContent="重新開始";
   $("miniDrawBtn").classList.add("hidden");
   setBasket(.5);
@@ -5981,6 +6199,66 @@ function drawXmasHero(ctx){
   ctx.beginPath();ctx.arc(14,-40,6,0,Math.PI*2);ctx.fill();
   ctx.restore();
 }
+
+/* 💙 藍玫瑰（自己畫的，不靠 emoji 變色，iPhone 上也一定是藍的） */
+function drawBlueRose(ctx,x,y,r,rot){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
+  var layers=[["#9cc2ff",7,1],["#5b8fe0",6,.72],["#3565c9",5,.46]];
+  layers.forEach(function(L,li){
+    ctx.fillStyle=L[0];
+    for(var i=0;i<L[1];i++){
+      var a=i/L[1]*Math.PI*2+li*.55;
+      ctx.save();ctx.rotate(a);
+      ctx.beginPath();
+      ctx.ellipse(r*L[2]*.52,0,r*L[2]*.55,r*L[2]*.34,0,0,Math.PI*2);
+      ctx.fill();ctx.restore();
+    }
+  });
+  ctx.fillStyle="#1e3f8f";ctx.beginPath();ctx.arc(0,0,r*.3,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="rgba(219,234,254,.9)";ctx.lineWidth=Math.max(1.4,r*.09);ctx.lineCap="round";
+  ctx.beginPath();ctx.arc(0,0,r*.19,.4,4.4);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,r*.09,2.2,6.4);ctx.stroke();
+  ctx.restore();
+}
+/* 💙 餅乾騎著藍玫瑰像騎掃把飛（平時版跳跳主角，聖誕版是騎麋鹿）：
+   大朵藍玫瑰在後面像掃把尾巴，長花莖橫著當掃把柄，餅乾坐在花莖上往右飛，
+   莖尖還有一朵小藍玫瑰。傾斜跟著上升／掉落速度（呼叫端已 rotate），
+   判定、物理、柱子間距完全不變，畫面大小跟原本餅乾差不多。 */
+function drawRoseBroomHero(ctx){
+  var t=Date.now()/300;
+  /* 花瓣尾跡（純裝飾，在主角後面） */
+  for(var i=0;i<4;i++){
+    var px=-46-i*11,py=15+Math.sin(t+i*1.4)*4+i*2;
+    ctx.save();ctx.globalAlpha=.55-i*.12;ctx.translate(px,py);ctx.rotate(t*.7+i);
+    ctx.fillStyle=i%2?"#7fb0ff":"#3565c9";
+    ctx.beginPath();ctx.ellipse(0,0,6,3.6,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  ctx.globalAlpha=1;
+  /* 花莖（掃把柄）：從後面大花斜斜伸到前面 */
+  ctx.strokeStyle="#2e7d4f";ctx.lineWidth=5.5;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-30,15);ctx.quadraticCurveTo(2,13,34,5);ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.moveTo(-28,13.4);ctx.quadraticCurveTo(2,11.4,32,3.8);ctx.stroke();
+  /* 小刺跟葉子 */
+  ctx.fillStyle="#2e7d4f";
+  [[-8,15],[14,11]].forEach(function(pt){
+    ctx.beginPath();ctx.moveTo(pt[0],pt[1]+2);ctx.lineTo(pt[0]+5,pt[1]+2);ctx.lineTo(pt[0]+2,pt[1]+8);
+    ctx.closePath();ctx.fill();
+  });
+  [[6,10,-.7],[22,6,-.5]].forEach(function(lf){
+    ctx.save();ctx.translate(lf[0],lf[1]);ctx.rotate(lf[2]);
+    ctx.fillStyle="#43a05f";ctx.beginPath();ctx.ellipse(7,0,8,3.6,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(13,0);ctx.stroke();ctx.restore();
+  });
+  /* 後面大朵藍玫瑰（掃把尾巴） */
+  drawBlueRose(ctx,-37,13,20,Math.sin(t)*.14);
+  /* 莖尖小藍玫瑰 */
+  drawBlueRose(ctx,37,4,8.5,-Math.sin(t)*.18);
+  /* 餅乾坐在花莖上，身體微微上下晃 */
+  ctx.font="37px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("🍪",-2,-9+Math.sin(t*1.6)*1.6);
+}
 function drawJump(){
   var c=$("jumpCanvas"),ctx=c.getContext("2d");
   var dpr=jumpCanvasSize(),w=jump.w,h=jump.h;
@@ -5989,7 +6267,7 @@ function drawJump(){
   if(!drawJump._sky||drawJump._skyH!==h||drawJump._skyXmas!==xmasSky){
     drawJump._sky=ctx.createLinearGradient(0,0,0,h);drawJump._skyH=h;drawJump._skyXmas=xmasSky;
     if(xmasSky){drawJump._sky.addColorStop(0,"#052418");drawJump._sky.addColorStop(.62,"#0e4d33");drawJump._sky.addColorStop(1,"#2ea36b")}
-    else{drawJump._sky.addColorStop(0,"#ffd9e8");drawJump._sky.addColorStop(.7,"#fff2f6");drawJump._sky.addColorStop(1,"#ffe9d6")}
+    else{drawJump._sky.addColorStop(0,"#bcd6ff");drawJump._sky.addColorStop(.7,"#eef4ff");drawJump._sky.addColorStop(1,"#ffe9d6")}
   }
   var sky=drawJump._sky;
   ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
@@ -6043,15 +6321,15 @@ function drawJump(){
     ctx.fillStyle="rgba(190,220,240,.8)";ctx.fillRect(0,h-5,w,2);
   }else{
     ctx.fillStyle="#f2b544";ctx.fillRect(0,h-14,w,14);
-    ctx.fillStyle="#e8437f";ctx.fillRect(0,h-14,w,3);
+    ctx.fillStyle="#3565c9";ctx.fillRect(0,h-14,w,3);
   }
   var cx=Math.max(64,w*.28);
   ctx.save();
   ctx.translate(cx,jump.y);
   var tilt=jump.started?Math.max(-.45,Math.min(.8,jump.vy/620)):Math.sin(Date.now()/280)*.08;
   ctx.rotate(tilt);
-  if(xmasSky)drawXmasHero(ctx); /* 餅乾騎麋鹿往右飛 */
-  else{ctx.font="38px serif";ctx.fillText("🍪",0,2)}
+  if(xmasSky)drawXmasHero(ctx); /* 聖誕版：餅乾騎麋鹿往右飛 */
+  else drawRoseBroomHero(ctx); /* 平時版：餅乾騎著藍玫瑰像騎掃把飛 */
   ctx.restore();
   if(jump.dead){
     ctx.font="30px serif";
@@ -6126,7 +6404,7 @@ function startJump(){
   drawJump();
   jump.playing=true;jump.paused=false;jump.lastTs=0;jump.settled=false;
   miniPlays++;saveProfile();
-  $("jumpMsg").textContent=isXmas()?"準備好就點畫面，餅乾騎麋鹿起飛，穿過聖誕樹跟拐杖糖，一直跳到輸，每 5 個柱子換抽卡 ×1。":"準備好就點畫面，餅乾起飛，一直跳到輸，每 5 個柱子換抽卡 ×1。";
+  $("jumpMsg").textContent=isXmas()?"準備好就點畫面，餅乾騎麋鹿起飛，穿過聖誕樹跟拐杖糖，一直跳到輸，每 5 個柱子換抽卡 ×1。":"準備好就點畫面，餅乾騎著藍玫瑰飛，像騎掃把那樣穿過柱子，一直跳到輸，每 5 個柱子換抽卡 ×1。";
   $("jumpStartBtn").textContent="重新開始";
   $("jumpDrawBtn").classList.add("hidden");
   syncPauseBtn();
@@ -6534,11 +6812,14 @@ function updateDrawButtons(){
 function updateDrawHint(){
   if(unboxOpened)return; /* 已拆開時保留「綁帶解開啦」那句 */
   var eff=effectiveDraw(pendingDraw);
-  $("unboxTitle").textContent=(isXmas()?"🎄 聖誕禮物盒 · ":"🎁 拆禮物 · ")+drawLabel(pendingDraw);
+  $("unboxTitle").textContent=(isXmas()?"🎄 聖誕禮物盒 · ":"💙 藍玫瑰小卡包 · ")+drawLabel(pendingDraw);
+  var packSub=$("packSub");if(packSub)packSub.textContent="裡面有 "+eff+" 張小卡";
   $("unboxHint").innerHTML=tickets>0?
-    "先選要抽幾張，再拉蝴蝶結下面<b>一條繩角</b>往下拉，<br>像拆鞋帶那樣解開，點一下盒子也可以開。<br>選了<b>"+drawLabel(pendingDraw)+"</b>，拆開有 "+eff+" 張照片（用 "+eff+" 次）":
+    (isXmas()?
+      "先選要抽幾張，再拉蝴蝶結下面<b>一條繩角</b>往下拉，<br>像拆鞋帶那樣解開，點一下盒子也可以開。<br>選了<b>"+drawLabel(pendingDraw)+"</b>，拆開有 "+eff+" 張照片（用 "+eff+" 次）":
+      "先選要抽幾張，再沿著卡包上面那條線<br><b>往右滑撕開</b>，像撕小卡包那樣。<br>點一下卡包也可以撕，選了<b>"+drawLabel(pendingDraw)+"</b>，<br>撕開有 "+eff+" 張小卡（用 "+eff+" 次）"):
     (isXmas()?"現在沒有抽卡次數。先答對 3 題，或聖誕小遊戲過關，就有 1 次可以拆聖誕禮物盒了。":
-              "現在沒有抽卡次數。先答對 3 題，或小遊戲過關，就有 1 次可以拆禮物盒了。");
+              "現在沒有抽卡次數。先答對 3 題，或小遊戲過關，就有 1 次可以撕小卡包了。");
 }
 function selectDraw(req){
   if(unboxOpened||unboxAnimating)return;
@@ -6563,6 +6844,7 @@ function resetGift(){
   $("giftBow").style.transform="";$("giftLid").style.transform="";
   renderBow();
   $("popLayer").innerHTML="";
+  resetPack();
 }
 
 /* ---------- 拆禮物：拉繩角像拆鞋帶一樣解開蝴蝶結（點一下盒子也可以開） ----------
@@ -6728,10 +7010,11 @@ $("draw10Btn").addEventListener("click",function(){this.blur();selectDraw(10)});
     if(e.key==="Enter"||e.key===" "){e.preventDefault();autoUnravel(1)}
   });
 })();
-function openGift(){
-  if(unboxOpened)return;
+/* 抽卡核心（聖誕禮物盒／平時小卡包共用）：扣次數、抽不重複照片、存檔。
+   回傳 null 表示次數不夠（已跳提示），呼叫端不要再演開盒動畫。 */
+function performDraw(){
   var count=effectiveDraw(pendingDraw);
-  if(tickets<count){toast("抽卡次數不夠，還差 "+(count-tickets)+" 次，先去賺一點 🎴");return}
+  if(tickets<count){toast("抽卡次數不夠，還差 "+(count-tickets)+" 次，先去賺一點 🎴");return null}
   unboxOpened=true;
   var results=[];
   tickets-=count;totalDraws+=count;
@@ -6741,24 +7024,11 @@ function openGift(){
     results.push({n:n,isNew:isNew});
   }
   saveProfile();
-  var stage=$("giftStage");
-  /* 拉滿的瞬間：圈圈全縮完，整條繩順著拉的方向滑掉，盒蓋飛開 */
-  pullState.p=1;renderBow();
-  stage.style.setProperty("--slip-x",(pullState.side*150+pullState.dx*.3)+"px");
-  stage.style.setProperty("--slip-y",(125+Math.max(0,pullState.dy)*.25)+"px");
-  stage.style.setProperty("--slip-rot",(pullState.side*42)+"deg");
-  $("giftBow").style.transform="";$("giftLid").style.transform="";
-  stage.classList.remove("dragging");
-  stage.classList.add("opened");
-  updateDrawButtons(); /* 拆開後先鎖住張數選擇，展示完再選下一個 */
-  $("unboxHint").innerHTML=isXmas()?"🎄 綁帶解開啦，聖誕禮物打開了！":"🎀 綁帶解開啦，禮物打開了！";
-  tone(392,0,.15,"triangle",.14);tone(494,.12,.15,"triangle",.14);tone(587,.24,.18,"triangle",.14);
-  if(isXmas()){melodicBell(1568,.08,.13,.45);melodicBell(2093,.28,.13,.45);melodicBell(2637,.5,.12,.5)}
-  sndDraw();
-  var owned=ownedCount(),complete=remainingPhotos()===0;
-  confetti(complete?220:(isXmas()?150:110));
-  /* 照片一張張從盒子裡跳出來（照片上不疊文字，新照片只在角落標 NEW） */
-  var layer=$("popLayer"),stageW=stage.clientWidth||340;
+  return {count:count,results:results};
+}
+/* 照片一張張跳出來（照片上不疊文字，新照片只在角落標 NEW） */
+function popResults(layer,stage,results){
+  var count=results.length,stageW=stage.clientWidth||340;
   var cols=count===1?1:Math.min(count,5),rows=Math.ceil(count/cols);
   var popW=count===1?188:Math.min(88,Math.floor((stageW-24)/cols)-8);
   var gapX=popW+10,gapY=popW*4/3+12;
@@ -6781,8 +7051,130 @@ function openGift(){
     },330+i*150);
   });
   setTimeout(function(){showDrawResult(results)},330+count*150+820);
+}
+function openGift(){
+  if(unboxOpened)return;
+  var drawn=performDraw();
+  if(!drawn)return;
+  var count=drawn.count,results=drawn.results;
+  var stage=$("giftStage");
+  /* 拉滿的瞬間：圈圈全縮完，整條繩順著拉的方向滑掉，盒蓋飛開 */
+  pullState.p=1;renderBow();
+  stage.style.setProperty("--slip-x",(pullState.side*150+pullState.dx*.3)+"px");
+  stage.style.setProperty("--slip-y",(125+Math.max(0,pullState.dy)*.25)+"px");
+  stage.style.setProperty("--slip-rot",(pullState.side*42)+"deg");
+  $("giftBow").style.transform="";$("giftLid").style.transform="";
+  stage.classList.remove("dragging");
+  stage.classList.add("opened");
+  updateDrawButtons(); /* 拆開後先鎖住張數選擇，展示完再選下一個 */
+  $("unboxHint").innerHTML="🎄 綁帶解開啦，聖誕禮物打開了！";
+  tone(392,0,.15,"triangle",.14);tone(494,.12,.15,"triangle",.14);tone(587,.24,.18,"triangle",.14);
+  if(isXmas()){melodicBell(1568,.08,.13,.45);melodicBell(2093,.28,.13,.45);melodicBell(2637,.5,.12,.5)}
+  sndDraw();
+  var owned=ownedCount(),complete=remainingPhotos()===0;
+  confetti(complete?220:(isXmas()?150:110));
+  popResults($("popLayer"),stage,results);
   renderStats();renderCollection();
 }
+
+/* ---------- 💙 撕小卡包（平時版抽卡；禮物盒是聖誕限定） ----------
+   沿著上方封條往右滑撕開，撕開進度跟著手指走；點一下卡包也會自己撕開，
+   不會卡住。沒撕完放開會彈回去。扣次數／抽照片／存檔跟禮物盒共用 performDraw。 */
+var packDrag=null,packAnimId=null,lastTearTick=0;
+function setTear(p){
+  p=Math.max(0,Math.min(1,p));
+  $("packStage").style.setProperty("--tear",Math.round(p*1000)/10);
+  var m=Math.floor(p*4);
+  if(m>lastTearTick&&m<4)noiseHit(0,.07,.1,3400+m*500); /* 撕紙的沙沙聲 */
+  if(m>lastTearTick)lastTearTick=m;
+  return p;
+}
+function cancelPackAnim(){if(packAnimId!==null){cancelAnimationFrame(packAnimId);packAnimId=null}}
+function animateTear(toP,dur,onDone){
+  cancelPackAnim();
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)dur=Math.min(dur,90);
+  var stage=$("packStage"),fromP=parseFloat(stage.style.getPropertyValue("--tear"))/100||0,t0=null;
+  function frame(ts){
+    if(t0===null)t0=ts;
+    var t=Math.min(1,(ts-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    setTear(fromP+(toP-fromP)*e);
+    if(t<1){packAnimId=requestAnimationFrame(frame)}
+    else{packAnimId=null;setTear(toP);if(onDone)onDone()}
+  }
+  packAnimId=requestAnimationFrame(frame);
+}
+function resetPack(){
+  packDrag=null;lastTearTick=0;cancelPackAnim();
+  var stage=$("packStage");
+  if(!stage)return;
+  stage.classList.remove("opened","dragging");
+  stage.style.setProperty("--tear",0);
+  $("packPopLayer").innerHTML="";
+}
+function autoTear(){
+  if(unboxOpened||unboxAnimating)return;
+  if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先去賺一點 🎴");return}
+  unboxAnimating=true;lastTearTick=0;
+  animateTear(1,560,function(){unboxAnimating=false;openPack()});
+}
+(function(){
+  var stage=$("packStage");
+  if(!stage)return;
+  stage.addEventListener("pointerdown",function(e){
+    if(unboxOpened||unboxAnimating||isXmas())return;
+    e.preventDefault();
+    if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先去賺一點 🎴");return}
+    cancelPackAnim();lastTearTick=0;
+    packDrag={x:e.clientX,y:e.clientY,dx:0,dy:0,id:e.pointerId};
+    stage.classList.add("dragging");
+    try{stage.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!packDrag||unboxOpened||e.pointerId!==packDrag.id)return;
+    packDrag.dx=e.clientX-packDrag.x;
+    packDrag.dy=e.clientY-packDrag.y;
+    /* 沿封條往右滑為主，斜右下也算；往左滑不算 */
+    var raw=Math.max(packDrag.dx,packDrag.dx*.8+packDrag.dy*.45);
+    var need=Math.max(150,stage.clientWidth*.42);
+    var p=setTear(raw/need);
+    if(p>=1){packDrag=null;stage.classList.remove("dragging");openPack()}
+  });
+  function endPackDrag(e){
+    if(!packDrag||e.pointerId!==packDrag.id)return;
+    var dist=Math.sqrt(packDrag.dx*packDrag.dx+packDrag.dy*packDrag.dy);
+    packDrag=null;
+    stage.classList.remove("dragging");
+    if(unboxOpened)return;
+    if(dist<14){autoTear();return} /* 點一下卡包：自己撕開，避免卡住 */
+    lastTearTick=0;
+    animateTear(0,520,null); /* 沒撕完放開：封條彈回去 */
+  }
+  stage.addEventListener("pointerup",endPackDrag);
+  stage.addEventListener("pointercancel",endPackDrag);
+  stage.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();autoTear()}
+  });
+})();
+function openPack(){
+  if(unboxOpened||isXmas())return;
+  var drawn=performDraw();
+  if(!drawn)return;
+  var count=drawn.count,results=drawn.results;
+  var stage=$("packStage");
+  setTear(1);
+  stage.classList.remove("dragging");
+  stage.classList.add("opened");
+  updateDrawButtons(); /* 撕開後先鎖住張數選擇，展示完再選下一包 */
+  $("unboxHint").innerHTML="💙 撕開啦，小卡出來了！";
+  noiseHit(0,.38,.2,3000);noiseHit(.07,.32,.13,1700); /* 撕開封條的聲音 */
+  tone(392,0,.15,"triangle",.14);tone(494,.12,.15,"triangle",.14);tone(587,.24,.18,"triangle",.14);
+  sndDraw();
+  var complete=remainingPhotos()===0;
+  confetti(complete?220:110);
+  popResults($("packPopLayer"),stage,results);
+  renderStats();renderCollection();
+}
+
 function showDrawResult(results){
   var owned=ownedCount(),complete=remainingPhotos()===0;
   var newCount=results.filter(function(r){return r.isNew}).length;
@@ -6798,7 +7190,7 @@ function showDrawResult(results){
       '<div class="cap"><div class="nm">'+photoNo(r.n)+'</div>'+
       '<div class="ds">圖庫 '+owned+' / '+TOTAL_LABEL+' 張'+(complete?"，全集滿了！":"")+'</div></div>';
     $("resultTitle").textContent=complete&&r.isNew?"🎊 全集滿了！！":
-      r.isNew?(isXmas()?"🎄 聖誕禮物開出新照片！":"✨ 新照片，圖庫亮起來了！"):(isXmas()?"🎁 禮物盒開出照片了！":"🎴 抽到照片了！");
+      r.isNew?(isXmas()?"🎄 聖誕禮物開出新照片！":"💙 撕出新照片，圖庫亮起來了！"):(isXmas()?"🎁 禮物盒開出照片了！":"🎴 小卡包撕出照片了！");
     $("resultText").textContent=complete?
       playerName+" 太厲害了，能抽的照片全集滿，圖庫完成，真愛認證。":
       (isXmas()?"從禮物盒抽到 ":"抽到 ")+photoNo(r.n)+"，圖庫裡亮起來了，也存好了。現在 "+owned+" / "+TOTAL_LABEL+" 張，還剩 "+remainingPhotos()+" 張，抽卡剩 "+tickets+" 次。";
@@ -6823,14 +7215,14 @@ function showDrawResult(results){
       grid.appendChild(cell);
     });
     $("resultTitle").textContent=complete?"🎊 全集滿了！！":
-      (isXmas()?"🎁 聖誕":"🎁 ")+label+"拆完了！"+(newCount?"新照片 "+newCount+" 張！":"");
+      (isXmas()?"🎁 聖誕"+label+"拆完了！":"💙 "+label+"撕完了！")+(newCount?"新照片 "+newCount+" 張！":"");
     $("resultText").textContent=complete?
       playerName+" 太厲害了，能抽的照片全集滿，圖庫完成，真愛認證。":
       label+"抽到 "+results.map(function(r){return photoNo(r.n)}).join("、")+
       "，都亮起來存好了，點照片可以放大。現在 "+owned+" / "+TOTAL_LABEL+" 張，還剩 "+remainingPhotos()+" 張，抽卡剩 "+tickets+" 次。";
     show("resultView");
   }
-  $("againBtn").textContent=tickets>0?"🎁 再拆一個（還有 "+tickets+" 次）":"去賺抽卡";
+  $("againBtn").textContent=tickets>0?(isXmas()?"🎁 再拆一個（還有 "+tickets+" 次）":"💙 再撕一包（還有 "+tickets+" 次）"):"去賺抽卡";
   renderStats();renderCollection();
   $("stage").scrollIntoView({block:"start"});
 }
@@ -6913,7 +7305,7 @@ function renderCollection(){
   galleryShown=0;
   if(!galleryList.length){
     grid.innerHTML='<p style="color:var(--sub);font-weight:700;grid-column:1/-1;text-align:center;padding:24px 0">'+
-      (galleryFilter==="owned"?"還沒抽到照片，先賺抽卡拆禮物盒吧。":"全部收集完了，圖庫完成！🎊")+"</p>";
+      (galleryFilter==="owned"?(isXmas()?"還沒抽到照片，先賺抽卡拆禮物盒吧。":"還沒抽到照片，先賺抽卡撕小卡包吧。"):"全部收集完了，圖庫完成！🎊")+"</p>";
     var moreBtn=$("collMoreBtn");if(moreBtn)moreBtn.classList.add("hidden");
   }else appendGalleryCells();
   var ownedAll=ownedCount(),leftAll=remainingPhotos();
@@ -7101,6 +7493,8 @@ function applyXmas(on){
   }
   syncSoundButtons();
   if(currentKey){renderStats();renderCollection()}
+  if(!unboxOpened){try{resetGift();updateDrawButtons();updateDrawHint()}catch(e){}}
+  try{$("arena").setAttribute("aria-label",on?"接禮物遊戲區，左右移動聖誕靴接禮物":"接餅乾遊戲區，左右移動垃圾桶接餅乾")}catch(e){}
   try{drawJump()}catch(e){}
 }
 applyXmas(isXmasDate());
@@ -7144,7 +7538,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v44";
+  var OFFLINE_CACHE="zb1-offline-v45";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
@@ -7184,7 +7578,7 @@ document.addEventListener("visibilitychange",function(){
   /* ----- 圖片抓不到時：先從快取換上，真的沒有才顯示佔位 ----- */
   var placeholder="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">'+
-    '<rect width="300" height="400" fill="#ffe9f1"/>'+
+    '<rect width="300" height="400" fill="#e1ecff"/>'+
     '<text x="150" y="185" font-size="72" text-anchor="middle">🎁</text>'+
     '<text x="150" y="245" font-size="21" font-weight="bold" fill="#8a5a76" text-anchor="middle">這張還沒存到手機</text>'+
     '<text x="150" y="282" font-size="19" fill="#8a5a76" text-anchor="middle">連上網路就有了</text></svg>');
