@@ -543,7 +543,7 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-u
   font-size:15px;text-align:left;box-shadow:var(--shadow)}
 .save-warn.show{display:block}
 html.xmas .save-warn{background:#4a3205;color:#ffe9b8;border-color:#d9a441}
-/* ===== 🎄 聖誕限定主題（2026-12-14 ～ 12-25，JS 依裝置本地日期自動開關） =====
+/* ===== 🎄 聖誕限定主題（每年 12-15 ～ 12-25，JS 依裝置本地日期自動開關） =====
    整個遊戲聖誕化：深綠夜空＋飄雪＋紅綠金，像聖誕打磚塊的氛圍。
    只換外觀與音樂，玩法／存檔／密碼完全不動；12-26 起 html 不再有 .xmas，自動變回平常版。
    所有裝飾層 pointer-events:none，永遠不攔截觸控。 */
@@ -1134,10 +1134,10 @@ html.xmas .hole .hole-lip{
 }
 </style>
 <script>
-/* 聖誕限定：2026-12-14 ～ 12-25（含 25 日全天）依裝置本地日期自動套用，12-26 起自動恢復。
+/* 聖誕限定：每年 12-15 ～ 12-25（含 25 日全天）依裝置本地日期自動套用，12-26 起自動恢復平常版。
    在 <head> 先判斷，避免先閃一下平常主題再變聖誕版。 */
 (function(){var n=new Date();
-  if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=14&&n.getDate()<=25)
+  if(n.getMonth()===11&&n.getDate()>=15&&n.getDate()<=25)
     document.documentElement.classList.add("xmas");
 })();
 </script>
@@ -1194,7 +1194,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 <button id="soundFab" aria-pressed="true" aria-label="音樂與音效總開關" title="音樂與音效總開關">🔊</button>
 <div class="wrap">
 
-  <!-- ===== 🎄 聖誕限定橫幅（只在 2026-12-14 ～ 12-25 顯示） ===== -->
+  <!-- ===== 🎄 聖誕限定橫幅（每年只在 12-15 ～ 12-25 顯示） ===== -->
   <div id="xmasBanner" role="note">
     <div class="xb-title">🎄 聖誕限定 · Merry Christmas</div>
     <div class="xb-sub" id="xmasCountdown">到 12/25 而已，聖誕節過完就變回平常的</div>
@@ -6959,14 +6959,14 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){$("modal").classList.remove("show");$("confirmModal").classList.remove("show");closePwModal()}
 });
 
-/* ---------- 🎄 聖誕限定主題（2026-12-14 ～ 12-25，含 25 日全天） ----------
+/* ---------- 🎄 聖誕限定主題（每年 12-15 ～ 12-25，含 25 日全天） ----------
    依玩家裝置本地日期判斷：期間內自動套用，12-26 起自動變回平常主題，不用手動切換。
    整個遊戲聖誕化（夜空、飄雪、裝飾、小遊戲造型、禮物盒、聖誕音樂），玩法、題庫、密碼、存檔、備份全部不變。
    雪花畫在 pointer-events:none 的畫布上，z-index 在小遊戲全螢幕層之上、彩帶之下：
    小遊戲進行中雪繼續飄，但永遠攔不到觸控。 */
 function isXmasDate(){
   var n=new Date();
-  return n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=14&&n.getDate()<=25;
+  return n.getMonth()===11&&n.getDate()>=15&&n.getDate()<=25;
 }
 var xmasOn=false,xmasOriginals=null;
 function xmasSwapTargets(){
@@ -7144,7 +7144,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v43";
+  var OFFLINE_CACHE="zb1-offline-v44";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
