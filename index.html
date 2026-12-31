@@ -5968,7 +5968,7 @@ function flipCard(card){
 bindTap($("memStartBtn"),function(){if(replayGuarded())return;this.blur();startMemory()});
 
 /* ---------- 小遊戲：餅乾跳跳 ---------- */
-var jump={playing:false,paused:false,started:false,score:0,y:0,vy:0,pipes:[],raf:null,lastTs:0,w:640,h:360,dead:false,settled:true,pipeSeq:0};
+var jump={playing:false,paused:false,started:false,score:0,y:0,vy:0,pipes:[],raf:null,lastTs:0,w:640,h:360,dead:false,settled:true,pipeSeq:0,petals:[],petalAcc:0};
 var JUMP_GRAVITY=880,JUMP_FLAP=-295,JUMP_SPEED=132,JUMP_GAP=150,JUMP_PIPE_W=62,JUMP_R=16;
 /* 聖誕素材：雪橇是使用者提供的圖去背版，雪人是自己畫的 SVG（snowmanSVG）
    轉成圖片給 canvas 用，不用外部圖片；主角麋鹿是 canvas 直接畫的 */
@@ -6010,6 +6010,7 @@ function resetJumpScene(){
   $("jumpCanvas").style.height="";
   jumpCanvasSize();
   jump.score=0;jump.y=jump.h/2;jump.vy=0;jump.started=false;jump.dead=false;jump.settled=true;jump.paused=false;jump.pipeSeq=0;
+  jump.petals=[];jump.petalAcc=0;
   jump.pipes=[{x:jump.w+90,gap:jumpPipeGapCenter(null),passed:false,kind:jump.pipeSeq++%2}];
   updateJumpHud();
   $("jumpResult").classList.add("hidden");
@@ -6284,40 +6285,79 @@ function makeBlueRoseSprite(){
 
 /* 🍪 騎著藍色 🌹 像騎掃把飛：
    🌹 逆時針轉約 80°，花朵在後左邊當掃把尾、花莖往前右伸當掃把柄，
-   🍪 原本的 emoji 坐在花莖上。scale=1 時約 110px 寬、餅乾 37px，
-   跟現在遊戲主角一樣大，判定不用改。 */
+   🍪 原本的 emoji 坐在花莖上。2026-12-31 使用者說花太大了，
+   整體縮約三成（約 78px 寬、玫瑰 58px），餅乾只微縮到 34px 保持清楚；
+   判定（JUMP_R）不變，只改外觀。 */
 function drawEmojiRoseHero(ctx){
   var sp=makeBlueRoseSprite();
   ctx.save();
-  /* 小花瓣尾跡 */
-  for(var i=0;i<4;i++){
-    ctx.save();ctx.globalAlpha=.5-i*.11;
-    ctx.translate(-52-i*10,14+Math.sin(i*1.5)*4+i*2);ctx.rotate(.6+i*.7);
-    ctx.fillStyle=i%2?"#7fb0ff":"#3565c9";
-    ctx.beginPath();ctx.ellipse(0,0,5.5,3.2,0,0,Math.PI*2);ctx.fill();ctx.restore();
-  }
   ctx.globalAlpha=1;
   /* 藍色 🌹：轉 -80° 後花在左後當掃把尾。emoji 本身花莖短，
      再補一根往前伸的綠花莖當掃把柄，餅乾坐在花莖上才像騎掃把 */
-  ctx.strokeStyle="#2e8b47";ctx.lineWidth=6;ctx.lineCap="round";
-  ctx.beginPath();ctx.moveTo(-26,14);ctx.quadraticCurveTo(16,8,50,0);ctx.stroke();
-  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(-12,10);ctx.quadraticCurveTo(16,6,47,-1.5);ctx.stroke();
-  var roseH=84,roseW=roseH*sp.width/sp.height;
+  ctx.strokeStyle="#2e8b47";ctx.lineWidth=4.2;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-18,10);ctx.quadraticCurveTo(11,6,35,0);ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(-8,7);ctx.quadraticCurveTo(11,4,33,-1);ctx.stroke();
+  var roseH=58,roseW=roseH*sp.width/sp.height;
   ctx.save();
-  ctx.translate(-20,8);
+  ctx.translate(-14,6);
   ctx.rotate(-80*Math.PI/180);
   ctx.drawImage(sp,-roseW/2,-roseH/2,roseW,roseH);
   ctx.restore();
   /* 花莖上的小葉子 */
-  ctx.save();ctx.translate(30,4);ctx.rotate(-.5);
-  ctx.fillStyle="#43a05f";ctx.beginPath();ctx.ellipse(7,0,8,3.6,0,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.translate(21,3);ctx.rotate(-.5);
+  ctx.fillStyle="#43a05f";ctx.beginPath();ctx.ellipse(5,0,5.6,2.5,0,0,Math.PI*2);ctx.fill();
   ctx.restore();
   /* 🍪 本人，坐在花莖上（畫 emoji 前 fillStyle 設回純色，避免被染色） */
   ctx.fillStyle="#000";ctx.globalAlpha=1;
-  ctx.font="37px serif";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText("🍪",14,-14);
+  ctx.font="34px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("🍪",10,-10);
   ctx.restore();
+}
+/* 藍玫瑰花瓣拖尾（平時版限定）：飛的時候花瓣從花朵後方持續飄出，
+   往後、往下飄，邊轉邊淡出。粒子上限 70，不擋柱子（畫在柱子底下）。 */
+var JUMP_PETAL_COLORS=["#2f5fd0","#4a7de0","#7fb0ff","#a9c8ff","#3565c9"];
+function updateJumpPetals(dt){
+  if(isXmas()){jump.petals.length=0;return}
+  var cx=Math.max(64,jump.w*.28);
+  jump.petalAcc+=dt;
+  var interval=jump.started?.035:.12;
+  while(jump.petalAcc>=interval){
+    jump.petalAcc-=interval;
+    if(jump.petals.length<70){
+      jump.petals.push({
+        x:cx-32+Math.random()*10-5,y:jump.y+2+Math.random()*14-7,
+        vx:-(62+Math.random()*55),vy:8+Math.random()*38,
+        rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*7,
+        size:5+Math.random()*4.5,life:0,max:1.1+Math.random()*.5,
+        sway:Math.random()*Math.PI*2,
+        color:JUMP_PETAL_COLORS[(Math.random()*JUMP_PETAL_COLORS.length)|0]
+      });
+    }
+  }
+  for(var i=jump.petals.length-1;i>=0;i--){
+    var p=jump.petals[i];p.life+=dt;
+    if(p.life>=p.max){jump.petals.splice(i,1);continue}
+    p.sway+=dt*5;
+    p.x+=p.vx*dt;p.y+=(p.vy+Math.sin(p.sway)*16)*dt;p.rot+=p.vr*dt;
+  }
+}
+function drawJumpPetals(ctx){
+  for(var i=0;i<jump.petals.length;i++){
+    var p=jump.petals[i],t=p.life/p.max;
+    ctx.save();
+    ctx.globalAlpha=.95*(1-t);
+    ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.moveTo(0,-p.size);
+    ctx.quadraticCurveTo(p.size*.85,-p.size*.25,0,p.size);
+    ctx.quadraticCurveTo(-p.size*.85,-p.size*.25,0,-p.size);
+    ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=.7;ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha=1;
 }
 function drawJump(){
   var c=$("jumpCanvas"),ctx=c.getContext("2d");
@@ -6367,6 +6407,7 @@ function drawJump(){
     ctx.fillText("☁️",w*.16,44);ctx.fillText("☁️",w*.58,32);ctx.fillText("☁️",w*.86,58);
     ctx.globalAlpha=1;
   }
+  if(!xmasSky)drawJumpPetals(ctx); /* 花瓣拖尾在柱子底下，不擋柱子 */
   jump.pipes.forEach(function(p){
     var topH=p.gap-JUMP_GAP/2,botY=p.gap+JUMP_GAP/2;
     drawJumpPipe(ctx,p.x,-4,JUMP_PIPE_W,topH+4,true,p.kind);
@@ -6441,6 +6482,7 @@ function jumpLoop(ts){
   }else{
     jump.y=jump.h/2+Math.sin(ts/280)*7;
   }
+  updateJumpPetals(dt);
   drawJump();
   jump.raf=requestAnimationFrame(jumpLoop);
 }
@@ -6474,6 +6516,7 @@ function loseJump(){
   if(jump.dead)return;
   guardNav();
   jump.dead=true;
+  jump.petals=[];jump.petalAcc=0;
   drawJump();
   if(jump.raf)cancelAnimationFrame(jump.raf);
   jump.raf=null;jump.playing=false;jump.paused=false;
@@ -7652,7 +7695,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v47";
+  var OFFLINE_CACHE="zb1-offline-v48";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
