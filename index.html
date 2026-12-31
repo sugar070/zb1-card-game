@@ -641,6 +641,31 @@ html.xmas .pack-stage{display:none}
   border-radius:50%;background:radial-gradient(ellipse,rgba(10,30,80,.4),transparent 70%);pointer-events:none}
 .pack{position:absolute;left:50%;bottom:46px;width:min(262px,68vw);aspect-ratio:3/4.05;z-index:2;
   transform:translateX(-50%) rotate(calc(var(--tear)*.018deg))}
+/* 整包包著透明塑膠膜：多道斜反光＋鏡面亮點＋邊角皺褶＋左右熱封壓紋 */
+.pack::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:16px;
+  background:
+    /* 左右熱封邊：細密壓紋條 */
+    repeating-linear-gradient(180deg,rgba(255,255,255,.42) 0 3px,rgba(20,45,110,.20) 3px 6px) left top/11px 100% no-repeat,
+    repeating-linear-gradient(180deg,rgba(255,255,255,.42) 0 3px,rgba(20,45,110,.20) 3px 6px) right top/11px 100% no-repeat,
+    linear-gradient(90deg,rgba(255,255,255,.34),transparent 9%,transparent 91%,rgba(255,255,255,.34)),
+    /* 邊角皺褶高光：四角放射細紋 */
+    conic-gradient(from 210deg at 4% 3%,transparent 0deg,rgba(255,255,255,.55) 6deg,transparent 12deg,rgba(255,255,255,.38) 20deg,transparent 30deg,rgba(255,255,255,.28) 40deg,transparent 55deg),
+    conic-gradient(from 120deg at 96% 3%,transparent 0deg,rgba(255,255,255,.5) 7deg,transparent 14deg,rgba(255,255,255,.34) 24deg,transparent 38deg),
+    conic-gradient(from 300deg at 4% 97%,transparent 0deg,rgba(255,255,255,.42) 8deg,transparent 16deg,rgba(255,255,255,.26) 28deg,transparent 44deg),
+    conic-gradient(from 30deg at 96% 97%,transparent 0deg,rgba(255,255,255,.46) 7deg,transparent 15deg,rgba(255,255,255,.3) 26deg,transparent 42deg),
+    /* 膜面細皺折：幾道不規則斜細紋 */
+    linear-gradient(63deg,transparent 30%,rgba(255,255,255,.20) 31%,transparent 32.5%),
+    linear-gradient(118deg,transparent 64%,rgba(255,255,255,.16) 65%,transparent 66.5%),
+    linear-gradient(95deg,transparent 44%,rgba(255,255,255,.12) 45%,transparent 46%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 18px rgba(255,255,255,.14)}
+.pack::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:16px;
+  background:
+    radial-gradient(ellipse 46% 20% at 24% 6%,rgba(255,255,255,.62),transparent 70%),
+    linear-gradient(112deg,transparent 12%,rgba(255,255,255,.20) 20%,rgba(255,255,255,.66) 29%,rgba(255,255,255,.10) 38%,transparent 47%),
+    linear-gradient(112deg,transparent 50%,rgba(255,255,255,.34) 58%,transparent 66%),
+    linear-gradient(112deg,transparent 70%,rgba(255,255,255,.44) 79%,rgba(255,255,255,.06) 87%,transparent 94%),
+    linear-gradient(180deg,rgba(255,255,255,.30),transparent 20%,transparent 80%,rgba(255,255,255,.16));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),inset 12px 0 24px rgba(255,255,255,.18),inset -14px 0 26px rgba(8,20,60,.20),inset 0 -16px 26px rgba(8,20,60,.14)}
 .pack-body{position:absolute;inset:0;z-index:2;border-radius:16px;overflow:hidden;color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
   background:
@@ -649,9 +674,12 @@ html.xmas .pack-stage{display:none}
     linear-gradient(160deg,#5b8fe0,#3565c9 42%,#1e3f8f 82%);
   border:3px solid rgba(219,234,254,.85);
   box-shadow:0 24px 48px rgba(10,30,80,.42),inset 0 -20px 34px rgba(8,20,60,.35),inset 0 14px 24px rgba(255,255,255,.18)}
-/* 卡包上下壓邊（封口鋸齒感） */
+/* 卡包上下熱封壓邊 */
 .pack-body::before,.pack-body::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:3;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 7px,rgba(10,30,80,.22) 7px 14px)}
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 45%,rgba(10,30,80,.28)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.46) 0 4px,rgba(10,30,80,.30) 4px 8px);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8),inset 0 -1px 2px rgba(10,30,80,.4)}
 .pack-body::before{top:0}.pack-body::after{bottom:0}
 .pack-rose{font-size:84px;line-height:1.05;
   filter:hue-rotate(222deg) saturate(1.3) drop-shadow(0 10px 20px rgba(8,20,60,.55))}
@@ -662,15 +690,67 @@ html.xmas .pack-stage{display:none}
 .pack-petals{font-size:19px;letter-spacing:.5em;filter:hue-rotate(222deg) saturate(1.25);opacity:.92}
 /* 上方撕開封條：沿虛線往右滑，撕開進度跟著手指走 */
 .pack-seal{position:absolute;left:-3%;right:-3%;top:26px;height:40px;z-index:4;border-radius:8px;
-  background:linear-gradient(180deg,#dbeafe,#9cc2ff);border:2px solid rgba(255,255,255,.9);
-  box-shadow:0 8px 18px rgba(10,30,80,.35);overflow:hidden}
+  background:
+    linear-gradient(112deg,transparent 14%,rgba(255,255,255,.75) 28%,rgba(255,255,255,.14) 40%,transparent 52%),
+    linear-gradient(112deg,transparent 62%,rgba(255,255,255,.5) 74%,transparent 86%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 3px,rgba(30,63,143,.10) 3px 6px),
+    linear-gradient(180deg,#f4faff,#c9e0ff 34%,#8fb9ff 62%,#5f93ec);
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 8px 18px rgba(10,30,80,.35),inset 0 3px 4px rgba(255,255,255,.95),inset 0 -8px 12px rgba(30,63,143,.34),inset 14px 0 18px rgba(255,255,255,.28),inset -14px 0 18px rgba(30,63,143,.22);overflow:hidden}
 .pack-seal::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:3px dashed #3565c9;opacity:.75}
 .seal-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;
   font-weight:900;font-size:15.5px;color:#1e3f8f;letter-spacing:.06em;white-space:nowrap;
   opacity:calc(1 - var(--tear)/55)}
 .seal-tear{position:absolute;left:0;top:0;bottom:0;width:calc(var(--tear)*1%);
-  background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(219,234,254,.55));
-  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 18%,calc(100% - 6px) 38%,100% 55%,calc(100% - 7px) 74%,100% 100%,0 100%)}
+  background:
+    linear-gradient(112deg,transparent 22%,rgba(190,220,255,.42) 36%,transparent 50%),
+    linear-gradient(112deg,transparent 58%,rgba(255,255,255,.30) 70%,transparent 82%),
+    linear-gradient(180deg,transparent 40%,rgba(235,245,255,.9) 46%,rgba(190,215,255,.75) 54%,transparent 60%),
+    linear-gradient(180deg,#081a3d,#2a52ad 42%,#122c66 72%,#081a3d);
+  box-shadow:inset 0 4px 6px rgba(0,0,0,.5),inset 0 -3px 5px rgba(160,200,255,.35);
+  border-right:3px solid rgba(235,246,255,.95);border-radius:0 6px 6px 0}
+
+/* 平滑塑膠封膜撕邊：撕過處上下兩道亮面平滑膜邊，中間是開口 */
+.tear-scar{position:absolute;left:0;top:50%;height:20px;width:calc(var(--tear)*1%);transform:translateY(-50%);z-index:2;pointer-events:none;border-radius:999px;
+  background:
+    linear-gradient(112deg,transparent 18%,rgba(255,255,255,.55) 32%,transparent 46%),
+    linear-gradient(112deg,transparent 60%,rgba(255,255,255,.42) 74%,transparent 88%),
+    linear-gradient(180deg,transparent 0 30%,rgba(255,255,255,.98) 30% 42%,rgba(159,196,255,.95) 42% 48%,#0d2450 48% 56%,rgba(207,228,255,.95) 56% 62%,rgba(255,255,255,.98) 62% 72%,transparent 72% 100%);
+  box-shadow:0 1px 3px rgba(10,30,80,.45),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(160,200,255,.8)}
+.tear-front{position:absolute;top:-22%;height:144%;width:22px;left:calc(var(--tear)*1% - 10px);z-index:3;pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 20%,rgba(255,255,255,.85) 42%,transparent 62%),
+    linear-gradient(90deg,rgba(210,235,255,.25),rgba(255,255,255,.88) 55%,rgba(170,205,255,.55));
+  border-radius:45% 55% 55% 45%/18% 50% 50% 18%;
+  filter:drop-shadow(2px 0 3px rgba(10,30,80,.55));opacity:calc(var(--tear)/8)}
+/* 撕開的封膜邊：上膜掀起捲曲、下膜微微外翻，半透明＋皺褶反光＋亮切邊 */
+.film-flap{position:absolute;left:-3%;width:calc(var(--tear)*1.06%);z-index:5;pointer-events:none;
+  opacity:calc(var(--tear)/16)}
+.film-flap.top{top:-6px;height:42px;transform-origin:left bottom;transform:rotate(-3.4deg) skewX(-10deg);
+  background:
+    linear-gradient(112deg,transparent 12%,rgba(255,255,255,.85) 26%,transparent 40%),
+    linear-gradient(112deg,transparent 48%,rgba(255,255,255,.6) 60%,transparent 72%),
+    linear-gradient(112deg,transparent 78%,rgba(255,255,255,.7) 88%,transparent 96%),
+    repeating-linear-gradient(96deg,rgba(255,255,255,.20) 0 3px,transparent 3px 9px),
+    linear-gradient(180deg,rgba(235,246,255,.28),rgba(175,212,255,.58) 58%,rgba(255,255,255,.92));
+  border-radius:18px 28px 999px 999px/26px 34px 18px 18px;
+  filter:drop-shadow(0 4px 5px rgba(10,30,80,.38))}
+.film-flap.bottom{top:60px;height:24px;transform-origin:left top;transform:rotate(1.6deg) skewX(6deg);
+  background:
+    linear-gradient(112deg,transparent 18%,rgba(255,255,255,.72) 34%,transparent 50%),
+    linear-gradient(112deg,transparent 64%,rgba(255,255,255,.55) 78%,transparent 90%),
+    repeating-linear-gradient(84deg,rgba(255,255,255,.16) 0 3px,transparent 3px 10px),
+    linear-gradient(0deg,rgba(235,246,255,.18),rgba(175,212,255,.5) 55%,rgba(255,255,255,.88));
+  border-radius:999px 999px 24px 16px/16px 16px 22px 18px;
+  filter:drop-shadow(0 3px 4px rgba(10,30,80,.30))}
+.pack-stage.opened .film-flap{opacity:0;transition:opacity .4s}
+/* 塑膠撕拉條：被拉開的條拱起捲著跟手指走，前端是拉頭；拉過處留兩道平滑封膜邊＋開口 */
+.tear-strip-svg{position:absolute;left:-3%;width:106%;top:-14px;height:96px;z-index:7;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 5px 7px rgba(10,30,80,.35))}
+.pack-stage.opened .tear-strip-svg{transform:translate(46px,-92px) rotate(-14deg);opacity:0;
+  transition:transform .65s cubic-bezier(.3,.7,.4,1),opacity .5s .1s}
+/* 撕完後卡包上緣留下平滑塑膠封膜撕邊（直線亮邊） */
+.pack-stage.opened .pack-body{clip-path:polygon(0% 12.1%,100% 12.1%,100% 100%,0 100%)}
 .pack-notch{position:absolute;top:40px;width:18px;height:18px;border-radius:50%;z-index:5;
   background:var(--bg);border:2px solid rgba(219,234,254,.9)}
 .pack-notch.left{left:-11px}.pack-notch.right{right:-11px}
@@ -1680,7 +1760,7 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <div class="pop-layer" id="popLayer" aria-hidden="true"></div>
         </div>
         <div class="pack-stage" id="packStage" role="button" tabindex="0"
-             aria-label="藍玫瑰小卡包：沿著上面那條撕開線往右滑撕開，或點一下卡包撕開">
+             aria-label="藍玫瑰小卡包：拉著上面那條塑膠條往右滑撕開，或點一下卡包撕開">
           <div class="pack-glow" aria-hidden="true"></div>
           <div class="pack-shadow" aria-hidden="true"></div>
           <div class="pack" aria-hidden="true">
@@ -1693,7 +1773,25 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
                 <div class="pack-sub" id="packSub">裡面有 1 張小卡</div>
               </div>
             </div>
-            <div class="pack-seal"><span class="seal-tear"></span><span class="seal-text">✂ 沿著這條線撕開 →</span></div>
+            <div class="pack-seal"><span class="seal-tear"></span><span class="tear-scar"></span><span class="tear-front"></span><span class="seal-text">拉著塑膠條往右撕 →</span></div>
+            <span class="film-flap top" aria-hidden="true"></span><span class="film-flap bottom" aria-hidden="true"></span>
+            <svg class="tear-strip-svg" viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="stripGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#e3f0ff"/>
+                <stop offset=".45" stop-color="#9cc6ff"/><stop offset=".72" stop-color="#4f86e8"/>
+                <stop offset=".9" stop-color="#2f5fc4"/><stop offset="1" stop-color="#bcd8ff"/>
+              </linearGradient></defs>
+              <path id="tearStripShadow" fill="none" stroke="rgba(10,30,80,.30)" stroke-width="15" stroke-linecap="round" transform="translate(0 5)"/>
+              <path id="tearStripEdge" fill="none" stroke="rgba(220,238,255,.55)" stroke-width="16.5" stroke-linecap="round"/>
+              <path id="tearStrip" fill="none" stroke="url(#stripGrad)" stroke-width="13" stroke-linecap="round"/>
+              <path id="tearStripShine" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="3.6" stroke-linecap="round"/>
+              <path id="tearStripShine2" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.8" stroke-linecap="round"/>
+              <g id="tearStripTab">
+                <rect x="-11" y="-16" width="22" height="32" rx="7" fill="url(#stripGrad)" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M-5 -9 V9 M0 -9 V9 M5 -9 V9" stroke="#1e3f8f" stroke-width="2.4" stroke-linecap="round" opacity=".55" fill="none"/>
+                <path d="M-8 -13 L3 -13 L-4 13 L-8 13 Z" fill="rgba(255,255,255,.45)"/>
+              </g>
+            </svg>
             <div class="pack-notch left"></div><div class="pack-notch right"></div>
           </div>
           <div class="pop-layer" id="packPopLayer" aria-hidden="true"></div>
@@ -7273,12 +7371,45 @@ function openGift(){
 /* ---------- 💙 撕小卡包（平時版抽卡；禮物盒是聖誕限定） ----------
    沿著上方封條往右滑撕開，撕開進度跟著手指走；點一下卡包也會自己撕開，
    不會卡住。沒撕完放開會彈回去。扣次數／抽照片／存檔跟禮物盒共用 performDraw。 */
-var packDrag=null,packAnimId=null,lastTearTick=0;
+var packDrag=null,packAnimId=null,lastTearTick=0,lastTearSoundP=0,tearSoundCount=0;
+/* 塑膠撕拉條形狀：拉過的條從左邊拱起捲著，拉頭跟著撕口（手指）走；
+   沒拉到的條還平貼在封口裡。座標對應 .tear-strip-svg 的 viewBox 280x96，
+   封口中心約 y=60。 */
+function updateTearStrip(p){
+  var strip=$("tearStrip");if(!strip)return;
+  var fx=10+260*p;                       /* 撕口/拉頭 x */
+  var lift=Math.min(42,6+p*52);          /* 拉越長，條拱越高 */
+  var peakY=60-lift;
+  var d;
+  if(p<.015){
+    d="M4 60 L"+fx.toFixed(1)+" 60";
+  }else{
+    var x1=Math.max(14,fx*.30),x2=Math.max(x1+16,fx*.72);
+    d="M4 60 C "+x1.toFixed(1)+" "+(peakY+6).toFixed(1)+", "+x2.toFixed(1)+" "+(peakY-4).toFixed(1)+", "+(fx-9).toFixed(1)+" "+(60-lift*.62).toFixed(1)
+     +" C "+(fx-2).toFixed(1)+" "+(60-lift*.34).toFixed(1)+", "+fx.toFixed(1)+" 52, "+fx.toFixed(1)+" 60";
+  }
+  strip.setAttribute("d",d);
+  var sh=$("tearStripShadow");if(sh)sh.setAttribute("d",d);
+  var shine=$("tearStripShine");
+  if(shine){shine.setAttribute("d",d);shine.setAttribute("transform","translate(0 -3.4)")}
+  var edge=$("tearStripEdge");if(edge)edge.setAttribute("d",d);
+  var shine2=$("tearStripShine2");
+  if(shine2){shine2.setAttribute("d",d);shine2.setAttribute("transform","translate(0 3.6)")}
+  var tab=$("tearStripTab");
+  if(tab)tab.setAttribute("transform","translate("+fx.toFixed(1)+" 60) rotate("+(p<.015?-6:-6-p*16).toFixed(1)+")");
+}
 function setTear(p){
   p=Math.max(0,Math.min(1,p));
   $("packStage").style.setProperty("--tear",Math.round(p*1000)/10);
+  updateTearStrip(p);
+  /* 撕裂沙沙聲跟著進度走：每推進約 4% 一小段撕塑膠條沙沙聲，頻率隨機變化像真的在撕 */
+  if(p>lastTearSoundP+.04&&p<1){
+    lastTearSoundP=p;tearSoundCount++;
+    noiseHit(0,.09,.085,2600+Math.random()*2600);
+    noiseHit(.03,.06,.05,1500+Math.random()*1400);
+  }
+  if(p<lastTearSoundP)lastTearSoundP=p;
   var m=Math.floor(p*4);
-  if(m>lastTearTick&&m<4)noiseHit(0,.07,.1,3400+m*500); /* 撕紙的沙沙聲 */
   if(m>lastTearTick)lastTearTick=m;
   return p;
 }
@@ -7311,11 +7442,11 @@ function advancePackCover(){
   try{localStorage.setItem("zb1-pack-cover",next)}catch(e){}
 }
 function resetPack(){
-  packDrag=null;lastTearTick=0;cancelPackAnim();
+  packDrag=null;lastTearTick=0;lastTearSoundP=0;cancelPackAnim();
   var stage=$("packStage");
   if(!stage)return;
   stage.classList.remove("opened","dragging");
-  stage.style.setProperty("--tear",0);
+  stage.style.setProperty("--tear",0);updateTearStrip(0);
   $("packPopLayer").innerHTML="";
   var pl=$("packPetalLayer");if(pl)pl.innerHTML="";
   applyPackCover();
@@ -7323,7 +7454,7 @@ function resetPack(){
 function autoTear(){
   if(unboxOpened||unboxAnimating)return;
   if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先去賺一點 🎴");return}
-  unboxAnimating=true;lastTearTick=0;
+  unboxAnimating=true;lastTearTick=0;lastTearSoundP=0;
   animateTear(1,560,function(){unboxAnimating=false;openPack()});
 }
 (function(){
@@ -7333,7 +7464,7 @@ function autoTear(){
     if(unboxOpened||unboxAnimating||isXmas())return;
     e.preventDefault();
     if(tickets<pendingDraw){toast("抽卡次數不夠，還差 "+(pendingDraw-tickets)+" 次，先去賺一點 🎴");return}
-    cancelPackAnim();lastTearTick=0;
+    cancelPackAnim();lastTearTick=0;lastTearSoundP=0;
     packDrag={x:e.clientX,y:e.clientY,dx:0,dy:0,id:e.pointerId};
     stage.classList.add("dragging");
     try{stage.setPointerCapture(e.pointerId)}catch(err){}
@@ -7412,7 +7543,7 @@ function openPack(){
   stage.classList.add("opened");
   updateDrawButtons(); /* 撕開後先鎖住張數選擇，展示完再選下一包 */
   $("unboxHint").innerHTML="💙 撕開啦，小卡出來了！";
-  noiseHit(0,.38,.2,3000);noiseHit(.07,.32,.13,1700); /* 撕開封條的聲音 */
+  noiseHit(0,.42,.22,3400);noiseHit(.05,.34,.15,1900);noiseHit(.13,.26,.1,1100);tearSoundCount++; /* 撕開封條的清脆撕裂聲 */
   tone(392,0,.15,"triangle",.14);tone(494,.12,.15,"triangle",.14);tone(587,.24,.18,"triangle",.14);
   sndDraw();
   var complete=remainingPhotos()===0;
@@ -7785,7 +7916,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v50";
+  var OFFLINE_CACHE="zb1-offline-v51";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
