@@ -84,6 +84,22 @@ button.who:hover{transform:translateY(-3px);border-color:var(--rose)}
   width:50px;height:50px;padding:0;background:var(--panel);color:var(--ink);
   border:2px solid var(--line);border-radius:50%;font-size:22px;line-height:1;box-shadow:var(--shadow)}
 html.xmas #soundFab{background:rgba(18,63,44,.94);border-color:rgba(255,209,102,.75);color:#fff8e7}
+#volumePanel{position:fixed;right:10px;top:calc(82px + env(safe-area-inset-top,0px));z-index:97;
+  width:min(300px,calc(100vw - 20px));background:var(--panel);color:var(--ink);
+  border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px 12px}
+#volumePanel.hidden{display:none}
+#volumePanel .vp-title{font-weight:900;font-size:16px;margin:0 0 10px}
+#volumePanel .vp-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+#volumePanel .vp-row label{flex:0 0 92px;font-weight:800;font-size:14.5px}
+#volumePanel .vp-row output{flex:0 0 38px;text-align:right;font-weight:800;font-size:14px;color:var(--sub)}
+#volumePanel input[type=range]{flex:1;min-width:0;height:36px;accent-color:var(--rose);cursor:pointer}
+#volumePanel .vp-foot{display:flex;gap:8px;margin-top:12px}
+#volumePanel .vp-foot button{flex:1;background:var(--chip);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:999px;padding:10px 8px;font-weight:800;font-size:14.5px;min-height:44px}
+html.xmas #volumePanel{background:#123f2c;border-color:rgba(255,209,102,.75);color:#fff8e7}
+html.xmas #volumePanel .vp-row output{color:#ffe9b8}
+html.xmas #volumePanel .vp-foot button{background:rgba(255,248,231,.14);color:#fff8e7;border-color:rgba(255,209,102,.6)}
+html.xmas #volumePanel input[type=range]{accent-color:#ffd166}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;margin:26px 0 8px}
 .hero h1{font-size:clamp(38px,7vw,64px);line-height:1.12;margin:0 0 6px;font-weight:900}
 .hero h1 .en{display:block;font-family:"Baloo 2",sans-serif;font-size:.4em;color:var(--rose);letter-spacing:.14em}
@@ -1400,7 +1416,13 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 <div id="petalLayer" aria-hidden="true"><span class="petal" style="left:4%;animation-delay:-2s;animation-duration:12s;transform:scale(1)"></span><span class="petal" style="left:13%;animation-delay:-7s;animation-duration:15s;transform:scale(0.7)"></span><span class="petal" style="left:22%;animation-delay:-4s;animation-duration:11s;transform:scale(1.2)"></span><span class="petal" style="left:31%;animation-delay:-9s;animation-duration:14s;transform:scale(0.8)"></span><span class="petal" style="left:42%;animation-delay:-1s;animation-duration:12.5s;transform:scale(0.9)"></span><span class="petal" style="left:53%;animation-delay:-6s;animation-duration:16s;transform:scale(0.65)"></span><span class="petal" style="left:62%;animation-delay:-3s;animation-duration:11.5s;transform:scale(1.1)"></span><span class="petal" style="left:71%;animation-delay:-8s;animation-duration:14.5s;transform:scale(0.75)"></span><span class="petal" style="left:80%;animation-delay:-5s;animation-duration:12s;transform:scale(0.95)"></span><span class="petal" style="left:88%;animation-delay:-10s;animation-duration:15.5s;transform:scale(0.7)"></span><span class="petal" style="left:95%;animation-delay:-2.5s;animation-duration:11s;transform:scale(1.15)"></span><span class="petal" style="left:8%;animation-delay:-11s;animation-duration:16.5s;transform:scale(0.6)"></span><span class="petal" style="left:67%;animation-delay:-12s;animation-duration:13s;transform:scale(0.85)"></span><span class="petal" style="left:36%;animation-delay:-13s;animation-duration:15s;transform:scale(0.7)"></span></div>
 <div id="xmasSky" aria-hidden="true"></div>
 <div id="xmasDecor"><div class="xd-sleigh"><img src="assets/xmas-sleigh.webp" alt="聖誕老人雪橇，點我爆禮物" title="點我爆禮物 🎁" draggable="false"></div><div class="xd-corner left"><span class="snowman-host burst-snowman" role="button" tabindex="0" aria-label="雪人，點我爆禮物" title="點我爆禮物 🎁"></span><span aria-hidden="true">🎄</span></div><div class="xd-corner right" aria-hidden="true">🎁🍬</div></div>
-<button id="soundFab" aria-pressed="true" aria-label="音樂與音效總開關" title="音樂與音效總開關">🔊</button>
+<button id="soundFab" aria-pressed="true" aria-haspopup="true" aria-expanded="false" aria-label="聲音設定" title="聲音設定">🔊</button>
+<div id="volumePanel" class="hidden" role="dialog" aria-label="聲音設定">
+  <p class="vp-title">🔊 聲音設定</p>
+  <div class="vp-row"><label for="musicVol">🎵 背景音樂</label><input id="musicVol" type="range" min="0" max="100" step="1" value="100"><output id="musicVolVal">100</output></div>
+  <div class="vp-row"><label for="sfxVol">🔔 遊戲音效</label><input id="sfxVol" type="range" min="0" max="100" step="1" value="100"><output id="sfxVolVal">100</output></div>
+  <div class="vp-foot"><button id="masterSoundBtn" aria-pressed="true">🔊 總開關：開</button><button id="volumeClose">關閉</button></div>
+</div>
 <div class="wrap">
 
   <!-- ===== 💙 藍玫瑰平時版橫幅（聖誕期間自動換成聖誕橫幅） ===== -->
@@ -4735,6 +4757,22 @@ $("backupConfirmYes").addEventListener("click",function(){
 
 /* ---------- sound ---------- */
 var soundOn=true,actx=null;
+/* 背景音樂／遊戲音效分開調：各一條 gain 通道，存 localStorage（獨立 key，不碰存檔） */
+var VOLUME_KEY="zb1-volume-v1";
+var volumes={music:100,sfx:100};
+try{
+  var savedVol=JSON.parse(localStorage.getItem(VOLUME_KEY)||"null");
+  if(savedVol){
+    if(typeof savedVol.music==="number")volumes.music=Math.max(0,Math.min(100,savedVol.music));
+    if(typeof savedVol.sfx==="number")volumes.sfx=Math.max(0,Math.min(100,savedVol.sfx));
+  }
+}catch(e){}
+function saveVolumes(){try{localStorage.setItem(VOLUME_KEY,JSON.stringify(volumes))}catch(e){}}
+var musicGain=null,sfxGain=null;
+function applyVolumes(){
+  if(musicGain)musicGain.gain.value=volumes.music/100;
+  if(sfxGain)sfxGain.gain.value=volumes.sfx/100;
+}
 function setPlaybackAudioSession(){
   /* 影片式播放模式：像看影片一樣，iPhone 靜音（鈴聲）開關不影響遊戲聲音，
      只由遊戲內的 🔊 總開關控制。Safari 16.4+ 支援，不支援的瀏覽器自動略過。 */
@@ -4798,15 +4836,23 @@ function ensureAudio(){
 }
 /* 主音量：整體放大並用壓縮器擋爆音，手機喇叭也聽得清楚 */
 var masterGain=null,noiseBuffer=null;
-function audioDestination(ctx){
-  if(masterGain&&masterGain.context===ctx)return masterGain;
-  try{
-    var comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=8;
-    comp.attack.value=.003;comp.release.value=.18;
-    masterGain=ctx.createGain();masterGain.gain.value=1.55;
-    masterGain.connect(comp);comp.connect(ctx.destination);
-  }catch(e){masterGain=ctx.destination}
+function audioDestination(ctx,channel){
+  /* channel="music" 走背景音樂音量，其餘走遊戲音效音量，兩條都進主音量。
+     未來平時版 BGM 也接 "music" 這條。 */
+  if(!masterGain||masterGain.context!==ctx){
+    try{
+      var comp=ctx.createDynamicsCompressor();
+      comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=8;
+      comp.attack.value=.003;comp.release.value=.18;
+      masterGain=ctx.createGain();masterGain.gain.value=1.55;
+      masterGain.connect(comp);comp.connect(ctx.destination);
+      musicGain=ctx.createGain();musicGain.connect(masterGain);
+      sfxGain=ctx.createGain();sfxGain.connect(masterGain);
+      applyVolumes();
+    }catch(e){masterGain=ctx.destination;musicGain=sfxGain=null}
+  }
+  if(channel==="music"&&musicGain)return musicGain;
+  if(sfxGain)return sfxGain;
   return masterGain;
 }
 function getNoiseBuffer(ctx){
@@ -4818,7 +4864,7 @@ function getNoiseBuffer(ctx){
   return noiseBuffer;
 }
 /* 鈴鐺的金屬敲擊聲：帶通噪聲短促爆發，是雪橇鈴「沙沙鈴鈴」的來源 */
-function noiseHitAt(when,dur,vol,freq){
+function noiseHitAt(when,dur,vol,freq,channel){
   if(!soundOn)return;
   var ctx=ensureAudio();if(!ctx)return;
   try{
@@ -4829,15 +4875,15 @@ function noiseHitAt(when,dur,vol,freq){
     var g=ctx.createGain();
     g.gain.setValueAtTime(vol,when);
     g.gain.exponentialRampToValueAtTime(.0008,when+dur);
-    src.connect(filter);filter.connect(g);g.connect(audioDestination(ctx));
+    src.connect(filter);filter.connect(g);g.connect(audioDestination(ctx,channel));
     src.start(when,Math.random()*.8);src.stop(when+dur+.02);
   }catch(e){}
 }
-function noiseHit(t0,dur,vol,freq){
+function noiseHit(t0,dur,vol,freq,channel){
   var ctx=ensureAudio();if(!ctx)return;
-  noiseHitAt(ctx.currentTime+t0,dur,vol,freq);
+  noiseHitAt(ctx.currentTime+t0,dur,vol,freq,channel);
 }
-function tone(f,t0,dur,type,vol){
+function tone(f,t0,dur,type,vol,channel){
   if(!soundOn)return;
   var ctx=ensureAudio();
   if(!ctx)return;
@@ -4847,10 +4893,10 @@ function tone(f,t0,dur,type,vol){
     g.gain.setValueAtTime(.0001,s);
     g.gain.linearRampToValueAtTime(vol||.18,s+.008);
     g.gain.exponentialRampToValueAtTime(.001,s+dur);
-    o.connect(g);g.connect(audioDestination(ctx));o.start(s);o.stop(s+dur+.02);
+    o.connect(g);g.connect(audioDestination(ctx,channel));o.start(s);o.stop(s+dur+.02);
   }catch(e){}
 }
-function toneSlide(f1,f2,t0,dur,type,vol){
+function toneSlide(f1,f2,t0,dur,type,vol,channel){
   if(!soundOn)return;
   var ctx=ensureAudio();
   if(!ctx)return;
@@ -4862,19 +4908,19 @@ function toneSlide(f1,f2,t0,dur,type,vol){
     g.gain.setValueAtTime(.0001,s);
     g.gain.linearRampToValueAtTime(vol||.2,s+.01);
     g.gain.exponentialRampToValueAtTime(.001,s+dur);
-    o.connect(g);g.connect(audioDestination(ctx));o.start(s);o.stop(s+dur+.02);
+    o.connect(g);g.connect(audioDestination(ctx,channel));o.start(s);o.stop(s+dur+.02);
   }catch(e){}
 }
 /* ===== 🎄 聖誕音色：雪橇鈴鐺（sleigh bells）當主音色 =====
    不是普通電子嗶嗶聲換音高：小鈴鐺的金屬泛音＋帶通噪聲敲擊，
    連續快速敲擊成「搖鈴」聲，旋律音用叮噹鈴（glockenspiel 式泛音）。 */
-function bellHit(f,t0,vol,dur){
+function bellHit(f,t0,vol,dur,channel){
   /* 一顆小雪橇鈴被敲到的聲音：高頻金屬泛音，衰減很快 */
   dur=dur||.11;
-  tone(f,t0,dur,"sine",vol);
-  tone(f*1.48,t0,dur*.72,"sine",vol*.55);
-  tone(f*2.76,t0,dur*.5,"sine",vol*.3);
-  noiseHit(t0,.045,vol*.55,7200);
+  tone(f,t0,dur,"sine",vol,channel);
+  tone(f*1.48,t0,dur*.72,"sine",vol*.55,channel);
+  tone(f*2.76,t0,dur*.5,"sine",vol*.3,channel);
+  noiseHit(t0,.045,vol*.55,7200,channel);
 }
 function sleighShake(t0,dur,vol){
   /* 搖鈴：一串快速敲擊，強弱交替、音高微抖，音量先 swell 再收 */
@@ -4985,7 +5031,7 @@ function musicNote(midi,when,dur,vol,type){
     g.gain.setValueAtTime(0,when);
     g.gain.linearRampToValueAtTime(vol,when+.015);
     g.gain.exponentialRampToValueAtTime(.0008,when+dur);
-    o.connect(g);g.connect(audioDestination(ctx));
+    o.connect(g);g.connect(audioDestination(ctx,"music"));
     o.start(when);o.stop(when+dur+.03);
   }catch(e){}
 }
@@ -5001,18 +5047,18 @@ function musicBell(midi,when,dur,vol){
       g.gain.setValueAtTime(0,when);
       g.gain.linearRampToValueAtTime(vol*part[1],when+.008);
       g.gain.exponentialRampToValueAtTime(.0008,when+d);
-      o.connect(g);g.connect(audioDestination(ctx));
+      o.connect(g);g.connect(audioDestination(ctx,"music"));
       o.start(when);o.stop(when+d+.03);
     }catch(e){}
   });
-  noiseHitAt(when,.035,vol*.16,6800);
+  noiseHitAt(when,.035,vol*.16,6800,"music");
 }
 function musicShake(when,vol){
   /* 背景搖鈴：每拍敲兩下小雪橇鈴，陪著旋律叮叮噹噹 */
   var ctx=actx;if(!ctx)return;
   var t0=when-ctx.currentTime;
-  bellHit(5200+Math.random()*1800,t0,vol,.09);
-  bellHit(5600+Math.random()*1800,t0+.2,vol*.65,.09);
+  bellHit(5200+Math.random()*1800,t0,vol,.09,"music");
+  bellHit(5600+Math.random()*1800,t0+.2,vol*.65,.09,"music");
 }
 function musicSchedule(){
   if(!actx||!soundOn||!isXmas())return;
@@ -5078,7 +5124,7 @@ function sndClick(btn){
     tone(880,0,.08,"sine",.11);
   }
 }
-var BTN_SOUND_EXCLUDE=".opt,.mem-card,.hole,#soundBtn,#soundFab,#pwEnter,#overlayPause,#pauseContinueBtn";
+var BTN_SOUND_EXCLUDE=".opt,.mem-card,.hole,#soundBtn,#soundFab,#masterSoundBtn,#volumeClose,#pwEnter,#overlayPause,#pauseContinueBtn";
 var lastBtnSoundEl=null,lastBtnSoundAt=0;
 function btnSoundTarget(e){
   if(!e.target||!e.target.closest)return null;
@@ -5118,7 +5164,9 @@ function syncSoundButtons(){
   if(b){b.textContent=soundBtnLabel();b.setAttribute("aria-pressed",soundOn)}
   var f=$("soundFab");
   if(f){f.textContent=soundOn?"🔊":"🔇";f.setAttribute("aria-pressed",soundOn);
-    f.setAttribute("aria-label",soundBtnLabel()+"（點按切換）")}
+    f.setAttribute("aria-label","聲音設定（"+soundBtnLabel()+"）")}
+  var m=$("masterSoundBtn");
+  if(m){m.textContent=soundOn?"🔊 總開關：開":"🔇 總開關：關";m.setAttribute("aria-pressed",soundOn)}
 }
 function toggleSound(){
   soundOn=!soundOn;
@@ -5127,8 +5175,42 @@ function toggleSound(){
   else{stopXmasMusic();stopSilentPlayback()}
 }
 $("soundBtn").addEventListener("click",toggleSound);
-$("soundFab").addEventListener("click",toggleSound);
+$("masterSoundBtn").addEventListener("click",toggleSound);
+/* 🔊 FAB 改開聲音設定面板：音樂／音效兩條滑桿，總開關在面板裡 */
+function syncVolumePanel(){
+  $("musicVol").value=volumes.music;$("musicVolVal").textContent=volumes.music;
+  $("sfxVol").value=volumes.sfx;$("sfxVolVal").textContent=volumes.sfx;
+}
+function setVolumePanel(open){
+  $("volumePanel").classList.toggle("hidden",!open);
+  $("soundFab").setAttribute("aria-expanded",open);
+  if(open)syncVolumePanel();
+}
+$("soundFab").addEventListener("click",function(){
+  setVolumePanel($("volumePanel").classList.contains("hidden"));
+});
+$("volumeClose").addEventListener("click",function(){setVolumePanel(false)});
+document.addEventListener("pointerdown",function(e){
+  var p=$("volumePanel");
+  if(p.classList.contains("hidden"))return;
+  if(e.target.closest&&!e.target.closest("#volumePanel")&&!e.target.closest("#soundFab"))
+    setVolumePanel(false);
+},true);
+$("musicVol").addEventListener("input",function(e){
+  volumes.music=+e.target.value;$("musicVolVal").textContent=volumes.music;
+  ensureAudio();audioDestination(actx,"music");applyVolumes();saveVolumes();
+});
+$("sfxVol").addEventListener("input",function(e){
+  volumes.sfx=+e.target.value;$("sfxVolVal").textContent=volumes.sfx;
+  ensureAudio();audioDestination(actx);applyVolumes();saveVolumes();
+});
+$("sfxVol").addEventListener("change",function(){if(soundOn)sndCorrect()});
+syncVolumePanel();
 syncSoundButtons();
+/* 測試用：讀兩條 gain 通道實際值 */
+window.__zb1Audio={volumes:function(){return{music:volumes.music,sfx:volumes.sfx}},
+  gains:function(){return{music:musicGain?musicGain.gain.value:null,sfx:sfxGain?sfxGain.gain.value:null}},
+  soundOn:function(){return soundOn}};
 
 /* ---------- confetti / toast ---------- */
 function confetti(n){
@@ -7695,7 +7777,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v48";
+  var OFFLINE_CACHE="zb1-offline-v49";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
