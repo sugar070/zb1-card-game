@@ -623,9 +623,9 @@ html:not(.xmas) .cell.locked .qm{font-size:0;
 html:not(.xmas) .cell.locked .qm::after{content:"🌹";font-size:34px;
   filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 4px 8px rgba(8,20,60,.5))}
 html:not(.xmas) .multi-cell{outline:1.5px solid rgba(91,143,224,.55)}
-/* 記憶翻牌牌背中央一朵藍玫瑰，一眼分得出還沒翻 */
-html:not(.xmas) .mem-card:not(.flipped)::after{content:"🌹";font-size:1.15em;line-height:1;
-  filter:hue-rotate(222deg) saturate(1.3) drop-shadow(0 4px 8px rgba(8,20,60,.5))}
+/* 記憶翻牌牌背中央只有一朵藍玫瑰（跟跳跳同一個 sprite，花藍莖葉綠），不要餅乾一起 */
+.mem-rose-back{height:84%;width:auto;max-width:88%;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 4px 8px rgba(8,20,60,.5))}
 /* ===== 💙 撕小卡包（平時版抽卡；禮物盒只在聖誕版出現） ===== */
 html:not(.xmas) .gift-stage{display:none}
 html.xmas .pack-stage{display:none}
@@ -5957,6 +5957,14 @@ var MEM_DIFFS={
   hard:{label:"困難",pairs:8,time:45,cols:4}
 };
 var mem={playing:false,open:[],matched:0,moves:0,timeLeft:50,timer:null,lock:false,diff:"normal",pairs:6};
+/* 平時版牌背只有藍玫瑰 🌹（makeBlueRoseSprite 花變藍、莖葉保持綠），不要餅乾一起；
+   聖誕版牌背維持 ❄️ 不動 */
+var memRoseBackURL=null;
+function setMemBack(card){
+  if(isXmas()){card.textContent="❄️";return;}
+  if(!memRoseBackURL)memRoseBackURL=makeBlueRoseSprite().toDataURL();
+  card.innerHTML='<img class="mem-rose-back" alt="" draggable="false" src="'+memRoseBackURL+'">';
+}
 function stopMemory(){
   if(mem.timer)clearInterval(mem.timer);
   mem.timer=null;mem.playing=false;mem.lock=false;mem.open=[];
@@ -6000,7 +6008,7 @@ function startMemory(){
   grid.className="mem-grid"+(cfg.cols===5?" cols5":cfg.pairs===8?" hard4":"");
   icons.forEach(function(icon){
     var b=document.createElement("button");
-    b.className="mem-card";b.textContent=isXmas()?"❄️":"🍪";
+    b.className="mem-card";setMemBack(b);
     b.setAttribute("aria-label","翻牌");
     b.dataset.icon=icon;
     b.addEventListener("click",function(){flipCard(b)});
@@ -6042,7 +6050,7 @@ function flipCard(card){
     mem.lock=true;
     setTimeout(function(){
       a.classList.remove("flipped");b.classList.remove("flipped");
-      a.textContent=isXmas()?"❄️":"🍪";b.textContent=isXmas()?"❄️":"🍪";
+      setMemBack(a);setMemBack(b);
       mem.lock=false;
     },680);
   }
@@ -6334,8 +6342,8 @@ function makeBlueRoseSprite(){
   if(blueRoseSprite)return blueRoseSprite;
   var S=512,off=document.createElement("canvas");off.width=S;off.height=S;
   var o=off.getContext("2d",{willReadFrequently:true});
-  o.font="400px serif";o.textAlign="center";o.textBaseline="middle";
-  o.fillText("🌹",S/2,S/2+14);
+  o.font="340px serif";o.textAlign="center";o.textBaseline="middle";
+  o.fillText("🌹",S/2,S/2+10);
   var img=o.getImageData(0,0,S,S),d=img.data;
   for(var i=0;i<d.length;i+=4){
     if(d[i+3]===0)continue;
@@ -7777,7 +7785,7 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v49";
+  var OFFLINE_CACHE="zb1-offline-v50";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
