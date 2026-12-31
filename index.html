@@ -6,6 +6,18 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>瘋狂抽卡吧，歐皇！</title>
+<meta name="description" content="餅乾的藍玫瑰抽卡遊戲，撕小卡包抽帥哥們">
+<meta property="og:type" content="website">
+<meta property="og:title" content="瘋狂抽卡吧，歐皇！">
+<meta property="og:description" content="餅乾的藍玫瑰抽卡遊戲，撕小卡包抽帥哥們">
+<meta property="og:url" content="https://sugar070.github.io/zb1-card-game/">
+<meta property="og:image" content="https://sugar070.github.io/zb1-card-game/assets/og-blue-rose.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="瘋狂抽卡吧，歐皇！">
+<meta name="twitter:description" content="餅乾的藍玫瑰抽卡遊戲，撕小卡包抽帥哥們">
+<meta name="twitter:image" content="https://sugar070.github.io/zb1-card-game/assets/og-blue-rose.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -32,8 +44,7 @@ input{font:inherit}
 @media (min-width:1280px){.wrap{max-width:1240px}} /* 筆電/大螢幕首頁圖庫加寬，手機平板不變 */
 .hidden{display:none!important}
 /* identity */
-.identity{max-width:860px;margin:0 auto;padding-top:18px;text-align:center}
-.identity .en{font-family:"Baloo 2",sans-serif;color:var(--rose);letter-spacing:.18em;font-weight:800;font-size:15px}
+.identity{max-width:860px;margin:0 auto;padding-top:4px;text-align:center}
 .identity h1{font-size:clamp(40px,8vw,66px);margin:6px 0 8px;font-weight:900;line-height:1.1}
 .identity .sub{color:var(--sub);font-size:16.5px;line-height:1.75;margin:0 auto 8px;max-width:36em;text-align:left}
 .fanmini{display:flex;justify-content:center;margin:18px 0 6px}
@@ -562,11 +573,10 @@ html:not(.xmas) #petalLayer{display:block;position:fixed;inset:0;z-index:0;point
 html:not(.xmas) #roseBanner{display:flex;flex-direction:column;align-items:center;gap:2px;
   position:relative;overflow:hidden;text-align:center;color:#fff;
   background:linear-gradient(135deg,#1e3f8f,#3565c9 55%,#5b8fe0);
-  border:2px solid #9cc2ff;border-radius:18px;padding:16px 72px 12px 16px;margin:6px 0 18px;
+  border:2px solid #9cc2ff;border-radius:18px;padding:14px 72px 14px 16px;margin:6px 0 18px;
   box-shadow:0 14px 34px rgba(30,63,143,.35),inset 0 0 0 2px rgba(255,255,255,.22)}
-#roseBanner .rb-title{font-size:clamp(17px,4.8vw,24px);font-weight:900;letter-spacing:.05em;line-height:1.35;white-space:nowrap;
+#roseBanner .rb-title{font-size:clamp(19px,5.4vw,27px);font-weight:900;letter-spacing:.05em;line-height:1.35;white-space:nowrap;
   text-shadow:0 2px 0 rgba(10,30,80,.4)}
-#roseBanner .rb-sub{font-size:14px;font-weight:700;color:#dbeafe;line-height:1.6}
 /* 標題與照片角落的藍玫瑰 */
 html:not(.xmas) .hero h1::after{content:" 🌹";font-size:.55em;display:inline-block;
   filter:hue-rotate(222deg) saturate(1.25) drop-shadow(0 4px 8px rgba(30,63,143,.4))}
@@ -693,10 +703,18 @@ html:not(.xmas) .fan .fan-cookie{display:block;position:absolute;right:-6px;bott
 html:not(.xmas) .fan .fan-cookie i{position:absolute;right:-16px;top:-14px;font-size:34px;font-style:normal;
   filter:hue-rotate(222deg) saturate(1.3)}
 @media (prefers-reduced-motion:reduce){html:not(.xmas) .fan .fan-cookie{animation:none}}
-/* 卡包封面：餅乾抱著藍玫瑰 */
-.pack-mascot{display:flex;align-items:flex-end;justify-content:center;line-height:1}
-.pack-cookie{font-size:62px;filter:drop-shadow(0 8px 14px rgba(8,20,60,.5));transform:rotate(-8deg)}
-.pack-mascot .pack-rose{font-size:76px;margin-left:-16px}
+/* 卡包封面：水彩藍玫瑰卡片插畫，淺藍花束／深藍大朵兩張輪流（無餅乾元素） */
+.pack-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:0}
+.pack-caption{position:absolute;left:14px;right:14px;bottom:24px;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  padding:10px 8px 11px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(10,30,80,.42),rgba(8,20,60,.72));
+  border:1.5px solid rgba(219,234,254,.55);box-shadow:0 10px 24px rgba(8,20,60,.4);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+/* 撕開時噴出的藍玫瑰花瓣（平時版限定；聖誕禮物盒沒有） */
+.petal-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
+.blue-petal{position:absolute;left:50%;top:17%;pointer-events:none;will-change:transform,opacity;
+  border-radius:85% 6% 85% 6%;border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 0 7px rgba(255,255,255,.5),0 4px 9px rgba(8,20,60,.45)}
 /* ===== 🗑️ 垃圾桶接餅乾（平時版；聖誕版是聖誕靴接禮物） =====
    判定完全不變（catchGeometry 平時版寬鬆判定），只換接的東西：
    藍灰色桶身＋桶口＋會翻開的蓋子，桶身上有餅乾跟藍玫瑰。 */
@@ -805,7 +823,7 @@ html.xmas #snow{display:block}
 html.xmas #xmasBanner{display:flex;flex-direction:column;align-items:center;gap:2px;
   position:relative;overflow:hidden;text-align:center;
   background:linear-gradient(135deg,#8f1d3a,#14532d 52%,#8f1d3a);color:#fff8e7;
-  border:2px solid #d9a441;border-radius:18px;padding:22px 72px 15px 16px;margin:6px 0 18px;
+  border:2px solid #d9a441;border-radius:18px;padding:20px 72px 13px 16px;margin:6px 0 18px;
   box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,232,180,.25)}
 #xmasBanner::before{content:"";position:absolute;top:5px;left:0;right:0;height:12px;
   background:
@@ -813,7 +831,7 @@ html.xmas #xmasBanner{display:flex;flex-direction:column;align-items:center;gap:
     radial-gradient(circle at 28px 6px,#ff8fa3 3.2px,rgba(255,143,163,.25) 5px,transparent 6.5px),
     radial-gradient(circle at 46px 6px,#a7e8bd 3.2px,rgba(167,232,189,.25) 5px,transparent 6.5px);
   background-size:54px 12px;background-repeat:repeat-x;animation:xmasTwinkle 1.6s ease-in-out infinite alternate}
-#xmasBanner .xb-title{font-size:clamp(17px,4.8vw,24px);font-weight:900;letter-spacing:.05em;line-height:1.35;white-space:nowrap;
+#xmasBanner .xb-title{font-size:clamp(19px,5.4vw,27px);font-weight:900;letter-spacing:.05em;line-height:1.35;white-space:nowrap;
   text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px rgba(255,209,102,.45)}
 #xmasBanner .xb-sub{font-size:14px;font-weight:700;color:#ffe9b8;line-height:1.6}
 /* 首頁聖誕小場景 */
@@ -831,7 +849,7 @@ html.xmas .xmas-scene .snowman-host{display:block;width:1.55em;padding:4px;anima
 html.xmas .xmas-scene span.burst-host{animation:none}
 html.xmas .xmas-scene.small{justify-content:flex-start;font-size:30px;margin:2px 0 16px}
 /* 標題與文字 */
-html.xmas .identity .en,html.xmas .hero h1 .en{color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.45)}
+html.xmas .hero h1 .en{color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.45)}
 html.xmas .identity h1,html.xmas .hero h1{color:#fff8e7;
   text-shadow:0 3px 0 #8f1d3a,0 6px 22px rgba(0,0,0,.5),0 0 30px rgba(242,193,78,.28)}
 html.xmas .hero h1::after{content:" 🎄";font-size:.62em;text-shadow:none}
@@ -1387,21 +1405,19 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
 
   <!-- ===== 💙 藍玫瑰平時版橫幅（聖誕期間自動換成聖誕橫幅） ===== -->
   <div id="roseBanner" role="note">
-    <div class="rb-title">🍪 藍玫瑰平時版 <span class="blue-rose">🌹</span></div>
-    <div class="rb-sub">餅乾的藍玫瑰花園，抽卡改成撕小卡包了</div>
+    <div class="rb-title">🍪 瘋狂抽卡吧，歐皇！ <span class="blue-rose">🌹</span></div>
   </div>
 
   <!-- ===== 🎄 聖誕限定橫幅（每年只在 12-15 ～ 12-25 顯示） ===== -->
   <div id="xmasBanner" role="note">
-    <div class="xb-title">🎄 聖誕限定 · Merry Christmas</div>
-    <div class="xb-sub" id="xmasCountdown">到 12/25 而已，聖誕節過完就變回平常的</div>
+    <div class="xb-title">🎄 瘋狂抽卡吧，歐皇！ 🎄</div>
+    <div class="xb-sub" id="xmasCountdown"></div>
   </div>
 
   <div class="save-warn" id="saveWarn" role="alert"></div>
 
   <!-- ===== 我是誰 ===== -->
   <section class="identity" id="identityScreen">
-    <div class="en">瘋狂抽卡吧，歐皇！</div>
     <h1>我是誰？</h1>
     <p class="sub">先選你是誰，每個人都有自己的存檔。下次回來選同一個，圖庫跟抽卡次數都還在，接著玩就好。</p>
     <div class="fanmini" aria-hidden="true">
@@ -1648,16 +1664,18 @@ setTimeout(function(){if(window.__hideBoot)window.__hideBoot()},10000);
           <div class="pack" aria-hidden="true">
             <div class="pack-cards"><span></span><span></span><span></span></div>
             <div class="pack-body">
-              <div class="pack-mascot"><span class="pack-cookie">🍪</span><span class="pack-rose">🌹</span></div>
-              <div class="pack-brand">ZEROBASEONE</div>
-              <div class="pack-name">藍玫瑰小卡包</div>
-              <div class="pack-sub" id="packSub">裡面有 1 張小卡</div>
-              <div class="pack-petals">🌹 🌹 🌹</div>
+              <img class="pack-art" id="packArt" src="assets/pack-rose-light.webp" alt="" data-cover="light">
+              <div class="pack-caption">
+                <div class="pack-brand">ZEROBASEONE</div>
+                <div class="pack-name">藍玫瑰小卡包</div>
+                <div class="pack-sub" id="packSub">裡面有 1 張小卡</div>
+              </div>
             </div>
             <div class="pack-seal"><span class="seal-tear"></span><span class="seal-text">✂ 沿著這條線撕開 →</span></div>
             <div class="pack-notch left"></div><div class="pack-notch right"></div>
           </div>
           <div class="pop-layer" id="packPopLayer" aria-hidden="true"></div>
+          <div class="petal-layer" id="packPetalLayer" aria-hidden="true"></div>
         </div>
         <p id="unboxHint"></p>
         <div class="draw-btns" role="group" aria-label="選擇抽卡張數">
@@ -4302,7 +4320,7 @@ function chooseIdentity(key,name){
   $("identityScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   $("playerChip").textContent=(isXmas()?"🎅 ":"👤 ")+name+" 的存檔";
-  $("heroLede").innerHTML=esc(name)+"，來抽抽帥哥們吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 現在是<b>聖誕限定</b>，小遊戲都變聖誕版，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"<br>💙 現在是<b>藍玫瑰平時版</b>，抽卡是撕小卡包，沿著封條撕開就好。");
+  $("heroLede").innerHTML=esc(name)+"，來抽抽帥哥們吧。答題<b>答對 3 題</b>，或小遊戲過關，都換 <b>1 次抽卡</b>；抽到的照片會在圖庫亮起來，不會重複，集滿 <b>"+TOTAL_LABEL+" 張</b>就完成啦。"+(isXmas()?"<br>🎄 小遊戲換成聖誕造型，抽卡變拆禮物盒，點一下畫面還有《鈴兒響叮噹》。":"<br>💙 抽卡是撕小卡包，沿著封條撕開就好。");
   $("collTitle").textContent=(isXmas()?"🎄 ":"🖼️ ")+name+" 的圖庫";
   var owned=ownedCount();
   $("idleTitle").textContent=(isXmas()?"🎄 ":"")+(owned>0||tickets>0?"歡迎回來，"+name+"！":"準備好了嗎，"+name+"？");
@@ -6200,64 +6218,106 @@ function drawXmasHero(ctx){
   ctx.restore();
 }
 
-/* 💙 藍玫瑰（自己畫的，不靠 emoji 變色，iPhone 上也一定是藍的） */
-function drawBlueRose(ctx,x,y,r,rot){
-  ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
-  var layers=[["#9cc2ff",7,1],["#5b8fe0",6,.72],["#3565c9",5,.46]];
-  layers.forEach(function(L,li){
-    ctx.fillStyle=L[0];
-    for(var i=0;i<L[1];i++){
-      var a=i/L[1]*Math.PI*2+li*.55;
-      ctx.save();ctx.rotate(a);
-      ctx.beginPath();
-      ctx.ellipse(r*L[2]*.52,0,r*L[2]*.55,r*L[2]*.34,0,0,Math.PI*2);
-      ctx.fill();ctx.restore();
-    }
-  });
-  ctx.fillStyle="#1e3f8f";ctx.beginPath();ctx.arc(0,0,r*.3,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="rgba(219,234,254,.9)";ctx.lineWidth=Math.max(1.4,r*.09);ctx.lineCap="round";
-  ctx.beginPath();ctx.arc(0,0,r*.19,.4,4.4);ctx.stroke();
-  ctx.beginPath();ctx.arc(0,0,r*.09,2.2,6.4);ctx.stroke();
-  ctx.restore();
+/* 💙 餅乾騎藍玫瑰（平時版跳跳主角，聖誕版是騎麋鹿）：
+   餅乾一樣是原本的 🍪，藍玫瑰就用 🌹 符號變藍色（使用者核准預覽）。
+   🌹 先畫到離屏 canvas 逐像素把紅/粉花瓣轉寶藍、綠莖葉不動，
+   快取成 sprite 每幀旋轉貼上；不靠 ctx.filter，iPhone Safari 也一定藍。
+   傾斜跟著速度（呼叫端已 rotate），判定/物理/柱子間距完全不變。 */
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;
+  if(mx===mn)return[0,0,l];
+  var d=mx-mn,s=l>0.5?d/(2-mx-mn):d/(mx+mn),h;
+  if(mx===r)h=((g-b)/d+(g<b?6:0));
+  else if(mx===g)h=(b-r)/d+2;
+  else h=(r-g)/d+4;
+  return[h*60,s,l];
 }
-/* 💙 餅乾騎著藍玫瑰像騎掃把飛（平時版跳跳主角，聖誕版是騎麋鹿）：
-   大朵藍玫瑰在後面像掃把尾巴，長花莖橫著當掃把柄，餅乾坐在花莖上往右飛，
-   莖尖還有一朵小藍玫瑰。傾斜跟著上升／掉落速度（呼叫端已 rotate），
-   判定、物理、柱子間距完全不變，畫面大小跟原本餅乾差不多。 */
-function drawRoseBroomHero(ctx){
-  var t=Date.now()/300;
-  /* 花瓣尾跡（純裝飾，在主角後面） */
+function hslToRgb(h,s,l){
+  h=((h%360)+360)%360/360;
+  if(s===0){var v=Math.round(l*255);return[v,v,v];}
+  var q2=l<0.5?l*(1+s):l+s-l*s,p=2*l-q2;
+  function f(t){
+    if(t<0)t+=1;if(t>1)t-=1;
+    if(t<1/6)return p+(q2-p)*6*t;
+    if(t<1/2)return q2;
+    if(t<2/3)return p+(q2-p)*(2/3-t)*6;
+    return p;
+  }
+  return[Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)];
+}
+var blueRoseSprite=null;
+function makeBlueRoseSprite(){
+  if(blueRoseSprite)return blueRoseSprite;
+  var S=512,off=document.createElement("canvas");off.width=S;off.height=S;
+  var o=off.getContext("2d",{willReadFrequently:true});
+  o.font="400px serif";o.textAlign="center";o.textBaseline="middle";
+  o.fillText("🌹",S/2,S/2+14);
+  var img=o.getImageData(0,0,S,S),d=img.data;
+  for(var i=0;i<d.length;i+=4){
+    if(d[i+3]===0)continue;
+    var hsl=rgbToHsl(d[i],d[i+1],d[i+2]),h=hsl[0],s=hsl[1],l=hsl[2];
+    /* 只動紅/粉/洋紅花瓣：色相在 300°~360° 或 0°~25°，且夠飽和。
+       綠莖綠葉色相約 90°~160°，不在範圍內，不會被動到。 */
+    if(s>0.18&&(h>=295||h<=25)){
+      var offHue=h>180?h-360:h;               /* -65..25，離正紅的距離 */
+      var newH=224+offHue*0.65;               /* 轉到寶藍，保留花瓣深淺層次 */
+      var rgb=hslToRgb(newH,Math.min(1,s*1.08),l);
+      d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];
+    }
+  }
+  o.putImageData(img,0,0);
+  /* 裁掉透明邊，sprite 貼的時候位置才準 */
+  var minX=S,minY=S,maxX=0,maxY=0;
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+    if(d[(y*S+x)*4+3]>8){
+      if(x<minX)minX=x;if(x>maxX)maxX=x;
+      if(y<minY)minY=y;if(y>maxY)maxY=y;
+    }
+  }
+  var w=maxX-minX+1,hgt=maxY-minY+1;
+  var sp=document.createElement("canvas");sp.width=w;sp.height=hgt;
+  sp.getContext("2d").drawImage(off,minX,minY,w,hgt,0,0,w,hgt);
+  blueRoseSprite=sp;
+  return sp;
+}
+
+/* 🍪 騎著藍色 🌹 像騎掃把飛：
+   🌹 逆時針轉約 80°，花朵在後左邊當掃把尾、花莖往前右伸當掃把柄，
+   🍪 原本的 emoji 坐在花莖上。scale=1 時約 110px 寬、餅乾 37px，
+   跟現在遊戲主角一樣大，判定不用改。 */
+function drawEmojiRoseHero(ctx){
+  var sp=makeBlueRoseSprite();
+  ctx.save();
+  /* 小花瓣尾跡 */
   for(var i=0;i<4;i++){
-    var px=-46-i*11,py=15+Math.sin(t+i*1.4)*4+i*2;
-    ctx.save();ctx.globalAlpha=.55-i*.12;ctx.translate(px,py);ctx.rotate(t*.7+i);
+    ctx.save();ctx.globalAlpha=.5-i*.11;
+    ctx.translate(-52-i*10,14+Math.sin(i*1.5)*4+i*2);ctx.rotate(.6+i*.7);
     ctx.fillStyle=i%2?"#7fb0ff":"#3565c9";
-    ctx.beginPath();ctx.ellipse(0,0,6,3.6,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    ctx.beginPath();ctx.ellipse(0,0,5.5,3.2,0,0,Math.PI*2);ctx.fill();ctx.restore();
   }
   ctx.globalAlpha=1;
-  /* 花莖（掃把柄）：從後面大花斜斜伸到前面 */
-  ctx.strokeStyle="#2e7d4f";ctx.lineWidth=5.5;ctx.lineCap="round";
-  ctx.beginPath();ctx.moveTo(-30,15);ctx.quadraticCurveTo(2,13,34,5);ctx.stroke();
-  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.8;
-  ctx.beginPath();ctx.moveTo(-28,13.4);ctx.quadraticCurveTo(2,11.4,32,3.8);ctx.stroke();
-  /* 小刺跟葉子 */
-  ctx.fillStyle="#2e7d4f";
-  [[-8,15],[14,11]].forEach(function(pt){
-    ctx.beginPath();ctx.moveTo(pt[0],pt[1]+2);ctx.lineTo(pt[0]+5,pt[1]+2);ctx.lineTo(pt[0]+2,pt[1]+8);
-    ctx.closePath();ctx.fill();
-  });
-  [[6,10,-.7],[22,6,-.5]].forEach(function(lf){
-    ctx.save();ctx.translate(lf[0],lf[1]);ctx.rotate(lf[2]);
-    ctx.fillStyle="#43a05f";ctx.beginPath();ctx.ellipse(7,0,8,3.6,0,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=1.2;
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(13,0);ctx.stroke();ctx.restore();
-  });
-  /* 後面大朵藍玫瑰（掃把尾巴） */
-  drawBlueRose(ctx,-37,13,20,Math.sin(t)*.14);
-  /* 莖尖小藍玫瑰 */
-  drawBlueRose(ctx,37,4,8.5,-Math.sin(t)*.18);
-  /* 餅乾坐在花莖上，身體微微上下晃 */
+  /* 藍色 🌹：轉 -80° 後花在左後當掃把尾。emoji 本身花莖短，
+     再補一根往前伸的綠花莖當掃把柄，餅乾坐在花莖上才像騎掃把 */
+  ctx.strokeStyle="#2e8b47";ctx.lineWidth=6;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-26,14);ctx.quadraticCurveTo(16,8,50,0);ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-12,10);ctx.quadraticCurveTo(16,6,47,-1.5);ctx.stroke();
+  var roseH=84,roseW=roseH*sp.width/sp.height;
+  ctx.save();
+  ctx.translate(-20,8);
+  ctx.rotate(-80*Math.PI/180);
+  ctx.drawImage(sp,-roseW/2,-roseH/2,roseW,roseH);
+  ctx.restore();
+  /* 花莖上的小葉子 */
+  ctx.save();ctx.translate(30,4);ctx.rotate(-.5);
+  ctx.fillStyle="#43a05f";ctx.beginPath();ctx.ellipse(7,0,8,3.6,0,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  /* 🍪 本人，坐在花莖上（畫 emoji 前 fillStyle 設回純色，避免被染色） */
+  ctx.fillStyle="#000";ctx.globalAlpha=1;
   ctx.font="37px serif";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText("🍪",-2,-9+Math.sin(t*1.6)*1.6);
+  ctx.fillText("🍪",14,-14);
+  ctx.restore();
 }
 function drawJump(){
   var c=$("jumpCanvas"),ctx=c.getContext("2d");
@@ -6329,7 +6389,7 @@ function drawJump(){
   var tilt=jump.started?Math.max(-.45,Math.min(.8,jump.vy/620)):Math.sin(Date.now()/280)*.08;
   ctx.rotate(tilt);
   if(xmasSky)drawXmasHero(ctx); /* 聖誕版：餅乾騎麋鹿往右飛 */
-  else drawRoseBroomHero(ctx); /* 平時版：餅乾騎著藍玫瑰像騎掃把飛 */
+  else drawEmojiRoseHero(ctx); /* 平時版：🍪 騎著藍色 🌹 像騎掃把飛 */
   ctx.restore();
   if(jump.dead){
     ctx.font="30px serif";
@@ -7103,6 +7163,20 @@ function animateTear(toP,dur,onDone){
   }
   packAnimId=requestAnimationFrame(frame);
 }
+/* 卡包封面輪流：淺藍花束 -> 深藍大朵 -> 淺藍…撕完一包，下一包換另一張。
+   用獨立 localStorage key 記下一張，不碰存檔/雲端資料。 */
+function applyPackCover(){
+  var img=$("packArt");if(!img)return;
+  var next="light";
+  try{next=localStorage.getItem("zb1-pack-cover")==="deep"?"deep":"light"}catch(e){}
+  img.dataset.cover=next;
+  img.src="assets/pack-rose-"+next+".webp";
+}
+function advancePackCover(){
+  var img=$("packArt");if(!img)return;
+  var next=img.dataset.cover==="deep"?"light":"deep";
+  try{localStorage.setItem("zb1-pack-cover",next)}catch(e){}
+}
 function resetPack(){
   packDrag=null;lastTearTick=0;cancelPackAnim();
   var stage=$("packStage");
@@ -7110,6 +7184,8 @@ function resetPack(){
   stage.classList.remove("opened","dragging");
   stage.style.setProperty("--tear",0);
   $("packPopLayer").innerHTML="";
+  var pl=$("packPetalLayer");if(pl)pl.innerHTML="";
+  applyPackCover();
 }
 function autoTear(){
   if(unboxOpened||unboxAnimating)return;
@@ -7155,6 +7231,43 @@ function autoTear(){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();autoTear()}
   });
 })();
+/* 撕開瞬間：藍玫瑰花瓣從封條口噴出來，往上衝再 flutter 掉下來（平時版限定） */
+function burstBluePetals(){
+  if(isXmas())return;
+  var layer=$("packPetalLayer");if(!layer)return;
+  layer.innerHTML="";
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var n=reduced?14:44;
+  var grads=[
+    "linear-gradient(135deg,#3b82f6,#172554)",
+    "linear-gradient(135deg,#60a5fa,#1e3a8a)",
+    "linear-gradient(135deg,#2563eb,#0b1e5b)",
+    "linear-gradient(135deg,#60a5fa,#1e3a8a)",
+    "linear-gradient(135deg,#0ea5e9,#172554)"];
+  for(var i=0;i<n;i++){
+    var petal=document.createElement("div");petal.className="blue-petal";
+    var w=14+Math.random()*15,h=w*(1.25+Math.random()*.5);
+    petal.style.width=w+"px";petal.style.height=h+"px";
+    petal.style.background=grads[i%grads.length];
+    petal.style.marginLeft=(-w/2+(Math.random()*70-35))+"px";
+    layer.appendChild(petal);
+    var ang=(-165+Math.random()*150)*Math.PI/180; /* 主要往上噴，左右散開 */
+    var dist=95+Math.random()*155;
+    var peakX=Math.cos(ang)*dist,peakY=Math.sin(ang)*dist;
+    var fallX=peakX+(Math.random()*90-45),fallY=peakY+210+Math.random()*150;
+    var rot=(Math.random()*560-280),rot2=rot+(Math.random()*420-210);
+    var dur=reduced?1100:(1600+Math.random()*850),delay=Math.random()*130;
+    if(petal.animate){
+      petal.animate([
+        {transform:"translate(0,0) rotate(0deg) scale(.55)",opacity:0},
+        {transform:"translate("+(peakX*.45)+"px,"+(peakY*.72)+"px) rotate("+(rot*.5)+"deg) scale(1)",opacity:1,offset:.32},
+        {transform:"translate("+peakX+"px,"+peakY+"px) rotate("+rot+"deg) scale(1)",opacity:1,offset:.55},
+        {transform:"translate("+fallX+"px,"+fallY+"px) rotate("+rot2+"deg) scale(.92)",opacity:0}
+      ],{duration:dur,delay:delay,easing:"cubic-bezier(.17,.67,.35,1)",fill:"forwards"});
+    }
+    (function(el,ms){setTimeout(function(){el.remove()},ms)})(petal,dur+delay+80);
+  }
+}
 function openPack(){
   if(unboxOpened||isXmas())return;
   var drawn=performDraw();
@@ -7170,7 +7283,9 @@ function openPack(){
   tone(392,0,.15,"triangle",.14);tone(494,.12,.15,"triangle",.14);tone(587,.24,.18,"triangle",.14);
   sndDraw();
   var complete=remainingPhotos()===0;
-  confetti(complete?220:110);
+  advancePackCover(); /* 下一包換另一張封面，這包撕開畫面不變 */
+  burstBluePetals(); /* 花瓣先噴出來，小卡接著跳出來 */
+    confetti(complete?220:45);
   popResults($("packPopLayer"),stage,results);
   renderStats();renderCollection();
 }
@@ -7363,7 +7478,6 @@ function isXmasDate(){
 var xmasOn=false,xmasOriginals=null;
 function xmasSwapTargets(){
   return [
-    {el:document.querySelector(".identity .en"),xmas:"🎄 瘋狂抽卡吧，歐皇！ 🎄"},
     {el:document.querySelector(".identity h1"),xmas:"🎄 我是誰？ ⛄"},
     {el:document.querySelector(".hero h1 .en"),xmas:"🎄 ZEROBASEONE · ZB1 🎄"},
     {el:$("startBtn"),xmas:"🎄 開始答題 →"},
@@ -7414,8 +7528,8 @@ function xmasSwapTargets(){
 }
 function xmasCountdownText(){
   var d=new Date().getDate();
-  if(d>=25)return "🎅 今天聖誕節，限定最後一天<br>點聖誕老人跟雪人會爆禮物 🎁 點一下畫面有《鈴兒響叮噹》🎶";
-  return "到 12/25 聖誕節為止，還剩 "+(25-d)+" 天<br>點聖誕老人跟雪人會爆禮物 🎁 點一下畫面有《鈴兒響叮噹》🎶";
+  if(d>=25)return "🎅 今天聖誕節 🎄<br>點聖誕老人跟雪人會爆禮物 🎁 點一下畫面有《鈴兒響叮噹》🎶";
+  return "還剩 "+(25-d)+" 天就聖誕節 🎄<br>點聖誕老人跟雪人會爆禮物 🎁 點一下畫面有《鈴兒響叮噹》🎶";
 }
 /* 飄雪：數量依螢幕寬度控制（手機約 45 顆起），多數圓點＋少量雪花圖案，不用陰影，手機不卡 */
 var snowCanvas=$("snow"),snowCtx=snowCanvas.getContext("2d"),snowFlakes=[],snowRAF=null,snowW=0,snowH=0;
@@ -7538,11 +7652,11 @@ document.addEventListener("visibilitychange",function(){
    （下面 handleBrokenImg 就是做這件事）。 */
 (function(){
   "use strict";
-  var OFFLINE_CACHE="zb1-offline-v45";
+  var OFFLINE_CACHE="zb1-offline-v47";
   var CORE=["./","index.html"];
   var ASSETS=[
     "assets/hero-jiwoong.jpg","assets/hero-zhanghao-left.jpg","assets/hero-zhanghao-right.jpg",
-    "assets/xmas-sleigh.webp","assets/xmas-boot.webp"
+    "assets/pack-rose-light.webp","assets/pack-rose-deep.webp","assets/xmas-sleigh.webp","assets/xmas-boot.webp"
   ];
   function abs(rel){try{return new URL(rel,document.baseURI).href}catch(e){return rel}}
   /* 圖庫照片是 Drive 原圖即時載入（6,365 張不預抓）：
